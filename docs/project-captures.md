@@ -4,6 +4,8 @@
 
 ## 화면 선정
 
+- 팩핑: 2026-12-02 https://yheun03.github.io/packping/app/에서 집, 사원증, 충전기, 창문 닫기 예시를 직접 입력해 체크리스트와 완료 목록을 캡처했다. 장소 등록 화면은 카페 예시를 선택했다. 440 × 956 웹 앱 모바일 화면 3장을 아이폰 목업에 연결하며, 네이티브 앱과 위젯 캡처로 표시하지 않는다. 대표 체크리스트를 썸네일로 사용한다.
+
 - 프레임워크: https://yheun03.github.io/framework/erp-dashboard, /framework/work-orders, /framework/demos/demo-button, /framework/kiosk/work-result. 소개용 랜딩 대신 대시보드, 작업지시 목록, 공통 UI 가이드, 현장 실적 등록을 선정했다. 인프라 표준화 내용은 이 프로젝트로 통합했다.
 - Flight Shade: https://yheun03.github.io/flight-shade/. 경로 지도, 공항 입력과 좌석 추천 결과를 사용했다. 지도 타일이 나타난 상태를 확인했다.
 - Planearby: https://yheun03.github.io/planearby/. 서비스가 제공하는 예시 데이터 화면을 사용했다. 위치 권한 없이도 확인할 수 있으며 캡션에 예시 데이터임을 명시했다.

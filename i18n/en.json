@@ -109,7 +109,22 @@
     "a11y": {
         "skipToContent": "Skip to main content",
         "portfolioHome": "Portfolio home",
-        "primaryNavigation": "Primary pages"
+        "primaryNavigation": "Primary pages",
+        "errorActions": "Error page navigation"
+    },
+    "error": {
+        "eyebrow404": "Page not found",
+        "title404": "We couldn’t find that page",
+        "message404": "The page may have moved or been deleted. Check the address or return to the home page.",
+        "eyebrow500": "Something went wrong",
+        "title500": "We couldn’t load this page",
+        "message500": "A temporary error occurred. Please try again later or return to the home page.",
+        "pathLabel": "Requested address",
+        "home": "Go to home",
+        "report": "Report an error",
+        "reportSubject": "Portfolio error report",
+        "reportBody": "An error occurred at the address below. Please take a look.",
+        "seoTitle": "{code} error | Eunyounghwan Portfolio"
     },
     "meta": {
         "title": "Eunyounghwan | Web Publisher Portfolio 2026",

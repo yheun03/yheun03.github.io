@@ -109,7 +109,22 @@
     "a11y": {
         "skipToContent": "본문으로 건너뛰기",
         "portfolioHome": "포트폴리오 홈",
-        "primaryNavigation": "주요 페이지"
+        "primaryNavigation": "주요 페이지",
+        "errorActions": "오류 페이지 메뉴"
+    },
+    "error": {
+        "eyebrow404": "페이지를 찾을 수 없습니다",
+        "title404": "찾으시는 페이지가 없어요",
+        "message404": "주소가 변경되었거나 삭제된 페이지입니다. 입력한 주소를 확인하거나 홈으로 이동해 주세요.",
+        "eyebrow500": "오류가 발생했습니다",
+        "title500": "페이지를 불러오지 못했어요",
+        "message500": "일시적인 오류가 발생했습니다. 잠시 후 다시 시도하거나 홈으로 이동해 주세요.",
+        "pathLabel": "요청한 주소",
+        "home": "홈으로 이동",
+        "report": "오류 제보",
+        "reportSubject": "포트폴리오 오류 제보",
+        "reportBody": "아래 주소에서 오류가 발생했습니다. 확인해 주세요.",
+        "seoTitle": "{code} 오류 | 은영환 포트폴리오"
     },
     "meta": {
         "title": "웹 퍼블리셔 은영환 | 2026 포트폴리오",

@@ -39,8 +39,16 @@ const props = defineProps<{
 }>();
 
 const route = useRoute();
-const { content, locale, t } = useLocale();
+const { content, locale, t, initLocale } = useLocale();
 const pageRoot = ref<HTMLElement | null>(null);
+
+onMounted(async () => {
+    try {
+        await initLocale();
+    } catch {
+        document.documentElement.lang = locale.value;
+    }
+});
 
 usePageMotion(pageRoot);
 const profile = computed(() => content.value.profile);

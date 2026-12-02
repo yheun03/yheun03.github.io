@@ -8,7 +8,7 @@
                     :src="coverCapture"
                     :mockup="work.mockup"
                     :device="work.captureDevices?.[coverCapture]"
-                    alt=""
+                    :alt="`${work.title} ${t('gallery.captures')}`"
                     sizes="(min-width: 641px) 36vw, 70vw"
                     capture-sizes="(min-width: 641px) 28vw, 55vw"
                 />
@@ -37,6 +37,7 @@ const props = withDefaults(
 );
 
 const coverCapture = computed(() => props.work.captures[0] || '');
+const { t } = useLocale();
 const isPlaceholderCover = computed(() => isPlaceholderCapture(coverCapture.value));
 const cardRoot = ref<{ $el: HTMLElement } | null>(null);
 let dispose: (() => void) | undefined;

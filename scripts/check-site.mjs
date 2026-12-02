@@ -65,9 +65,14 @@ for (const url of urls) {
         assert.deepEqual(webpage.mainEntity.itemListElement.map((item) => item.url), visibleUrls, `${pathname}: list order differs from visible cards`);
     }
     for (const [, tag] of html.matchAll(/<img\b([^>]+)>/g)) {
-        assert.ok(/(?:^|\s)alt(?:=|\s|$)/.test(tag), `${pathname}: image missing alt`);
-        assert.ok(/\bwidth="\d+"/.test(tag) && /\bheight="\d+"/.test(tag), `${pathname}: image missing dimensions`);
         const src = /\bsrc="([^"]+)"/.exec(tag)?.[1];
+        assert.ok(/(?:^|\s)alt(?:=|\s|$)/.test(tag), `${pathname}: image missing alt`);
+        if (/(?:^|\s)class="[^"]*\bproject-mockup__frame\b/.test(tag)) {
+            assert.ok(/(?:^|\s)alt(?:="")?(?=\s|$)/.test(tag) && /\baria-hidden="true"/.test(tag), `${pathname}: decorative device frame must stay hidden`);
+        } else if (src?.includes('/projects/') && !src.endsWith('-thumb.webp')) {
+            assert.ok(/(?:^|\s)alt="[^"]+"/.test(tag), `${pathname}: project capture needs descriptive alt`);
+        }
+        assert.ok(/\bwidth="\d+"/.test(tag) && /\bheight="\d+"/.test(tag), `${pathname}: image missing dimensions`);
         if (src?.startsWith('/')) assets.add(src);
         for (const item of (/\bsrcset="([^"]+)"/.exec(tag)?.[1] ?? '').split(',')) {
             const path = item.trim().split(/\s+/)[0];
@@ -75,6 +80,9 @@ for (const url of urls) {
         }
     }
 }
+const homeHtml = await readFile(join(directory, 'index.html'), 'utf8');
+const homeHeading = /<h1\b[^>]*>([\s\S]*?)<\/h1>/.exec(homeHtml)?.[1] ?? '';
+assert.ok(homeHeading.includes('웹 퍼블리셔 포트폴리오'), 'Home heading must describe the portfolio');
 const errorHtml = await readFile(join(directory, '404.html'), 'utf8');
 assert.ok(/<meta name="robots" content="noindex/.test(errorHtml), 'Error page must be noindex');
 assert.ok(/<title>[^<]+<\/title>/.test(errorHtml), 'Error fallback must have a page title');

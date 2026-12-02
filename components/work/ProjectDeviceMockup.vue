@@ -19,7 +19,7 @@
                 <BaseMediaImage
                     :draggable="false"
                     :src="resolveAppPath(device.src)"
-                    :alt="device.type === devices[0].type ? alt : ''"
+                    :alt="devices.length > 1 ? `${alt} (${deviceLabels[device.type]})` : alt"
                     :sizes="captureSizes ?? sizes"
                     :priority="priority"
                 />
@@ -53,7 +53,12 @@ const props = withDefaults(
     { sizes: '(min-width: 641px) 45vw, 90vw', priority: false, scrollable: false },
 );
 const { resolveAppPath } = useAppPath();
-const { t } = useLocale();
+const { t, locale } = useLocale();
+const deviceLabels = computed(() => ({
+    desktop: locale.value === 'ko' ? '데스크톱 화면' : 'Desktop view',
+    tablet: locale.value === 'ko' ? '태블릿 화면' : 'Tablet view',
+    mobile: locale.value === 'ko' ? '모바일 화면' : 'Mobile view',
+}));
 const isLandscape = (src: string) => {
     const image = getMediaImage(src);
     return image && image.width > image.height;

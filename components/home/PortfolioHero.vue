@@ -4,6 +4,7 @@
             <h1 id="hero-title">
                 <span class="home-hero__line"><span class="home-hero__line-inner">YOUNGHWAN</span></span>
                 <span class="home-hero__line"><span class="home-hero__line-inner">EUN</span></span>
+                <span class="home-hero__subtitle">{{ copy('웹 퍼블리셔 포트폴리오', 'Web publisher portfolio') }}</span>
             </h1>
         </div>
         <div class="home-hero__body">

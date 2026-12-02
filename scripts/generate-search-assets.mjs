@@ -1,7 +1,7 @@
 import { readFile, writeFile } from 'node:fs/promises';
 
 const origin = 'https://yheun03.github.io';
-const updated = '2026-11-18';
+const updated = '2026-12-02';
 const { content, meta, aboutMe, journey, gallery } = JSON.parse(await readFile('i18n/ko.json', 'utf8'));
 const works = JSON.parse(await readFile('data/works/ko.json', 'utf8'));
 const escapeXml = (value) => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
@@ -23,7 +23,7 @@ const pages = [
 ];
 const urls = pages.map(({ path }) => {
     const url = `${origin}${path}`;
-    const modified = ['/', '/about/', '/journey/'].includes(path) ? updated : dates.get(url);
+    const modified = path === '/' ? updated : dates.get(url);
     return `  <url><loc>${escapeXml(url)}</loc>${modified ? `<lastmod>${modified}</lastmod>` : ''}</url>`;
 });
 await writeFile(

@@ -127,10 +127,10 @@
         "seoTitle": "{code} 오류 | 은영환 포트폴리오"
     },
     "meta": {
-        "title": "웹 퍼블리셔 은영환 | 2026 포트폴리오",
-        "description": "HTML, SCSS 퍼블리싱과 Vue 3 UI 개발을 맡아 온 7년차 웹 퍼블리셔 은영환의 포트폴리오입니다. 기업 홈페이지, 업무 시스템과 개인 프로젝트를 소개합니다.",
+        "title": "웹 퍼블리셔 은영환 포트폴리오 | HTML, SCSS, Vue 3 UI 개발",
+        "description": "HTML, SCSS, JavaScript와 Vue 3로 기업 홈페이지와 업무 시스템 UI를 구현하는 7년차 웹 퍼블리셔 은영환의 포트폴리오입니다. 반응형 웹 퍼블리싱, 제조와 물류 시스템, 공통 컴포넌트 개발 사례를 프로젝트별 담당 역할, 사용 기술과 실제 화면으로 소개합니다.",
         "ogTitle": "웹 퍼블리셔 은영환 | HTML, SCSS, Vue 포트폴리오",
-        "ogDescription": "기업 홈페이지와 업무 시스템의 퍼블리싱, 운영 경험, Vue 3로 만든 UI 작업을 소개합니다."
+        "ogDescription": "HTML, SCSS, Vue 3로 구현한 기업 홈페이지와 제조, 물류 시스템 UI를 소개합니다. 프로젝트별 담당 역할, 사용 기술과 실제 화면을 확인하세요."
     },
     "story": {
         "featuredBadge": "대표 프로젝트"

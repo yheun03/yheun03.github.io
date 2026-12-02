@@ -39,7 +39,7 @@
         display: flex;
         align-items: center;
         gap: clamp(16px, 2.4vw, 36px);
-        font-size: 13px;
+        font-size: var(--font-size-xs);
         a {
             padding: 8px 0;
         }
@@ -62,7 +62,7 @@
         display: flex;
         align-items: center;
         color: var(--color-text-muted);
-        font-size: 11px;
+        font-size: var(--font-size-xs);
 
         button {
             min-width: 30px;
@@ -95,7 +95,7 @@
         align-items: center;
         gap: 18px;
         min-height: 44px;
-        font-size: 13px;
+        font-size: var(--font-size-xs);
         span {
             font-size: 22px;
         }
@@ -118,7 +118,7 @@
             width: 100%;
             justify-content: space-between;
             gap: 10px;
-            font-size: 12px;
+            font-size: var(--font-size-xs);
         }
     }
 }

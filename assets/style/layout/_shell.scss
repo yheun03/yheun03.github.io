@@ -4,12 +4,13 @@
     background: var(--color-bg);
     color: var(--color-text);
     font-family: var(--font-editorial);
+    font-size: var(--font-size-body-1);
     word-break: keep-all;
     overflow-wrap: normal;
     hyphens: none;
 
     &--home {
-        font-size: 15px;
+        font-size: var(--font-size-body-1);
         line-height: 1.6;
         letter-spacing: -0.03em;
     }
@@ -28,7 +29,9 @@
 .portfolio-page {
     --page-pad-x: 5%;
     --section-pad-y: clamp(60px, 7vw, 120px);
-    --page-title-size: clamp(42px, 5.1vw, 80px);
+    --page-title-size: clamp(2.625rem, 5.1vw, 5rem);
+    --color-text-heading: var(--color-surface-inverse);
+    --color-text-muted: #626262;
     position: relative;
     z-index: 1;
     min-height: 100vh;
@@ -39,6 +42,11 @@
     font-family: inherit;
     letter-spacing: -0.025em;
     scroll-behavior: smooth;
+
+    :where(h1, h2, h3) {
+        font-family: inherit;
+        font-weight: var(--font-weight-regular);
+    }
 }
 
 .section,

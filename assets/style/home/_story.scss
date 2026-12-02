@@ -15,7 +15,7 @@
         margin-bottom: 55px;
         > p {
             max-width: 285px;
-            font-size: 14px;
+            font-size: var(--font-size-body-1);
             color: #b6c1ce;
             line-height: 1.8;
         }
@@ -38,6 +38,6 @@
         border-top: 1px solid #ffffff30;
         padding-top: 28px;
         margin-top: 50px;
-        font-size: 14px;
+        font-size: var(--font-size-body-1);
     }
 }

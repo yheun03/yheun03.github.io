@@ -1,0 +1,1 @@
+import{_ as o}from"./gMixWJD_.js";import{d as e}from"./De7n26gP.js";import{c,o as t}from"./JOpfbLaQ.js";import"./Ddeqyzru.js";import"./BfX8z1lW.js";const a={};function n(_,s){const r=o;return t(),c(r,{variant:"career"})}const l=e(a,[["render",n]]);export{l as default};

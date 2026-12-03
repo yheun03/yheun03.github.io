@@ -9,20 +9,42 @@
                 { 'project-mockup__device--landscape': device.type === 'tablet' && isLandscape(device.src) },
             ]"
         >
-            <div
-                class="project-mockup__viewport"
-                :data-drag-scroll="scrollable ? '' : undefined"
-                :tabindex="scrollable ? 0 : undefined"
-                :role="scrollable ? 'region' : undefined"
-                :aria-label="scrollable ? t('gallery.captureScrollRegion') : undefined"
-            >
-                <BaseMediaImage
-                    :draggable="false"
-                    :src="resolveAppPath(device.src)"
-                    :alt="devices.length > 1 ? `${alt} (${deviceLabels[device.type]})` : alt"
-                    :sizes="captureSizes ?? sizes"
-                    :priority="priority"
-                />
+            <div class="project-mockup__screen">
+                <svg v-if="device.type === 'mobile'" class="project-mockup__status-bar" viewBox="0 0 440 59" aria-hidden="true" focusable="false">
+                    <text x="52" y="38" text-anchor="middle" font-family="Arial, sans-serif" font-size="19" font-weight="600" fill="currentColor">
+                        2:08
+                    </text>
+                    <g fill="currentColor">
+                        <rect x="328" y="32" width="3.5" height="6" rx="1" />
+                        <rect x="333" y="29" width="3.5" height="9" rx="1" />
+                        <rect x="338" y="26" width="3.5" height="12" rx="1" />
+                        <rect x="343" y="23" width="3.5" height="15" rx="1" />
+                    </g>
+                    <g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                        <path d="M353 27 Q362 19 371 27 M356 31 Q362 25.5 368 31 M359.5 35 Q362 32.5 364.5 35" />
+                        <rect x="379" y="24" width="26" height="14" rx="3.5" stroke-width="1.5" opacity=".4" />
+                    </g>
+                    <g fill="currentColor">
+                        <circle cx="362" cy="38" r="1.5" />
+                        <rect x="381.5" y="26.5" width="21" height="9" rx="1.5" />
+                        <path d="M407 28 Q411 31 407 34Z" opacity=".4" />
+                    </g>
+                </svg>
+                <div
+                    class="project-mockup__viewport"
+                    :data-drag-scroll="scrollable ? '' : undefined"
+                    :tabindex="scrollable ? 0 : undefined"
+                    :role="scrollable ? 'region' : undefined"
+                    :aria-label="scrollable ? t('gallery.captureScrollRegion') : undefined"
+                >
+                    <BaseMediaImage
+                        :draggable="false"
+                        :src="resolveAppPath(device.src)"
+                        :alt="devices.length > 1 ? `${alt} (${deviceLabels[device.type]})` : alt"
+                        :sizes="captureSizes ?? sizes"
+                        :priority="priority"
+                    />
+                </div>
             </div>
             <BaseMediaImage
                 class="project-mockup__frame"
@@ -89,7 +111,7 @@ const devices = computed(() => {
 @use 'sass:list';
 
 @mixin viewport($left, $top, $width, $height, $radius: null) {
-    .project-mockup__viewport {
+    .project-mockup__screen {
         left: $left;
         top: $top;
         width: $width;
@@ -108,11 +130,29 @@ const devices = computed(() => {
         filter: drop-shadow(0 12px 12px #17233430);
     }
 
-    &__viewport {
+    &__screen {
         position: absolute;
         overflow: hidden;
         isolation: isolate;
         background: #000;
+    }
+
+    &__status-bar {
+        position: absolute;
+        inset: 0 0 auto;
+        display: block;
+        width: 100%;
+        height: auto;
+        color: #111;
+        background: #fff;
+        pointer-events: none;
+    }
+
+    &__viewport {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        border-radius: inherit;
 
         img {
             display: block;
@@ -184,6 +224,13 @@ const devices = computed(() => {
 
         // iPhone 원본 1470 × 3000, 화면 (75, 66), 1320 × 2868.
         @include viewport(5.102%, 2.2%, 89.7959%, 95.6%, list.slash(16.5%, 7.6%));
+
+        .project-mockup__viewport {
+            // Reserve 59px of the 440 × 956 screen for the status bar and Dynamic Island.
+            top: 6.1715%;
+            border-top-left-radius: 0;
+            border-top-right-radius: 0;
+        }
     }
 
     &--multiple &__device--desktop {

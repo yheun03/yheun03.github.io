@@ -44,7 +44,7 @@ Younghwan Eun is a web publisher who builds corporate websites and business inte
 - [태림포장 TOS 리뉴얼](https://yheun03.github.io/projects/tos-renewal/): 태림포장 사내 주문 시스템(TOS) 리뉴얼 작업입니다. 전자정부 프레임워크 환경에서 업무 시스템 화면을 다뤘고, 이후 태림포장과의 장기 협업(TOMS / TMS)으로 이어졌습니다.
 - [TOMS 서비스 구축](https://yheun03.github.io/projects/toms/): 태림포장 사내 원지 및 박스 주문 서비스를 구축하며 디자인 협업, UX 기획, 전체 화면 퍼블리싱을 맡았습니다. Figma로 고객 요구사항과 업무 흐름을 화면에 반영했고, 결과물은 스마트앱어워드 2022 업무향상 부문 대상을 수상했습니다.
 - [PackPing / 팩핑 준비물 체크리스트](https://yheun03.github.io/personal/packping/): 나가기 전에 챙길 물건과 할 일을 장소별로 등록하고 확인하는 체크리스트 앱입니다. Flutter로 iOS, Android와 웹 화면을 공유하며, 모바일에서는 위젯과 장소 이탈 알림으로 남은 항목을 확인합니다. 로그인 없이 기기나 브라우저에 저장하고, Nuxt 3 소개 사이트에서 웹 앱으로 이어집니다.
-- [Flight Shade / 비행 창가 좌석 추천](https://yheun03.github.io/personal/flight-shade/): 비행 중 햇빛을 피하거나 일출·일몰을 보기 좋은 창가 좌석을 찾아주는 Vue 3 웹 서비스입니다. 출도착 공항과 출발 날짜·시간을 입력하면 비행 경로의 태양 방향을 계산하고 왼쪽 또는 오른쪽 좌석을 추천합니다.
+- [Flight Shade / 비행 창가 좌석 추천](https://yheun03.github.io/personal/flight-shade/): 출도착 공항과 출발 일시, 비행시간을 입력하면 태양의 위치를 계산해 창가 좌석을 추천하는 Vue 3 웹 앱입니다. 그늘, 햇빛, 일출, 일몰 중 선호를 선택하고 지도와 타임라인으로 결과를 확인하며, 항공편 링크나 PNG 추천 카드로 공유할 수 있습니다.
 - [Planearby / 주변 항공기 레이더](https://yheun03.github.io/personal/planearby/): 운전하거나 운동할 때 보이는 비행기가 궁금해 만들었습니다. 주변 30km의 항공기를 레이더와 공항 전광판 형태로 보여 줍니다. Flightradar24에서 자주 쓰던 기능 중 주변 항공기 조회에 집중했고, Codex Sol 6.1만으로 제작했습니다.
 - [포트폴리오 웹사이트 2026](https://yheun03.github.io/personal/portfolio-2026/): 웹 퍼블리싱 실무와 Vue 경험을 한곳에 보여 주려고 만든 Nuxt 3 포트폴리오입니다. 시맨틱 HTML과 SCSS를 바탕으로 Vue 컴포넌트, 상태 관리, 다국어 콘텐츠를 나눠 관리했습니다.
 - [신길교회 야구 선교단 홈페이지](https://yheun03.github.io/personal/singil-bmc/): 신길교회 야구 선교단의 경기 기록과 소식을 모아 관리하는 Nuxt 3 홈페이지입니다. 소개, 기록, 경기, 선수, MVP, 영상, 소식, 문의 화면을 만들고 게임원 HTML을 JSON으로 바꾸는 자동화 작업도 붙였습니다. 별도 서버 없이 경기 기록을 갱신할 수 있습니다.

@@ -31,20 +31,34 @@ export function useReducedEffects() {
     );
 }
 
-/** Apply preference and network changes immediately, with component-scoped cleanup. */
+const effectsListeners = new Set<(reduced: boolean) => void>();
+let stopWatchingEffects: (() => void) | undefined;
+
+/** Share browser listeners across components and release them after the last subscriber. */
 export function onReducedEffectsChange(callback: (reduced: boolean) => void) {
-    let dispose: (() => void) | undefined;
     onMounted(() => {
-        const queries = [window.matchMedia('(prefers-reduced-motion: reduce)'), window.matchMedia('(prefers-reduced-data: reduce)')];
-        const connection = (navigator as NavigatorWithPerformanceHints).connection;
-        const update = () => callback(useReducedEffects());
-        queries.forEach((query) => query.addEventListener('change', update));
-        connection?.addEventListener('change', update);
-        update();
-        dispose = () => {
-            queries.forEach((query) => query.removeEventListener('change', update));
-            connection?.removeEventListener('change', update);
-        };
+        if (!effectsListeners.size) {
+            const queries = [window.matchMedia('(prefers-reduced-motion: reduce)'), window.matchMedia('(prefers-reduced-data: reduce)')];
+            const connection = (navigator as NavigatorWithPerformanceHints).connection;
+            const update = () => {
+                const reduced = useReducedEffects();
+                effectsListeners.forEach((listener) => listener(reduced));
+            };
+            queries.forEach((query) => query.addEventListener('change', update));
+            connection?.addEventListener('change', update);
+            stopWatchingEffects = () => {
+                queries.forEach((query) => query.removeEventListener('change', update));
+                connection?.removeEventListener('change', update);
+            };
+        }
+        effectsListeners.add(callback);
+        callback(useReducedEffects());
     });
-    onBeforeUnmount(() => dispose?.());
+    onBeforeUnmount(() => {
+        effectsListeners.delete(callback);
+        if (!effectsListeners.size) {
+            stopWatchingEffects?.();
+            stopWatchingEffects = undefined;
+        }
+    });
 }

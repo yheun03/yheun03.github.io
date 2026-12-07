@@ -13,16 +13,14 @@
             <div
                 ref="preview"
                 class="home-approach__preview"
-                :class="[`home-approach__preview--${approachImages[visibleImage].shape}`, { 'is-ready': loadedImages.has(visibleImage) }]"
+                :class="[`home-approach__preview--${activeImage.shape}`, { 'is-ready': previewReady }]"
             >
                 <BaseMediaImage
-                    v-for="(image, index) in approachImages"
-                    :key="image.src"
-                    :src="resolveAppPath(image.src)"
-                    :alt="copy(image.altKo, image.altEn)"
-                    :class="{ 'is-active': visibleImage === index }"
-                    :aria-hidden="visibleImage !== index"
-                    @load="markLoaded(index)"
+                    :key="activeImage.src"
+                    :src="resolveAppPath(activeImage.src)"
+                    :alt="copy(activeImage.altKo, activeImage.altEn)"
+                    class="is-active"
+                    @load="previewReady = true"
                     sizes="(min-width: 641px) 25vw, 90vw"
                 />
             </div>
@@ -90,24 +88,13 @@ let pointerX = 0;
 let pointerY = 0;
 let dispose: (() => void) | undefined;
 let unmounted = false;
-const loadedImages = reactive(new Set<number>());
-const visibleImage = ref(0);
-
-async function markLoaded(index: number) {
-    const image = preview.value?.querySelectorAll('img')[index];
-    if (!image?.complete || !image.naturalWidth) return;
-    await image.decode().catch(() => {});
-    loadedImages.add(index);
-    if (index === activeApproach.value || !loadedImages.has(visibleImage.value)) visibleImage.value = index;
-}
+const activeImage = computed(() => approachImages[activeApproach.value]);
+const previewReady = ref(false);
 onMounted(() => {
-    preview.value?.querySelectorAll('img').forEach((image, index) => {
-        if (image.complete && image.naturalWidth) markLoaded(index);
-    });
+    const image = preview.value?.querySelector('img');
+    previewReady.value = Boolean(image?.complete && image.naturalWidth);
 });
-watch(activeApproach, (index) => {
-    if (loadedImages.has(index)) visibleImage.value = index;
-});
+watch(activeApproach, () => { previewReady.value = false; });
 
 // Reuse the deferred GSAP setup and keep the preview inside the image column.
 onMotionReady(async () => {
@@ -180,7 +167,7 @@ onBeforeUnmount(() => {
 });
 
 function previewApproach(event: PointerEvent, index: number) {
-    if (event.pointerType === 'mouse' || event.pointerType === 'pen') activeApproach.value = index;
+    if (!useReducedEffects() && (event.pointerType === 'mouse' || event.pointerType === 'pen')) activeApproach.value = index;
 }
 const approaches = computed(() => [
     {

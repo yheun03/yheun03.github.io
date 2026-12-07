@@ -77,3 +77,5 @@ usePortfolioSeo(() => ({
 
 const handleError = () => clearError({ redirect: '/' });
 </script>
+
+<style lang="scss" src="~/assets/style/pages/_error.scss"></style>

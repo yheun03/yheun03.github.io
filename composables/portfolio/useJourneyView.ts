@@ -1,6 +1,7 @@
 /** Display companies and their timelines from the most recent period. */
-export function useJourneyView() {
-    const { content } = useLocale();
+import type messages from '@i18n/ko.json';
+
+export function useJourneyView(blocks: Ref<typeof messages.content.journey>) {
 
     function periodValue(period: string) {
         const match = period.match(/(\d{4})(?:\.(\d{1,2}))?/);
@@ -14,7 +15,7 @@ export function useJourneyView() {
     }
 
     const affiliationBlocks = computed(() =>
-        content.value.journey
+        blocks.value
             .map((block) => ({
                 ...block,
                 timeline: [...block.timeline].sort((a, b) => periodValue(b.period) - periodValue(a.period)),

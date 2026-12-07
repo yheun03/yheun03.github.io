@@ -1,5 +1,5 @@
 // 현재 언어의 문구와 콘텐츠, 언어 전환 기능 제공
-import ko from '@i18n/ko.json';
+import ko from '@data/messages/ko.json';
 
 export type Locale = 'ko' | 'en';
 
@@ -14,7 +14,7 @@ function getMessages(locale: Locale) {
 
 async function loadMessages(locale: Locale) {
     if (locale !== 'en' || englishMessages) return;
-    const { default: messages } = await import('@i18n/en.json');
+    const { default: messages } = await import('@data/messages/en.json');
     englishMessages = messages as unknown as typeof ko;
 }
 

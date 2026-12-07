@@ -13,3 +13,6 @@ dist
 # Build-generated page data and responsive images
 public/content/
 public/assets/media/
+
+# Shared locale messages generated from i18n sources
+data/messages/

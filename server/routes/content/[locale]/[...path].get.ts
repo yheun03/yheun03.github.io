@@ -2,11 +2,17 @@ import { featuredWorks } from '~/data/featured-works.mjs';
 import type { WorkItem } from '@data/works';
 import ko from '~/data/works/ko.json';
 import en from '~/data/works/en.json';
+import koMessages from '@i18n/ko.json';
+import enMessages from '@i18n/en.json';
 
 // Nitro serves the same records during SSR that GitHub Pages serves as static JSON.
 export default defineEventHandler((event) => {
     const { locale, path } = getRouterParams(event);
     if (locale !== 'ko' && locale !== 'en') throw createError({ statusCode: 404 });
+    if (path === 'journey.json') {
+        const { journey, highlights } = (locale === 'ko' ? koMessages : enMessages).content;
+        return { journey, highlights };
+    }
     const works = (locale === 'ko' ? ko : en) as Record<'career' | 'personal', WorkItem[]>;
     if (path === 'featured.json') return featuredWorks(works.career);
     const navigation = /^navigation-(career|personal)\.json$/.exec(path ?? '');

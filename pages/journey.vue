@@ -33,7 +33,7 @@
                     <section v-for="key in highlightKeys" :key="key">
                         <h3>{{ t(`highlights.${key}`) }}</h3>
                         <ul>
-                            <li v-for="item in content.highlights[key]" :key="item">{{ item }}</li>
+                            <li v-for="item in highlights[key]" :key="item">{{ item }}</li>
                         </ul>
                     </section>
                 </div>
@@ -43,8 +43,18 @@
 </template>
 
 <script setup lang="ts">
-const { t, locale, content } = useLocale();
-const { affiliationBlocks } = useJourneyView();
+import type messages from '@i18n/ko.json';
+
+type JourneyContent = Pick<typeof messages.content, 'journey' | 'highlights'>;
+const { t, locale } = useLocale();
+const { resolveAppPath } = useAppPath();
+const { data: journeyContent } = await useAsyncData(
+    () => `journey-${locale.value}`,
+    () => $fetch<JourneyContent>(resolveAppPath(`/content/${locale.value}/journey.json`)),
+    { deep: false, default: () => ({ journey: [], highlights: { awards: [], certifications: [], roles: [], activities: [] } }) },
+);
+const { affiliationBlocks } = useJourneyView(computed(() => journeyContent.value.journey));
+const highlights = computed(() => journeyContent.value.highlights);
 const highlightKeys = ['awards', 'certifications', 'roles', 'activities'] as const;
 
 usePortfolioSeo(() => ({

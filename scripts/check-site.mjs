@@ -98,6 +98,11 @@ assert.ok(/<title>[^<]+<\/title>/.test(errorHtml), 'Error fallback must have a p
 assert.ok(/<noscript id="error-fallback"><main>/.test(errorHtml), 'Error fallback must provide content without JavaScript');
 for (const path of assets) assert.ok((await stat(join(directory, decodeURI(path)))).isFile(), `Missing image: ${path}`);
 for (const locale of ['ko', 'en']) {
+    const messages = JSON.parse(await readFile(`i18n/${locale}.json`, 'utf8'));
+    const journey = JSON.parse(await readFile(join(directory, 'content', locale, 'journey.json'), 'utf8'));
+    assert.deepEqual(journey, { journey: messages.content.journey, highlights: messages.content.highlights }, `${locale}: journey content differs from source`);
+    const shared = JSON.parse(await readFile(`data/messages/${locale}.json`, 'utf8'));
+    assert.ok(!('journey' in shared.content) && !('highlights' in shared.content), `${locale}: route content must stay out of shared messages`);
     const source = JSON.parse(await readFile(`data/works/${locale}.json`, 'utf8'));
     for (const [variant, items] of Object.entries(source)) {
         const list = JSON.parse(await readFile(join(directory, 'content', locale, `works-${variant}.json`), 'utf8'));

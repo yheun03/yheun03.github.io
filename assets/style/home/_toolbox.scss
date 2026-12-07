@@ -52,21 +52,6 @@
             }
         }
     }
-    &__showcase--interactive &__preview {
-        position: absolute;
-        left: 0;
-        top: 0;
-        opacity: 0;
-        clip-path: inset(50% 0 round 2px);
-        will-change: transform;
-    }
-    &__showcase--following &__preview.is-ready {
-        opacity: 1;
-        clip-path: inset(0 0 round 2px);
-    }
-    &__showcase--following &__preview--square.is-ready {
-        clip-path: inset(0 7% round 18px);
-    }
     &__list {
         margin: 0;
         padding: 0;
@@ -85,7 +70,7 @@
         h3 {
             margin: 0;
             color: inherit;
-            font-size: clamp(20px, 2.1vw, 32px);
+            font-size: var(--font-size-display-6);
             line-height: 1.2;
             letter-spacing: -0.04em;
             text-align: left;

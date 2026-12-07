@@ -6,8 +6,11 @@
 <script setup lang="ts">
 const { initLocale } = useLocale();
 
+onReducedEffectsChange((reduced) => {
+    document.documentElement.classList.toggle('reduce-effects', reduced);
+});
+
 onMounted(async () => {
-    document.documentElement.classList.toggle('reduce-effects', useReducedEffects());
     try {
         await initLocale();
     } catch {

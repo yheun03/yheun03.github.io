@@ -2,7 +2,7 @@
     background: #ebebeb;
 
     &__title {
-        font-size: 16px;
+        font-size: var(--font-size-label);
         letter-spacing: -0.02em;
     }
 
@@ -34,7 +34,7 @@
         border-top: 1px solid #bdbdbd;
 
         h3 {
-            font-size: 21px;
+            font-size: var(--font-size-title-1);
             margin: var(--space-fluid-md) 0 12px;
         }
         p {

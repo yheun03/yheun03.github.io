@@ -203,14 +203,17 @@
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 45px;
-    margin-top: 54px;
+    margin: 54px 0 0;
     > div {
+        display: flex;
+        flex-direction: column;
         border-top: 1px solid #b9c2cf;
         padding-top: 15px;
     }
-    strong {
-        display: block;
-        font-size: clamp(48px, 5vw, 76px);
+    dd {
+        order: -1;
+        margin: 0;
+        font-size: clamp(3rem, 5vw, 4.75rem);
         font-weight: 400;
         color: var(--color-primary);
         letter-spacing: -0.07em;
@@ -218,7 +221,7 @@
             font-size: 0.65em;
         }
     }
-    h3 {
+    dt {
         font-size: var(--font-size-xs);
     }
 }

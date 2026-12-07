@@ -99,7 +99,7 @@
         padding: 60px 5%;
     }
     .home-title {
-        font-size: 42px;
+        font-size: var(--font-size-display-3);
     }
     .home-about {
         display: block;
@@ -113,8 +113,8 @@
     .home-stats {
         margin-top: 35px;
         gap: 30px;
-        strong {
-            font-size: 50px;
+        dd {
+            font-size: 3.125rem;
         }
     }
     .home-works {
@@ -159,7 +159,7 @@
             min-height: 82px;
             padding: 20px 16px;
             h3 {
-                font-size: 20px;
+                font-size: var(--font-size-title-1);
             }
             p {
                 font-size: var(--font-size-body-1);
@@ -170,7 +170,7 @@
     }
     .home-process {
         &__title {
-            font-size: 16px;
+            font-size: var(--font-size-label);
         }
         &__grid {
             grid-template-columns: 1fr;

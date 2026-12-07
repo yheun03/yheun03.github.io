@@ -110,6 +110,11 @@ for (const locale of ['ko', 'en']) {
         for (const work of items) {
             const record = JSON.parse(await readFile(join(directory, 'content', locale, 'works', variant, `${work.id}.json`), 'utf8'));
             assert.deepEqual(record, work, `${locale}/${work.id}: static record differs from source`);
+            const images = new Set([...work.captures, ...Object.values(work.mockup ?? {}), work.thumbnail].filter(Boolean));
+            for (const src of images) {
+                if (!src.startsWith('/assets/')) continue;
+                assert.ok((await stat(join(directory, src))).isFile(), `${locale}/${work.id}: missing project asset ${src}`);
+            }
             for (const [src, device] of Object.entries(work.captureDevices ?? {})) {
                 assert.ok(work.captures.includes(src), `${locale}/${work.id}: device mapping references a missing capture`);
                 assert.ok(['desktop', 'tablet', 'mobile'].includes(device), `${locale}/${work.id}: unsupported capture device`);

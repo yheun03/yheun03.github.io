@@ -1,10 +1,10 @@
 <template>
     <section class="home-process home-section" aria-labelledby="process-title">
-        <h2 id="process-title" class="home-title" data-reveal="up">How I work</h2>
-        <p class="home-process__lead" data-reveal="up">
+        <h2 id="process-title" class="home-title" data-reveal>How I work</h2>
+        <p class="home-process__lead" data-reveal>
             {{ copy('작은 디테일이 모여, 좋은 경험이 됩니다.', 'Small details add up to a better experience.') }}
         </p>
-        <ol class="home-process__grid" data-reveal="stagger" role="list">
+        <ol class="home-process__grid" data-reveal role="list">
             <li v-for="(item, index) in principles" :key="item.title" class="home-process__step">
                 <BaseIndexLabel class="home-process__index" aria-hidden="true">[0{{ index + 1 }}]</BaseIndexLabel>
                 <h3>{{ item.title }}</h3>

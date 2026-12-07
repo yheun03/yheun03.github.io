@@ -1,5 +1,5 @@
 <template>
-    <section class="home-companies home-section" data-reveal="companies" aria-labelledby="companies-title">
+    <section class="home-companies home-section" data-reveal aria-labelledby="companies-title">
         <h2 id="companies-title" class="home-title home-companies__title">Clients &amp; Collaborators</h2>
         <div v-for="group in companyGroups" :key="group.id" class="home-companies__group">
             <h3>{{ group.title }}</h3>

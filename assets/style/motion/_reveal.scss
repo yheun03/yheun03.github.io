@@ -12,9 +12,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-    [data-reveal],
-    [data-reveal='stagger'] > *,
-    [data-reveal='companies'] .home-companies__logos > li {
+    [data-reveal] {
         opacity: 1 !important;
         transform: none !important;
         clip-path: none !important;

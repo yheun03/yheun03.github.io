@@ -1,4 +1,4 @@
-import { featuredWorks } from '../data/featured-works.mjs';
+import { featuredWorks, summarizeWorks, workNavigation } from '../data/work-summaries.mjs';
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
@@ -17,25 +17,9 @@ for (const locale of ['ko', 'en']) {
     await writeFile(join(directory, 'featured.json'), JSON.stringify(featuredWorks(works.career)));
     for (const [variant, items] of Object.entries(works)) {
         await mkdir(join(directory, 'works', variant), { recursive: true });
-        const navigation = items.map(({ id, title }) => ({ id, title }));
+        const navigation = workNavigation(items);
         await writeFile(join(directory, `navigation-${variant}.json`), JSON.stringify(navigation));
-        const summaries = items.map(({ id, category, title, period, type, role, tech, pin, languages, captures, thumbnail, mockup, captureDevices, captureNotice }) => ({
-            id,
-            category,
-            title,
-            period,
-            type,
-            role,
-            tech,
-            pin,
-            languages,
-            captures: captures.slice(0, 1),
-            ...(thumbnail ? { thumbnail } : {}),
-            ...(mockup ? { mockup } : {}),
-            ...(captureDevices?.[captures[0]] ? { captureDevices: { [captures[0]]: captureDevices[captures[0]] } } : {}),
-            ...(captureNotice ? { captureNotice } : {}),
-        }));
-        await writeFile(join(directory, `works-${variant}.json`), JSON.stringify(summaries));
+        await writeFile(join(directory, `works-${variant}.json`), JSON.stringify(summarizeWorks(items)));
         for (const work of items) await writeFile(join(directory, 'works', variant, `${work.id}.json`), JSON.stringify(work));
     }
 }

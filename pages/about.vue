@@ -1,18 +1,18 @@
 <template>
     <AppLayout>
         <article class="about-page" aria-labelledby="about-page-title">
-            <header class="page-heading" data-reveal="stagger">
+            <header class="page-heading" data-reveal>
                 <h1 id="about-page-title">About me</h1>
                 <p>{{ t('aboutMe.intro') }}</p>
             </header>
-            <section class="about-page__intro" data-reveal="stagger">
+            <section class="about-page__intro" data-reveal>
                 <h2>{{ t('aboutMe.titleLine1') }}<br />{{ t('aboutMe.titleLine2') }}</h2>
                 <div>
                     <p>{{ t('aboutMe.roleAnswer') }}</p>
                     <BaseLink class="page-text-link" href="/projects">{{ t('aboutMe.viewWorks') }} <span aria-hidden="true">↗</span></BaseLink>
                 </div>
             </section>
-            <section class="about-page__mindset" data-reveal="stagger">
+            <section class="about-page__mindset" data-reveal>
                 <h2>{{ t('aboutMe.beliefTitle') }}</h2>
                 <div>
                     <figure class="about-page__quote">

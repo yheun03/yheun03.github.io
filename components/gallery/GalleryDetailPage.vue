@@ -1,7 +1,7 @@
 <template>
     <AppLayout>
         <article class="gallery-detail section" aria-labelledby="project-title">
-            <nav class="gallery-detail__breadcrumb" data-reveal="up" :aria-label="t('gallery.breadcrumbLabel')">
+            <nav class="gallery-detail__breadcrumb" data-reveal :aria-label="t('gallery.breadcrumbLabel')">
                 <NuxtLink :to="config.basePath" class="gallery-detail__breadcrumb-link">
                     <svg
                         width="16"
@@ -23,7 +23,7 @@
             </nav>
 
             <header class="gallery-detail__header gallery-detail__hero">
-                <div class="gallery-detail__hero-copy" data-reveal="right">
+                <div class="gallery-detail__hero-copy" data-reveal>
                     <h1 id="project-title" class="gallery-detail__title">{{ work.title }}</h1>
                     <p class="gallery-detail__intro">{{ work.introduction }}</p>
                     <p v-if="work.links?.length" class="gallery-detail__links">
@@ -39,7 +39,7 @@
                 </div>
                 <figure
                     class="gallery-detail__cover"
-                    data-reveal="scale"
+                    data-reveal
                     :class="{ 'gallery-detail__cover--empty': isPlaceholderCapture(coverCapture) }"
                 >
                     <GalleryEmptyCapture v-if="isPlaceholderCapture(coverCapture)" :description="work.captureNotice" />
@@ -55,7 +55,7 @@
                 </figure>
             </header>
 
-            <dl class="gallery-detail__hero-meta" data-reveal="stagger">
+            <dl class="gallery-detail__hero-meta" data-reveal>
                 <div v-for="field in metaFields" :key="field">
                     <dt>{{ t(`gallery.${field}`) }}</dt>
                     <dd>{{ work[field] }}</dd>
@@ -63,12 +63,12 @@
             </dl>
 
             <section class="gallery-detail__brief" :aria-labelledby="briefTitleId">
-                <header class="gallery-detail__section-intro" data-reveal="up">
+                <header class="gallery-detail__section-intro" data-reveal>
                     <h2 :id="briefTitleId">{{ t('gallery.contributions') }}</h2>
                 </header>
 
                 <div class="gallery-detail__brief-grid">
-                    <section v-for="group in briefGroups" :key="group.key" class="gallery-detail__brief-card" data-reveal="up">
+                    <section v-for="group in briefGroups" :key="group.key" class="gallery-detail__brief-card" data-reveal>
                         <h3 class="gallery-detail__brief-label">{{ t(`gallery.${group.key}`) }}</h3>
                         <ul>
                             <li v-for="item in group.items" :key="item">{{ item }}</li>
@@ -77,7 +77,7 @@
                 </div>
             </section>
 
-            <section class="gallery-detail__technologies" :aria-labelledby="techTitleId" data-reveal="up">
+            <section class="gallery-detail__technologies" :aria-labelledby="techTitleId" data-reveal>
                 <header class="gallery-detail__section-intro">
                     <h2 :id="techTitleId">{{ t('gallery.technologies') }}</h2>
                 </header>
@@ -85,7 +85,7 @@
             </section>
 
             <section class="gallery-detail__story" :aria-labelledby="capturesTitleId">
-                <header class="gallery-detail__section-intro gallery-detail__section-intro--story" data-reveal="up">
+                <header class="gallery-detail__section-intro gallery-detail__section-intro--story" data-reveal>
                     <h2 :id="capturesTitleId">{{ t('gallery.captures') }}</h2>
                     <div v-if="galleryCaptures.length > 1" class="gallery-detail__capture-controls">
                         <span aria-hidden="true">{{ activeCaptureIndex + 1 }} / {{ galleryCaptures.length }}</span>
@@ -149,7 +149,7 @@
                     :id="capturePreviewId"
                     class="gallery-detail__figure"
                     :class="{ 'gallery-detail__figure--empty': isPlaceholderCapture(activeCapture) }"
-                    data-reveal="up"
+                    data-reveal
                 >
                     <div
                         :key="`${activeCapture}-${captureView}`"
@@ -210,7 +210,7 @@
                 </ol>
             </section>
 
-            <footer class="gallery-detail__end" data-reveal="up">
+            <footer class="gallery-detail__end" data-reveal>
                 <h2 class="gallery-detail__next-title">{{ t('gallery.nextProject') }}</h2>
                 <nav class="gallery-detail__next-list" :aria-label="t('gallery.nextProject')">
                     <NuxtLink v-for="item in nextWorks" :key="item.id" :to="`${config.basePath}/${item.id}`">

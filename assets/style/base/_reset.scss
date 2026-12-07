@@ -125,10 +125,6 @@ video {
     outline-offset: $space-1;
 }
 
-html.app--menu-open {
-    overflow: hidden;
-}
-
 .emoji {
     display: inline-grid;
     place-items: center;

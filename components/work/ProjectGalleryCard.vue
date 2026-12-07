@@ -3,7 +3,7 @@
         ref="cardRoot"
         :to="to"
         class="gallery-card"
-        data-reveal="up"
+        data-reveal
         @pointerenter="initMotion"
     >
         <div class="gallery-card__stage" :class="{ 'gallery-card__stage--empty': isPlaceholderCover }">

@@ -11,8 +11,7 @@
             <NuxtLink
                 to="/projects/framework"
                 class="home-hero__visual"
-                data-reveal="image"
-                data-parallax
+                data-reveal
                 :aria-label="copy('조앤소프트 프레임워크 프로젝트 보기', 'Explore the Jonsoft framework project')"
             >
                 <ProjectDeviceMockup
@@ -24,7 +23,7 @@
                 />
                 <span class="home-hero__visual-arrow" aria-hidden="true">↗</span>
             </NuxtLink>
-            <div class="home-hero__intro" data-reveal="stagger">
+            <div class="home-hero__intro" data-reveal>
                 <p v-if="locale === 'ko'"><strong>디자인을 웹 화면으로 구현하는</strong> <span class="home-hero__role">웹 퍼블리셔</span> 은영환입니다.</p>
                 <p v-else>
                     I’m Younghwan Eun, a <span class="home-hero__role">web publisher</span> who

@@ -1,13 +1,13 @@
 <template>
     <AppLayout>
         <article class="gallery-page" aria-labelledby="gallery-title">
-            <header class="page-heading" data-reveal="stagger">
+            <header class="page-heading" data-reveal>
                 <h1 id="gallery-title">
                     <template v-for="(line, index) in titleLines" :key="index"><br v-if="index" />{{ line }}</template>
                 </h1>
                 <p>{{ lead }}</p>
             </header>
-            <div class="gallery-page__toolbar" data-reveal="up" role="group" :aria-label="toolbarAriaLabel">
+            <div class="gallery-page__toolbar" data-reveal role="group" :aria-label="toolbarAriaLabel">
                 <GalleryMultiFilter
                     v-if="filterOptions.length"
                     :selected="filterModes"

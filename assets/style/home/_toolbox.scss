@@ -52,6 +52,10 @@
             }
         }
     }
+    &__showcase--interactive &__preview {
+        left: 0;
+        top: 0;
+    }
     &__list {
         margin: 0;
         padding: 0;

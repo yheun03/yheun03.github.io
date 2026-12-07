@@ -4,7 +4,12 @@
             <h2 id="approach-title" class="home-title">What I do</h2>
             <p>{{ copy('화면 구현부터 공통화와 운영까지 담당합니다.', 'From screen implementation to shared components and maintenance.') }}</p>
         </div>
-        <div class="home-approach__showcase" data-reveal="up">
+        <div
+            ref="showcase"
+            class="home-approach__showcase"
+            :class="{ 'home-approach__showcase--interactive': interactive }"
+            data-reveal="up"
+        >
             <div
                 ref="preview"
                 class="home-approach__preview"
@@ -21,7 +26,14 @@
                     sizes="(min-width: 641px) 25vw, 90vw"
                 />
             </div>
-            <ul class="home-approach__list" role="list">
+            <ul
+                class="home-approach__list"
+                role="list"
+                @pointerenter="enterPreview"
+                @pointermove="movePreview"
+                @pointerleave="leavePreview"
+                @pointercancel="leavePreview"
+            >
                 <li
                     v-for="(item, index) in approaches"
                     :key="item.title"
@@ -68,7 +80,16 @@ const approachImages = [
         shape: 'square',
     },
 ];
+const showcase = ref<HTMLElement | null>(null);
 const preview = ref<HTMLElement | null>(null);
+const interactive = ref(false);
+let moveX: ((value: number, start?: number) => void) | undefined;
+let moveY: ((value: number, start?: number) => void) | undefined;
+let pointerInside = false;
+let pointerX = 0;
+let pointerY = 0;
+let dispose: (() => void) | undefined;
+let unmounted = false;
 const loadedImages = reactive(new Set<number>());
 const visibleImage = ref(0);
 
@@ -86,6 +107,76 @@ onMounted(() => {
 });
 watch(activeApproach, (index) => {
     if (loadedImages.has(index)) visibleImage.value = index;
+});
+
+// Reuse the deferred GSAP setup and keep the preview inside the image column.
+onMotionReady(async () => {
+    if (unmounted || useReducedEffects() || !window.matchMedia('(min-width: 641px) and (hover: hover) and (pointer: fine)').matches) return;
+    try {
+        const { gsap } = await import('gsap');
+        if (unmounted || !showcase.value || !preview.value || useReducedEffects()) return;
+        const media = gsap.matchMedia();
+        media.add('(min-width: 641px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)', () => {
+            if (useReducedEffects()) return;
+            const image = preview.value!;
+            gsap.set(image, { x: showcase.value!.clientWidth * 0.07, y: 0 });
+            moveX = gsap.quickTo(image, 'x', { duration: 0.4, ease: 'power3.out' });
+            moveY = gsap.quickTo(image, 'y', { duration: 0.4, ease: 'power3.out' });
+            interactive.value = true;
+            updatePreview(true);
+            const resizeObserver = new ResizeObserver(() => updatePreview(true));
+            resizeObserver.observe(showcase.value!);
+            return () => {
+                resizeObserver.disconnect();
+                interactive.value = false;
+                moveX = undefined;
+                moveY = undefined;
+            };
+        });
+        dispose = () => media.revert();
+    } catch {
+        // A failed decorative chunk must leave the static preview usable.
+    }
+});
+
+onReducedEffectsChange((reduced) => {
+    if (reduced) dispose?.();
+});
+
+function updatePreview(snap = false) {
+    if (!interactive.value || !showcase.value || !preview.value) return;
+    const bounds = showcase.value.getBoundingClientRect();
+    const image = preview.value;
+    // The list's text starts at 36%; reserve a gap so the image cannot cover it.
+    const maxX = Math.max(0, bounds.width * 0.36 - image.offsetWidth - 16);
+    const maxY = Math.max(0, bounds.height - image.offsetHeight);
+    const x = pointerInside ? Math.min(1, Math.max(0, (pointerX - bounds.left) / bounds.width)) * maxX : Math.min(maxX, bounds.width * 0.07);
+    const y = pointerInside ? Math.min(maxY, Math.max(0, pointerY - bounds.top - image.offsetHeight / 2)) : 0;
+    moveX?.(x, snap ? x : undefined);
+    moveY?.(y, snap ? y : undefined);
+}
+
+function enterPreview(event: PointerEvent) {
+    if (event.pointerType === 'touch') return;
+    pointerInside = true;
+    movePreview(event);
+}
+
+function movePreview(event: PointerEvent) {
+    if (event.pointerType === 'touch') return;
+    pointerX = event.clientX;
+    pointerY = event.clientY;
+    updatePreview();
+}
+
+function leavePreview() {
+    pointerInside = false;
+    updatePreview();
+}
+
+onBeforeUnmount(() => {
+    unmounted = true;
+    dispose?.();
 });
 
 function previewApproach(event: PointerEvent, index: number) {

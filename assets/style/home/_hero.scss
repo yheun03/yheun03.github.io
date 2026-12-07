@@ -22,9 +22,10 @@
         overflow: clip;
         padding: 0.12em 0.06em 0.15em 0;
         margin: -0.12em -0.06em -0.15em 0;
-    }
-    &__line-inner {
-        transform-origin: left bottom;
+
+        &-inner {
+            transform-origin: left bottom;
+        }
     }
     &__heading h1 &__subtitle {
         margin-top: 24px;
@@ -53,13 +54,14 @@
         .project-mockup {
             width: 100%;
         }
-    }
-    &__visual-arrow {
-        position: absolute;
-        right: 22px;
-        bottom: 14px;
-        font-size: 30px;
-        color: #264777;
+
+        &-arrow {
+            position: absolute;
+            right: 22px;
+            bottom: 14px;
+            font-size: 30px;
+            color: #264777;
+        }
     }
     &__intro {
         > p:first-child {
@@ -69,7 +71,6 @@
             letter-spacing: -0.055em;
         }
         > p:nth-child(2) {
-            max-width: 360px;
             color: var(--color-text-muted);
             font-size: var(--font-size-body-1);
             line-height: 1.9;

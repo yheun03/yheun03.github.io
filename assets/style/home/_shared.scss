@@ -103,53 +103,66 @@
             opacity 0.2s;
     }
     // Compensate for stroke density and transparent space inside each asset.
-    &__logo--hanjinkal {
-        --logo-scale: 1.04;
-        --logo-opacity: 0.72;
-    }
-    &__logo--spsamhwa {
-        --logo-scale: 1.04;
-        --logo-opacity: 0.75;
-    }
-    &__logo--orchem {
-        --logo-scale: 0.86;
-        --logo-opacity: 0.63;
-    }
-    &__logo--kdone {
-        --logo-scale: 0.75;
-        --logo-opacity: 0.57;
-    }
-    &__logo--hanon {
-        --logo-scale: 0.82;
-        --logo-opacity: 0.69;
-    }
-    &__logo--kleannara {
-        --logo-scale: 0.98;
-        --logo-opacity: 0.72;
-    }
-    &__logo--jonsoft {
-        --logo-scale: 0.78;
-        --logo-opacity: 0.57;
-    }
-    &__logo--daeyang {
-        --logo-scale: 1.05;
-        --logo-opacity: 0.67;
-    }
-    &__logo--tailim {
-        --logo-scale: 1.06;
-        --logo-opacity: 0.71;
-    }
-    &__logo--inu {
-        --logo-scale: 1.3;
-        --logo-opacity: 0.86;
-    }
-    &__logo--concentrix {
-        --logo-scale: 1.25;
-        --logo-opacity: 0.9;
-    }
-    &__logo--i-on {
-        --logo-scale: 1.35;
-        --logo-opacity: 1;
+    &__logo {
+        &--hanjinkal {
+            --logo-scale: 1.04;
+            --logo-opacity: 0.72;
+        }
+
+        &--spsamhwa {
+            --logo-scale: 1.04;
+            --logo-opacity: 0.75;
+        }
+
+        &--orchem {
+            --logo-scale: 0.86;
+            --logo-opacity: 0.63;
+        }
+
+        &--kdone {
+            --logo-scale: 0.75;
+            --logo-opacity: 0.57;
+        }
+
+        &--hanon {
+            --logo-scale: 0.82;
+            --logo-opacity: 0.69;
+        }
+
+        &--kleannara {
+            --logo-scale: 0.98;
+            --logo-opacity: 0.72;
+        }
+
+        &--jonsoft {
+            --logo-scale: 0.78;
+            --logo-opacity: 0.57;
+        }
+
+        &--daeyang {
+            --logo-scale: 1.05;
+            --logo-opacity: 0.67;
+        }
+
+        &--tailim {
+            --logo-scale: 1.06;
+            --logo-opacity: 0.71;
+        }
+
+        &--inu {
+            --logo-scale: 1.3;
+            --logo-opacity: 0.86;
+        }
+
+        &--concentrix {
+            --logo-scale: 1.25;
+            --logo-opacity: 0.9;
+        }
+
+        &--i-on {
+            --logo-scale: 1.35;
+            --logo-opacity: 1;
+        }
     }
 }
 
@@ -186,7 +199,6 @@
     &__content {
         > p:nth-child(2) {
             margin-top: 24px;
-            max-width: 650px;
             color: var(--color-text-muted);
             line-height: 1.9;
         }

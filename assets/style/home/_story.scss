@@ -8,13 +8,12 @@
         outline-color: #b6c1ce;
     }
     &__heading {
-        display: flex;
-        justify-content: space-between;
+        display: grid;
+        grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
         align-items: end;
         gap: 45px;
         margin-bottom: 55px;
         > p {
-            max-width: 285px;
             font-size: var(--font-size-body-1);
             color: #b6c1ce;
             line-height: 1.8;

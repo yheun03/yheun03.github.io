@@ -1,4 +1,4 @@
-# 은영환 · Younghwan Eun
+# 은영환, Younghwan Eun
 
 > 기업 홈페이지와 업무 시스템의 HTML, SCSS 퍼블리싱, Vue 3 UI 개발과 운영, 유지보수를 맡아 온 웹 퍼블리셔 은영환입니다.
 

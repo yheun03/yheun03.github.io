@@ -43,6 +43,7 @@
                         :alt="devices.length > 1 ? `${alt} (${deviceLabels[device.type]})` : alt"
                         :sizes="captureSizes ?? sizes"
                         :priority="priority"
+                        :preview="!scrollable && device.type === 'desktop'"
                     />
                 </div>
             </div>

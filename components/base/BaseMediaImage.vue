@@ -26,11 +26,16 @@ const props = withDefaults(
         eager?: boolean;
         responsive?: boolean;
         thumbnail?: boolean;
+        preview?: boolean;
     }>(),
-    { sizes: '(min-width: 1024px) 45vw, 90vw', priority: false, eager: false, responsive: true, thumbnail: false },
+    { sizes: '(min-width: 1024px) 45vw, 90vw', priority: false, eager: false, responsive: true, thumbnail: false, preview: false },
 );
 
-const image = computed(() => getMediaImage(props.src));
+const image = computed(() => {
+    const info = getMediaImage(props.src);
+    if (!info || !props.preview || !props.responsive || props.thumbnail || !props.src.includes('/projects/')) return info;
+    return { ...info, base: `${info.base}-preview`, height: Math.min(info.height, Math.round(info.width / 1.6)) };
+});
 const thumbnailSrc = computed(() => props.thumbnail && props.src.includes('/assets/images/projects/') && image.value ? `${image.value.base}-thumb.webp` : undefined);
 const sources = computed(() => {
     const info = image.value;

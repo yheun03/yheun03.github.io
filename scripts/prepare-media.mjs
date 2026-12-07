@@ -23,6 +23,22 @@ for (const file of files) {
     for (const size of widths) {
         const output = join(outputDir, `${name}-${size}.webp`);
         expected.add(output);
+        // Static desktop mockups only expose the top 16:10 screen, not the full page.
+        if (name.startsWith('projects/')) {
+            const preview = join(outputDir, `${name}-preview-${size}.webp`);
+            expected.add(preview);
+            const cachedPreview = await stat(preview).catch(() => null);
+            if (!cachedPreview || cachedPreview.mtimeMs < modified) {
+                await mkdir(dirname(preview), { recursive: true });
+                await sharp(file).rotate().resize({
+                    width: size,
+                    height: Math.max(1, Math.min(Math.round(size * height / width), Math.round(size / 1.6))),
+                    fit: 'cover',
+                    position: 'top',
+                    withoutEnlargement: true,
+                }).webp({ quality: 80, effort: 5 }).toFile(preview);
+            }
+        }
         const cached = await stat(output).catch(() => null);
         if (cached && cached.mtimeMs >= modified) continue;
         await mkdir(dirname(output), { recursive: true });

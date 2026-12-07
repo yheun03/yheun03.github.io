@@ -36,17 +36,17 @@ const companies = [
     { id: 'hanon', group: 'web', name: 'Hanon Systems 한온시스템', file: 'hanon.svg', project: 'hanon' },
     { id: 'kleannara', group: 'systems', name: '깨끗한나라', file: 'kleannara.webp', project: 'oms' },
     { id: 'jonsoft', group: 'collaboration', name: '조앤소프트', file: 'jonsoft.svg', project: 'framework' },
-    { id: 'daeyang', group: 'systems', name: '대양그룹 (대양제지·대양판지)', file: 'daeyang.webp', project: 'scm-daeyang-paper' },
+    { id: 'daeyang', group: 'systems', name: '대양그룹 (대양제지, 대양판지)', file: 'daeyang.webp', project: 'scm-daeyang-paper' },
     { id: 'tailim', group: 'systems', name: '태림', file: 'tailim.webp', project: 'tos-renewal' },
     { id: 'inu', group: 'web', name: '인천대학교', file: 'inu.webp', project: 'incheon-university' },
-    { id: 'concentrix', group: 'collaboration', name: '콘센트릭스 · 한진칼 프로젝트 협업', file: 'concentrix.webp', project: 'hanjinkal' },
-    { id: 'i-on', group: 'collaboration', name: '아이온커뮤니케이션즈 · 한진칼 프로젝트 협업', file: 'i-on.webp', project: 'hanjinkal' },
+    { id: 'concentrix', group: 'collaboration', name: '콘센트릭스, 한진칼 프로젝트 협업', file: 'concentrix.webp', project: 'hanjinkal' },
+    { id: 'i-on', group: 'collaboration', name: '아이온커뮤니케이션즈, 한진칼 프로젝트 협업', file: 'i-on.webp', project: 'hanjinkal' },
 ];
 const companyGroups = computed(() =>
     [
         { id: 'web', title: copy('기업 웹사이트', 'Corporate websites') },
-        { id: 'systems', title: copy('제조·물류 시스템', 'Manufacturing & logistics') },
-        { id: 'collaboration', title: copy('사내 개발·기술 협업', 'In-house development & collaboration') },
+        { id: 'systems', title: copy('제조, 물류 시스템', 'Manufacturing & logistics') },
+        { id: 'collaboration', title: copy('사내 개발, 기술 협업', 'In-house development & collaboration') },
     ].map((group) => {
         const projects = new Map<string, typeof companies>();
         for (const company of companies.filter((item) => item.group === group.id)) {

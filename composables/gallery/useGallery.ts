@@ -1,4 +1,4 @@
-// 갤러리(실무·개인) 필터·정렬·SEO·상세 라우트 작업 조회
+// 갤러리(실무, 개인) 필터, 정렬, SEO, 상세 라우트 작업 조회
 import type { WorkItem, WorkSummary } from '@data/works';
 
 export type GalleryArchiveVariant = 'career' | 'personal';

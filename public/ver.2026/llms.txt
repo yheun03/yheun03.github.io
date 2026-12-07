@@ -23,7 +23,7 @@
 - [포트폴리오 홈](https://yheun03.github.io/): 핵심 역량과 소개, 연락처
 - [실무 프로젝트](https://yheun03.github.io/projects/): 실무 역할과 기여 내역
 - [개인 프로젝트](https://yheun03.github.io/personal/): 학습과 개선을 위해 만든 개인 작업
-- [Flight Shade](https://yheun03.github.io/personal/flight-shade/): 비행 경로의 태양 방향을 계산해 그늘·햇빛·일출·일몰 선호에 맞는 창가 좌석을 추천하는 Vue 3 서비스
+- [Flight Shade](https://yheun03.github.io/personal/flight-shade/): 비행 경로의 태양 방향을 계산해 그늘, 햇빛, 일출, 일몰 선호에 맞는 창가 좌석을 추천하는 Vue 3 서비스
 - [Planearby](https://yheun03.github.io/personal/planearby/): 반경 30km 항공기를 레이더와 공항 전광판으로 보여 주는 Vue 3 대시보드
 - [성장 여정](https://yheun03.github.io/journey/): 경력과 학습 흐름
 - [이력서](https://github.com/yheun03/yheun03.github.io/blob/main/RESUME.md): 경력, 학력, 기술 요약

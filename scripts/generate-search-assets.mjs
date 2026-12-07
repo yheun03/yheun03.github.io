@@ -48,7 +48,7 @@ ${pages
 );
 await writeFile(
     'public/llms.txt',
-    `# 은영환 · Younghwan Eun
+    `# 은영환, Younghwan Eun
 
 > ${content.seo.description}
 

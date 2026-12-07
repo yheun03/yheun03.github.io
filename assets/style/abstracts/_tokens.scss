@@ -64,7 +64,7 @@
     --layout-header-height: 66px;
 }
 
-/* Responsive :root — tablet (768–1023) · mobile (≤767) · desktop = :root baseline */
+/* Responsive :root — tablet (768–1023), mobile (≤767), desktop = :root baseline */
 
 @media (min-width: #{$bp-min-tablet}) and (max-width: #{$bp-max-tablet}) {
     :root {

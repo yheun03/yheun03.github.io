@@ -33,9 +33,9 @@ HTML과 SCSS를 중심으로 웹 UI를 구현해 온 7년차 웹 퍼블리셔입
 
 Nuxt 3와 Vue 3를 기반으로 제작한 정적 포트폴리오 사이트입니다. Node.js 20.19 이상 또는 22.12 이상의 지원 버전을 사용합니다.
 
-프로젝트 원본은 `data/works/ko.json`과 `en.json`에서 관리합니다. `prepare:assets`가 목록 요약과 개별 프로젝트 JSON, 반응형 WebP 이미지, 사이트맵·RSS·`llms.txt`를 생성합니다. 생성된 JSON과 이미지는 Git에 포함하지 않으며 `dev`, `generate`, `postinstall`에서 준비합니다.
+프로젝트 원본은 `data/works/ko.json`과 `en.json`에서 관리합니다. `prepare:assets`가 목록 요약과 개별 프로젝트 JSON, 반응형 WebP 이미지, 사이트맵, RSS, `llms.txt`를 생성합니다. 생성된 JSON과 이미지는 Git에 포함하지 않으며 `dev`, `generate`, `postinstall`에서 준비합니다.
 
-화면에서는 `useAsyncData`로 필요한 목록 또는 한 프로젝트만 읽고 Nuxt의 정적 payload를 재사용합니다. 새 이미지에는 `BaseMediaImage`와 실제 표시 크기에 맞는 `sizes`를 사용합니다. 첫 화면의 핵심 이미지에만 `priority`를 지정합니다. 홈·소개·경력·갤러리 스타일은 해당 화면에서 불러오고 공통 SCSS에는 실제 공통 요소만 둡니다.
+화면에서는 `useAsyncData`로 필요한 목록 또는 한 프로젝트만 읽고 Nuxt의 정적 payload를 재사용합니다. 새 이미지에는 `BaseMediaImage`와 실제 표시 크기에 맞는 `sizes`를 사용합니다. 첫 화면의 핵심 이미지에만 `priority`를 지정합니다. 홈, 소개, 경력, 갤러리 스타일은 해당 화면에서 불러오고 공통 SCSS에는 실제 공통 요소만 둡니다.
 
 ```bash
 npm install

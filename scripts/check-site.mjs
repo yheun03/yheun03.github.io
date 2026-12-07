@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFile, stat } from 'node:fs/promises';
+import { readFile, readdir, stat } from 'node:fs/promises';
 import { join } from 'node:path';
 
 // Reviewed capture types: long desktop pages must not be confused with mobile UI.
@@ -9,6 +9,15 @@ const expectedCaptureDevices = {
 };
 
 const directory = '.output/public';
+const forbiddenSeparator = new RegExp(`${String.fromCodePoint(0xb7)}|&middot;|&#(?:0*183|x0*b7);|\\\\u00b7`, 'i');
+const textExtensions = /\.(?:html|json|xml|txt|js|css|svg|webmanifest)$/i;
+const outputEntries = await readdir(directory, { recursive: true, withFileTypes: true });
+for (const entry of outputEntries) {
+    if (!entry.isFile() || !textExtensions.test(entry.name)) continue;
+    const path = join(entry.parentPath, entry.name);
+    const text = await readFile(path, 'utf8');
+    assert.ok(!forbiddenSeparator.test(text), `${path}: disallowed U+00B7 separator`);
+}
 const origin = 'https://yheun03.github.io';
 const checkAnalytics = process.argv.includes('--analytics');
 const sitemap = await readFile(join(directory, 'sitemap.xml'), 'utf8');

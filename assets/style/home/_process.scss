@@ -2,16 +2,11 @@
     background: #ebebeb;
 
     &__lead {
-        margin-top: 55px;
-        color: var(--color-text-heading);
-        font-size: clamp(28px, 4vw, 60px);
-        line-height: 1.3;
-        letter-spacing: -0.055em;
-
-        span {
-            display: block;
-            color: var(--color-text-muted);
-        }
+        margin-top: 24px;
+        color: var(--color-text-muted);
+        font-size: var(--font-size-body-1);
+        font-weight: var(--font-weight-regular);
+        line-height: 1.8;
     }
 
     &__grid {

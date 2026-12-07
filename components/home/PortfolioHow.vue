@@ -1,9 +1,8 @@
 <template>
     <section class="home-process home-section" aria-labelledby="process-title">
         <h2 id="process-title" class="home-title" data-reveal="up">How I work</h2>
-        <p class="home-process__lead" data-reveal="title">
-            {{ copy('작은 디테일이 모여,', 'Small details add up') }}
-            <span>{{ copy('좋은 경험이 됩니다.', 'to a better experience.') }}</span>
+        <p class="home-process__lead" data-reveal="up">
+            {{ copy('작은 디테일이 모여, 좋은 경험이 됩니다.', 'Small details add up to a better experience.') }}
         </p>
         <ol class="home-process__grid" data-reveal="stagger" role="list">
             <li v-for="(item, index) in principles" :key="item.title" class="home-process__step">

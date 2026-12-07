@@ -32,12 +32,8 @@
 }
 
 .home-companies {
-    padding: 48px 5% 0;
     &__title {
-        margin-bottom: 28px;
-        color: var(--color-text-muted);
-        font-size: var(--font-size-xs);
-        letter-spacing: -0.02em;
+        margin-bottom: 55px;
     }
     &__group {
         display: grid;

@@ -80,7 +80,9 @@
         }
     }
     .home-companies {
-        padding-top: 32px;
+        &__title {
+            margin-bottom: 30px;
+        }
         &__group {
             grid-template-columns: 1fr;
             gap: 12px;
@@ -169,8 +171,8 @@
         }
     }
     .home-process {
-        &__title {
-            font-size: var(--font-size-label);
+        &__lead {
+            margin-top: 30px;
         }
         &__grid {
             grid-template-columns: 1fr;

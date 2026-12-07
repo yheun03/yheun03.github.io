@@ -1,13 +1,8 @@
 .home-process {
     background: #ebebeb;
 
-    &__title {
-        font-size: var(--font-size-label);
-        letter-spacing: -0.02em;
-    }
-
     &__lead {
-        margin-top: var(--space-fluid-lg);
+        margin-top: 55px;
         color: var(--color-text-heading);
         font-size: clamp(28px, 4vw, 60px);
         line-height: 1.3;

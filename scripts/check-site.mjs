@@ -110,7 +110,8 @@ for (const locale of ['ko', 'en']) {
                 assert.ok(['desktop', 'tablet', 'mobile'].includes(device), `${locale}/${work.id}: unsupported capture device`);
             }
             const summary = list.find((item) => item.id === work.id);
-            assert.deepEqual(summary?.captureDevices, work.captureDevices, `${locale}/${work.id}: summary capture devices differ from source`);
+            const coverDevice = work.captureDevices?.[work.captures[0]];
+            assert.deepEqual(summary?.captureDevices, coverDevice ? { [work.captures[0]]: coverDevice } : undefined, `${locale}/${work.id}: summary cover device differs from source`);
             if (expectedCaptureDevices[work.id]) {
                 assert.deepEqual(
                     work.captures.map((src) => work.captureDevices?.[src]),

@@ -64,13 +64,6 @@ const titleLines = computed(() => (locale.value === 'en' ? t(titleKey).split(' '
 const sortDropdown = ref<HTMLDetailsElement | null>(null);
 const selectedSortLabel = computed(() => sortOptions.value.find((option) => option.value === sortMode.value)?.label);
 
-watch(filteredWorks, async () => {
-    if (!import.meta.client || useReducedEffects()) return;
-    await nextTick();
-    const { ScrollTrigger } = await import('gsap/ScrollTrigger');
-    ScrollTrigger.refresh(true);
-}, { flush: 'post' });
-
 function closeSort(returnFocus = false) {
     if (!sortDropdown.value?.open) return;
     sortDropdown.value.open = false;

@@ -13,7 +13,7 @@ export default defineEventHandler((event) => {
     if (navigation) return works[navigation[1] as 'career' | 'personal'].map(({ id, title }) => ({ id, title }));
     const archive = /^works-(career|personal)\.json$/.exec(path ?? '');
     if (archive) {
-        return works[archive[1] as 'career' | 'personal'].map(({ id, category, title, period, type, role, tech, pin, languages, captures, thumbnail, mockup, captureNotice }) => ({
+        return works[archive[1] as 'career' | 'personal'].map(({ id, category, title, period, type, role, tech, pin, languages, captures, thumbnail, mockup, captureDevices, captureNotice }) => ({
             id,
             category,
             title,
@@ -26,6 +26,7 @@ export default defineEventHandler((event) => {
             captures: captures.slice(0, 1),
             ...(thumbnail ? { thumbnail } : {}),
             ...(mockup ? { mockup } : {}),
+            ...(captureDevices?.[captures[0]] ? { captureDevices: { [captures[0]]: captureDevices[captures[0]] } } : {}),
             ...(captureNotice ? { captureNotice } : {}),
         }));
     }

@@ -27,7 +27,7 @@ for (const locale of ['ko', 'en']) {
             captures: captures.slice(0, 1),
             ...(thumbnail ? { thumbnail } : {}),
             ...(mockup ? { mockup } : {}),
-            ...(captureDevices ? { captureDevices } : {}),
+            ...(captureDevices?.[captures[0]] ? { captureDevices: { [captures[0]]: captureDevices[captures[0]] } } : {}),
             ...(captureNotice ? { captureNotice } : {}),
         }));
         await writeFile(join(directory, `works-${variant}.json`), JSON.stringify(summaries));

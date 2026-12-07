@@ -1,8 +1,8 @@
 <template>
     <AppLayout home>
         <PortfolioHero />
-        <PortfolioProof />
         <PortfolioAboutIntro />
+        <PortfolioProof />
         <PortfolioShowcase />
         <PortfolioToolbox />
         <PortfolioHow />

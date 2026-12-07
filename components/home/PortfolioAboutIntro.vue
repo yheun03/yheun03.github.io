@@ -1,6 +1,12 @@
 <template>
     <section id="about" class="home-about home-section" aria-labelledby="about-title">
-        <h2 id="about-title" class="home-title" data-reveal>About</h2>
+        <div class="home-about__heading" data-reveal>
+            <h2 id="about-title" class="home-title">About</h2>
+            <figure class="home-about__image">
+                <BaseMediaImage :src="resolveAppPath('/assets/images/capabilities/publishing.webp')" alt="" sizes="(min-width: 641px) 32vw, 90vw" />
+                <figcaption><span>DESIGN → CODE</span><span>02 / PRACTICE</span></figcaption>
+            </figure>
+        </div>
         <div class="home-about__content" data-reveal>
             <p v-if="locale === 'ko'" class="home-about__statement">
                 <strong>기업 홈페이지부터 제조와 물류 시스템까지</strong> 구현하고 운영해 왔습니다.
@@ -19,20 +25,13 @@
             <NuxtLink class="home-text-link" to="/about"
                 >{{ copy('경력 자세히 보기', 'More about my experience') }} <span aria-hidden="true">↗</span></NuxtLink
             >
-            <dl class="home-stats">
-                <div v-for="stat in profile.stats" :key="stat.label">
-                    <dt>{{ stat.label }}</dt>
-                    <dd>
-                        {{ stat.value }}<span>{{ stat.suffix }}</span>
-                    </dd>
-                </div>
-            </dl>
+
         </div>
     </section>
 </template>
 
 <script setup lang="ts">
-const { locale, content } = useLocale();
+const { locale } = useLocale();
+const { resolveAppPath } = useAppPath();
 const copy = (ko: string, en: string) => (locale.value === 'ko' ? ko : en);
-const profile = computed(() => content.value.profile);
 </script>

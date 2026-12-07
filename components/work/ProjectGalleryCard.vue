@@ -15,8 +15,8 @@
                     :mockup="work.mockup"
                     :device="work.captureDevices?.[coverCapture]"
                     :alt="`${work.title} ${t('gallery.captures')}`"
-                    sizes="(min-width: 641px) 36vw, 70vw"
-                    capture-sizes="(min-width: 641px) 28vw, 55vw"
+                    :sizes="sizes"
+                    :capture-sizes="captureSizes"
                 />
             </div>
         </div>
@@ -38,8 +38,14 @@ const props = withDefaults(
         priority?: boolean;
         to: string;
         headingTag?: 'h2' | 'h3';
+        sizes?: string;
+        captureSizes?: string;
     }>(),
-    { headingTag: 'h2' },
+    {
+        headingTag: 'h2',
+        sizes: '(min-width: 641px) 36vw, 70vw',
+        captureSizes: '(min-width: 641px) 28vw, 55vw',
+    },
 );
 
 const coverCapture = computed(() => props.work.captures[0] || '');

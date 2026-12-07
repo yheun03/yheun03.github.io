@@ -7,8 +7,19 @@
             </p>
         </div>
         <ul class="home-works__grid" role="list">
-            <li v-for="work in selectedWorks" :key="work.id" class="home-works__item">
-                <ProjectGalleryCard :work="work" :to="`/projects/${work.id}`" heading-tag="h3" />
+            <li v-for="(work, index) in selectedWorks" :key="work.id" class="home-works__item">
+                <p class="home-works__index" aria-hidden="true">{{ String(index + 1).padStart(2, '0') }} / SELECTED WORK</p>
+                <ProjectGalleryCard
+                    :work="work"
+                    :to="`/projects/${work.id}`"
+                    heading-tag="h3"
+                    :sizes="index % 4 === 1 || index % 4 === 2
+                        ? '(min-width: 1001px) 27vw, (min-width: 641px) 33vw, 65vw'
+                        : '(min-width: 1001px) 38vw, (min-width: 641px) 33vw, 65vw'"
+                    :capture-sizes="index % 4 === 1 || index % 4 === 2
+                        ? '(min-width: 1001px) 21vw, (min-width: 641px) 25vw, 50vw'
+                        : '(min-width: 1001px) 29vw, (min-width: 641px) 25vw, 50vw'"
+                />
             </li>
         </ul>
         <div class="home-works__more" data-reveal>

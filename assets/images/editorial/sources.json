@@ -1,0 +1,11 @@
+{
+  "assets": [
+    {
+      "file": "blue-composition.webp",
+      "created": "2026-12-07",
+      "tool": "OpenAI built-in image_gen",
+      "purpose": "Decorative editorial still life for the portfolio. It does not depict client work or an actual project.",
+      "prompt": "Use case: photorealistic-natural. Asset type: portrait editorial still-life photo for a web publisher portfolio, 4:5 portrait composition, at least 1024 by 1280. Primary request: a refined modernist arrangement of just three physical elements: one tall translucent cobalt blue acrylic panel, one smaller opaque cobalt blue rectangular slab, and a single folded ivory sheet of heavy fine-grain paper. The dominant blue is #2451e6. Place the forms on a pale warm-gray studio surface, with an ivory studio wall and hard directional side light creating strong crisp architectural shadows. The translucent panel projects a subtle blue shadow. Photorealistic material texture and subtle paper fibers, clean sharp edges, tangible acrylic depth, sophisticated editorial art direction and asymmetrical composition. Close still-life framing, full bleed image. Mood: restrained, precise, quietly confident. No people, no technology hardware, no interface screens, no words, no letters, no logos, no watermark, no extra decorative objects, no gradients or glowing lights. This is decorative abstract editorial imagery, not a representation of actual client work."
+    }
+  ]
+}

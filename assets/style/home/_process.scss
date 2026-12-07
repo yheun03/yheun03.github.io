@@ -1,5 +1,5 @@
 .home-process {
-    background: #ebebeb;
+    background: #eaf0fb;
 
     &__lead {
         margin-top: 24px;
@@ -35,6 +35,6 @@
     }
 
     &__index {
-        color: #b9380c;
+        color: var(--color-primary);
     }
 }

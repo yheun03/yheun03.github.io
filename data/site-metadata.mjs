@@ -1,6 +1,7 @@
 // 본문을 검토한 날짜만 기록한다. 빌드 시각이나 CSS 변경일로 일괄 갱신하지 않는다.
 export const pageModifiedDates = {
-    '/': '2026-12-02',
+    '/': '2026-12-08',
+    '/about/': '2026-12-08',
     '/personal/portfolio-2027-design-system/': '2026-12-08',
 };
 

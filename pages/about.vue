@@ -15,14 +15,9 @@
             <section class="about-page__mindset" data-reveal>
                 <h2>{{ t('aboutMe.beliefTitle') }}</h2>
                 <div>
-                    <figure class="about-page__quote">
-                        <blockquote>
-                            <p>{{ t('aboutMe.beliefLine1') }} {{ t('aboutMe.beliefLine2') }}</p>
-                        </blockquote>
-                        <figcaption>{{ t('aboutMe.beliefSource') }}</figcaption>
-                    </figure>
+                    <p class="about-page__principle">{{ t('aboutMe.beliefStatement') }}</p>
                     <p>{{ t('aboutMe.beliefDescription') }}</p>
-                    <div class="about-page__personality">
+                    <div class="about-page__approach">
                         <h3>{{ t('aboutMe.personalityTitle') }}</h3>
                         <p>{{ t('aboutMe.personalityDescription') }}</p>
                     </div>
@@ -77,7 +72,7 @@ usePortfolioSeo(() => ({
     imageWidth: 1200,
     imageHeight: 630,
     personDescription: t('aboutMe.intro'),
-    dateModified: '2026-11-19',
+    dateModified: '2026-12-08',
     relatedLinks: ['/', '/journey/'],
     significantLinks: ['/projects/'],
     breadcrumbs: [

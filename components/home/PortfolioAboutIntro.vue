@@ -4,7 +4,7 @@
             <h2 id="about-title" class="home-title">About</h2>
             <figure class="home-about__image">
                 <BaseMediaImage :src="resolveAppPath('/assets/images/capabilities/publishing.webp')" alt="" sizes="(min-width: 641px) 32vw, 90vw" />
-                <figcaption><span>DESIGN → CODE</span><span>02 / PRACTICE</span></figcaption>
+                <figcaption><span>{{ copy('화면 구현과 공통 UI', 'INTERFACES & SHARED UI') }}</span><span>02 / EXPERIENCE</span></figcaption>
             </figure>
         </div>
         <div class="home-about__content" data-reveal>

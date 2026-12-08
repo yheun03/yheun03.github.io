@@ -1,1 +1,0 @@
-import{_ as r}from"./DuKSl2L5.js";import{c as t}from"./CM3lLOcD.js";import{c,o as e}from"./doE_QkNT.js";import"./BUPFO1HZ.js";import"./CAN9iflN.js";import"./aZcBh7GP.js";import"./Cp1_n8SJ.js";const n={};function a(i,m){const o=r;return e(),c(o,{variant:"personal"})}const u=t(n,[["render",a]]);export{u as default};

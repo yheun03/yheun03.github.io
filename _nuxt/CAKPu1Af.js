@@ -1,0 +1,2 @@
+//# allFunctionsCalledOnLoad
+import{t as e}from"./Ey1fREJQ.js";import{K as t,M as n,Q as r,R as i,_ as a,st as o,v as s}from"#entry";import{i as c}from"./Dvy4-Qje.js";var l=i({__name:`[id]`,async setup(i){let l,u,d=a(),{data:f,error:p}=([l,u]=r(()=>c(`career`,d.params.id)),l=await l,u(),l);if(p.value||!f.value)throw s({statusCode:404,statusMessage:`Project not found`});return(r,i)=>(t(),n(e,{variant:`career`,work:o(f)},null,8,[`work`]))}});export{l as default};

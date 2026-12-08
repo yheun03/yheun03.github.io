@@ -1,0 +1,2 @@
+//# allFunctionsCalledOnLoad
+import{K as e,M as t}from"#entry";import{t as n}from"./C4Nm0Lhf.js";import{r}from"./BXk3srBp.js";var i={};function a(r,i){return e(),t(n,{variant:`career`})}var o=r(i,[[`render`,a]]);export{o as default};

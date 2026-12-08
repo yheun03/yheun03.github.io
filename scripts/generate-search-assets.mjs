@@ -1,7 +1,7 @@
 import { readFile, writeFile } from 'node:fs/promises';
+import { pageModifiedDates, searchReferenceUpdated } from '../data/site-metadata.mjs';
 
 const origin = 'https://yheun03.github.io';
-const updated = '2026-12-02';
 const { content, meta, aboutMe, journey, gallery } = JSON.parse(await readFile('i18n/ko.json', 'utf8'));
 const works = JSON.parse(await readFile('data/works/ko.json', 'utf8'));
 const escapeXml = (value) => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
@@ -18,12 +18,14 @@ const pages = [
             path: `/${variant === 'career' ? 'projects' : 'personal'}/${work.id}/`,
             title: work.title,
             description: work.introduction,
+            role: work.role,
+            languages: work.languages,
         })),
     ),
 ];
 const urls = pages.map(({ path }) => {
     const url = `${origin}${path}`;
-    const modified = path === '/' ? updated : dates.get(url);
+    const modified = pageModifiedDates[path] ?? dates.get(url);
     return `  <url><loc>${escapeXml(url)}</loc>${modified ? `<lastmod>${modified}</lastmod>` : ''}</url>`;
 });
 await writeFile(
@@ -61,13 +63,13 @@ await writeFile(
 - GitHub: ${content.profile.contacts.github}
 - 이력서: ${content.profile.contacts.resume}
 - 기본 언어: 한국어. 사이트에서 영어 표시도 지원합니다.
-- 이 문서 갱신일: ${updated}
+- 이 문서 갱신일: ${searchReferenceUpdated}
 
 Younghwan Eun is a web publisher who builds corporate websites and business interfaces with HTML, SCSS, JavaScript, Vue 3, and Nuxt 3.
 
 ## 공식 페이지와 프로젝트
 
-${pages.map(({ path, title, description }) => `- [${title}](${origin}${path}): ${description}`).join('\n')}
+${pages.map(({ path, title, description, role, languages }) => `- [${title}](${origin}${path}): ${description}${role ? ` 담당 역할: ${role}. 사용 기술: ${languages.join(', ')}.` : ''}`).join('\n')}
 
 ## 기계 판독 리소스
 

@@ -1,3 +1,5 @@
+import { pageModifiedDates } from '@data/site-metadata.mjs';
+
 type SeoLocale = 'ko' | 'en';
 
 type PortfolioSeoOptions = {
@@ -48,6 +50,7 @@ export function usePortfolioSeo(options: MaybeRefOrGetter<PortfolioSeoOptions>) 
         const pagePath = page.path ?? '/';
         const canonicalPath = pagePath === '/' || pagePath.endsWith('/') ? pagePath : `${pagePath}/`;
         const canonical = getPortfolioAbsoluteUrl(canonicalPath);
+        const dateModified = page.dateModified ?? pageModifiedDates[canonicalPath as keyof typeof pageModifiedDates];
         const imagePath = page.image?.endsWith('.svg') ? DEFAULT_IMAGE : (page.image ?? DEFAULT_IMAGE);
         const image = getPortfolioAbsoluteUrl(imagePath);
         const imageWidth = page.imageWidth ?? (imagePath === DEFAULT_IMAGE ? 1402 : undefined);
@@ -99,7 +102,7 @@ export function usePortfolioSeo(options: MaybeRefOrGetter<PortfolioSeoOptions>) 
         }
 
         if (page.dateCreated) webpage.dateCreated = page.dateCreated;
-        if (page.dateModified) webpage.dateModified = page.dateModified;
+        if (dateModified) webpage.dateModified = dateModified;
         if (page.relatedLinks?.length) webpage.relatedLink = page.relatedLinks.map(getPortfolioAbsoluteUrl);
         if (page.significantLinks?.length) webpage.significantLink = page.significantLinks.map(getPortfolioAbsoluteUrl);
 
@@ -168,9 +171,9 @@ export function usePortfolioSeo(options: MaybeRefOrGetter<PortfolioSeoOptions>) 
                 { property: 'og:image:secure_url', content: image },
                 { property: 'og:image:type', content: getImageMimeType(imagePath) },
                 { property: 'og:image:alt', content: page.imageAlt ?? title },
-                ...(page.type === 'article' ? [{ property: 'article:author', content: profile.name }] : []),
-                ...(page.dateCreated ? [{ property: 'article:published_time', content: page.dateCreated }] : []),
-                ...(page.dateModified ? [{ property: 'article:modified_time', content: page.dateModified }] : []),
+                ...(page.type === 'article' ? [{ property: 'article:author', content: getPortfolioAbsoluteUrl('/about/') }] : []),
+                ...(page.type === 'article' && page.dateCreated ? [{ property: 'article:published_time', content: page.dateCreated }] : []),
+                ...(page.type === 'article' && dateModified ? [{ property: 'article:modified_time', content: dateModified }] : []),
                 ...(imageWidth && imageHeight
                     ? [
                           { property: 'og:image:width', content: String(imageWidth) },

@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFile, readdir, stat } from 'node:fs/promises';
 import { join } from 'node:path';
+import { pageModifiedDates, searchReferenceUpdated } from '../data/site-metadata.mjs';
 
 // Reviewed capture types: long desktop pages must not be confused with mobile UI.
 const expectedCaptureDevices = {
@@ -20,6 +21,10 @@ for (const entry of outputEntries) {
 }
 const origin = 'https://yheun03.github.io';
 const checkAnalytics = process.argv.includes('--analytics');
+const koreanWorks = JSON.parse(await readFile('data/works/ko.json', 'utf8'));
+const projectsByPath = new Map(Object.entries(koreanWorks).flatMap(([variant, items]) =>
+    items.map((work) => [`/${variant === 'career' ? 'projects' : 'personal'}/${work.id}/`, work]),
+));
 const sitemap = await readFile(join(directory, 'sitemap.xml'), 'utf8');
 const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
 assert.equal(new Set(urls).size, urls.length, 'Sitemap contains duplicate URLs');
@@ -41,7 +46,14 @@ for (const url of urls) {
         assert.ok(/<meta name="google-site-verification" content="[^"]+"/.test(html), `${pathname}: missing Google verification`);
     }
     assert.equal((html.match(/<h1\b/g) ?? []).length, 1, `${pathname}: one h1 is required`);
+    const priorityImages = [...html.matchAll(/<img\b[^>]*\bfetchpriority="high"[^>]*>/g)];
+    const imagePreloads = [...html.matchAll(/<link\b[^>]*\brel="preload"[^>]*\bas="image"[^>]*>/g)];
+    // 대표 목업의 화면과 프레임만 우선 요청하고 LCP 프레임 하나만 사전 로딩한다.
+    assert.ok(priorityImages.length <= 2, `${pathname}: competing high-priority images`);
+    assert.ok(imagePreloads.length <= 1, `${pathname}: competing image preloads`);
     assert.ok(html.includes(`rel="canonical" href="${url}"`), `${pathname}: canonical mismatch`);
+    assert.equal((html.match(/rel="canonical"/g) ?? []).length, 1, `${pathname}: canonical must be unique`);
+    assert.ok(/<link\b[^>]*href="\/llms\.txt"/.test(html), `${pathname}: missing public reference document link`);
     assert.ok(!/<meta name="robots" content="noindex/.test(html), `${pathname}: public page is noindex`);
     assert.ok(/<meta name="description" content="[^"]+"/.test(html), `${pathname}: missing description`);
     assert.ok(html.includes(`property="og:url" content="${url}"`), `${pathname}: Open Graph URL mismatch`);
@@ -64,6 +76,26 @@ for (const url of urls) {
     assert.equal(webpage?.url, url, `${pathname}: structured-data URL mismatch`);
     assert.equal(webpage?.inLanguage, 'ko', `${pathname}: structured-data language mismatch`);
     assert.equal(webpage?.author?.['@id'], `${origin}/#person`, `${pathname}: missing page author`);
+    const reviewedDate = pageModifiedDates[pathname];
+    if (reviewedDate) {
+        assert.equal(webpage?.dateModified?.slice(0, 10), reviewedDate, `${pathname}: reviewed date differs from structured data`);
+        assert.ok(sitemap.includes(`<loc>${url}</loc><lastmod>${reviewedDate}</lastmod>`), `${pathname}: reviewed date differs from sitemap`);
+    }
+    const project = projectsByPath.get(pathname);
+    if (project) {
+        assert.equal(webpage?.mainEntity?.['@type'], 'CreativeWork', `${pathname}: project entity is missing`);
+        assert.equal(webpage.mainEntity.name, project.title, `${pathname}: entity title differs from project content`);
+        assert.equal(webpage.mainEntity.description, project.introduction, `${pathname}: entity description differs from project content`);
+        assert.equal(webpage.mainEntity.url, url, `${pathname}: project entity URL mismatch`);
+        assert.equal(webpage.mainEntity.author?.['@id'], `${origin}/#person`, `${pathname}: project entity author mismatch`);
+        assert.equal(webpage.mainEntity.mainEntityOfPage?.['@id'], `${url}#webpage`, `${pathname}: project entity page reference mismatch`);
+    }
+    if (html.includes('property="og:type" content="article"')) {
+        assert.ok(html.includes(`property="article:author" content="${origin}/about/"`), `${pathname}: article author must link to the profile`);
+    } else {
+        assert.ok(!/property="article:(?:published_time|modified_time)"/.test(html), `${pathname}: non-article page has article dates`);
+    }
+
     for (const link of webpage?.significantLink ?? []) {
         assert.doesNotThrow(() => new URL(link), `${pathname}: structured-data link must be absolute`);
     }
@@ -88,6 +120,15 @@ for (const url of urls) {
             if (path.startsWith('/')) assets.add(path);
         }
     }
+}
+const robots = await readFile(join(directory, 'robots.txt'), 'utf8');
+assert.ok(/^User-agent:\s*\*$/m.test(robots) && /^Allow:\s*\/$/m.test(robots), 'Public pages must remain crawlable');
+assert.ok(robots.includes(`Sitemap: ${origin}/sitemap.xml`), 'robots.txt must declare the canonical sitemap');
+const reference = await readFile(join(directory, 'llms.txt'), 'utf8');
+assert.ok(reference.includes(`이 문서 갱신일: ${searchReferenceUpdated}`), 'Reference review date differs from source');
+for (const [path, project] of projectsByPath) {
+    assert.ok(reference.includes(`${origin}${path}`), `${path}: reference document is missing the project URL`);
+    assert.ok(reference.includes(`담당 역할: ${project.role}`), `${path}: reference role differs from visible project content`);
 }
 const homeHtml = await readFile(join(directory, 'index.html'), 'utf8');
 const homeHeading = /<h1\b[^>]*>([\s\S]*?)<\/h1>/.exec(homeHtml)?.[1] ?? '';

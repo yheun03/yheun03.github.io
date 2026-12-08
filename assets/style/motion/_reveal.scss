@@ -1,16 +1,4 @@
 // GSAP applies temporary styles after mounting. Content stays visible without JS.
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-    .home-text-link > span {
-        display: inline-block;
-        transition: translate 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .home-text-link:hover > span,
-    .home-text-link:focus-visible > span {
-        translate: 4px -4px;
-    }
-}
-
 @media (prefers-reduced-motion: reduce) {
     [data-reveal] {
         opacity: 1 !important;

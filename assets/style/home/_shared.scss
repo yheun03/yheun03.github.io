@@ -177,15 +177,6 @@
     }
 }
 
-.home-text-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 20px;
-    padding-bottom: 7px;
-    border-bottom: 1px solid currentColor;
-    font-size: var(--font-size-xs);
-}
-
 .home-about {
     display: grid;
     grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr);

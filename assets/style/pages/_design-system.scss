@@ -24,20 +24,6 @@
     &__nav {
         padding-bottom: var(--block-gap);
         font-size: var(--font-size-xs);
-
-        a {
-            display: inline-flex;
-            align-items: center;
-            min-height: var(--size-touch);
-            color: var(--color-text-muted);
-
-            &:hover,
-            &:focus-visible {
-                color: var(--color-primary);
-                text-decoration: underline;
-                text-underline-offset: var(--space-3);
-            }
-        }
     }
 
     &__section {
@@ -178,7 +164,20 @@
         margin-bottom: var(--space-fluid-md);
     }
 
+    &__examples {
+        display: grid;
+        gap: var(--block-gap);
+        margin-top: var(--block-gap);
 
+        h3 {
+            margin-bottom: var(--space-6);
+        }
+    }
+
+    &__control-status {
+        color: var(--color-text-muted);
+        font-size: var(--font-size-xs);
+    }
 
     &__inverse {
         --color-text: var(--color-text-inverse-muted);

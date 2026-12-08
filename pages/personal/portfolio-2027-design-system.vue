@@ -1,7 +1,7 @@
 <template>
     <AppLayout>
         <article class="design-system" aria-labelledby="design-system-title">
-            <BaseLink class="page-text-link" href="/personal/">← {{ t('gallery.backToPersonalList') }}</BaseLink>
+            <BaseLink class="base-text-link" href="/personal/">← {{ t('gallery.backToPersonalList') }}</BaseLink>
             <header class="page-heading">
                 <div>
                     <p class="design-system__eyebrow">2027 PORTFOLIO / DESIGN SYSTEM</p>
@@ -10,7 +10,7 @@
                 <p>{{ work!.introduction }}</p>
             </header>
             <nav class="design-system__nav" :aria-label="copy.contents">
-                <a v-for="(label, index) in copy.sections" :key="label" :href="`#${sectionIds[index]}`">0{{ index + 1 }} / {{ label }}</a>
+                <a v-for="(label, index) in copy.sections" :key="label" class="base-text-link" :href="`#${sectionIds[index]}`">0{{ index + 1 }} / {{ label }}</a>
             </nav>
 
             <section id="typography" class="design-system__section" aria-labelledby="typography-title">
@@ -71,11 +71,43 @@
                     <p>{{ copy.uiIntro }}</p>
                 </header>
                 <div>
-                    <div class="design-system__actions">
-                        <BaseButton href="/projects/" :label="copy.primary" />
-                        <BaseButton href="/about/" :label="copy.secondary" variant="ghost" />
+                    <dl class="design-system__rules">
+                        <div v-for="rule in copy.actionRules" :key="rule[0]">
+                            <dt>{{ rule[0] }}</dt>
+                            <dd>{{ rule[1] }}</dd>
+                        </div>
+                    </dl>
+                    <div class="design-system__examples">
+                        <div>
+                            <h3>{{ copy.ctaExample }}</h3>
+                            <div class="design-system__actions">
+                                <BaseButton href="/projects/" :label="copy.primary" />
+                                <BaseButton href="/about/" :label="copy.secondary" variant="ghost" />
+                            </div>
+                        </div>
+                        <div>
+                            <h3>{{ copy.linkExample }}</h3>
+                            <BaseLink class="base-text-link" href="/journey/">{{ copy.textLink }} <span aria-hidden="true">↗</span></BaseLink>
+                        </div>
+                        <div>
+                            <h3>{{ copy.controlExample }}</h3>
+                            <div class="design-system__actions" role="group" :aria-label="copy.controlExample">
+                                <BaseButton
+                                    v-for="(label, index) in copy.controlOptions"
+                                    :key="index"
+                                    :label="label"
+                                    variant="ghost"
+                                    :aria-pressed="selectedControl === index"
+                                    @click="selectedControl = index"
+                                />
+                            </div>
+                            <p class="design-system__control-status" role="status">{{ copy.selectedLabel }}: {{ copy.controlOptions[selectedControl] }}</p>
+                        </div>
+                        <div>
+                            <h3>{{ copy.chipExample }}</h3>
+                            <BaseChipList :items="['Vue 3', 'SCSS', 'HTML']" />
+                        </div>
                     </div>
-                    <BaseChipList :items="['Vue 3', 'SCSS', 'HTML']" />
                     <p class="design-system__note">{{ copy.uiNote }}</p>
                     <div class="design-system__inverse">
                         <h3>{{ copy.inverseTitle }}</h3>
@@ -100,7 +132,7 @@
             <footer class="design-system__footer">
                 <p>{{ copy.applied }}</p>
                 <div class="design-system__actions">
-                    <BaseLink v-for="link in copy.pages" :key="link[0]" class="page-text-link" :href="link[1]">{{ link[0] }} ↗</BaseLink>
+                    <BaseLink v-for="link in copy.pages" :key="link[0]" class="base-text-link" :href="link[1]">{{ link[0] }} ↗</BaseLink>
                 </div>
             </footer>
         </article>
@@ -113,6 +145,7 @@ const { data: work, error } = await useGalleryRouteWork('personal', 'portfolio-2
 if (error.value || !work.value) throw createError({ statusCode: 404, statusMessage: 'Project not found' });
 const sectionIds = ['typography', 'colors', 'layout', 'interface', 'performance'];
 const spacing = ['--space-3', '--space-6', '--space-fluid-md', '--block-gap', '--section-gap'];
+const selectedControl = ref(0);
 const copy = computed(() => locale.value === 'ko' ? {
     contents: '디자인 시스템 목차',
     sections: ['읽는 순서가 보이는 글자', '역할이 분명한 색상', '여백으로 나누는 구조', '일관된 공통 UI', '저데이터 환경을 위한 기준'],
@@ -121,9 +154,17 @@ const copy = computed(() => locale.value === 'ko' ? {
     colorIntro: '밝은 바탕과 짙은 글자로 내용을 우선하고 파란색으로 이동과 강조를 표현합니다. 빨간색은 로고의 작은 포인트에 사용합니다.',
     layoutIntro: '같은 간격 토큰으로 섹션, 내용 묶음, 요소 사이의 리듬을 맞춥니다. 구분선은 내용을 나누고 장식은 줄입니다.',
     layoutRules: [['페이지 여백', '콘텐츠 폭의 5%를 좌우 여백으로 사용합니다.'], ['섹션 간격', '화면에 따라 약 60~120px로 조절합니다.'], ['반응형', '공통 기준 768px, 1024px와 페이지 구성 전환 640px를 사용합니다. 좁은 화면에서는 주요 2열 구성을 1열로 바꿉니다.'], ['모서리', '편집형 섹션은 직각으로, 기존 버튼과 칩은 공통 컴포넌트의 모서리 규칙을 사용합니다.']],
-    uiIntro: '기존 BaseButton, BaseChipList, BaseLink를 그대로 사용합니다. 새 UI를 만들 때도 의미와 동작을 먼저 맞춥니다.',
+    uiIntro: '테두리는 위치나 취향이 아니라 요소의 역할로 결정합니다. 같은 역할에는 같은 스타일을 사용하고, 기존 공통 컴포넌트로 구현합니다.',
+    actionRules: [
+        ['01 / 주요 행동', '사용자가 먼저 선택하기를 바라는 행동은 채운 버튼으로 표시합니다. 하나의 행동 그룹에서는 하나만 사용합니다.'],
+        ['02 / 보조 행동', '같은 행동 그룹 안에서 주요 행동 대신 선택할 수 있는 대안만 외곽선 버튼으로 표시합니다. 단독 페이지 이동에는 사용하지 않습니다.'],
+        ['03 / 텍스트 링크', '목차, 목록 복귀, 다른 페이지, 연락처는 테두리 없이 표시합니다. 마우스를 올리거나 키보드 포커스가 있을 때만 밑줄로 강조합니다. 헤더 메뉴와 언어 전환도 무테두리로 통일합니다. 현재 메뉴는 밑줄, 현재 언어는 굵기로 표시합니다.'],
+        ['04 / 상태 컨트롤', '필터, 정렬, 보기 전환은 조작 영역을 알 수 있도록 외곽선을 사용합니다. 선택 상태는 채움과 선택 표시로, 키보드 포커스는 별도의 윤곽선으로 구분합니다.'],
+    ],
     primary: '회사 프로젝트 보기', secondary: '어바웃 보기',
-    uiNote: '주요 이동은 채운 버튼, 보조 이동은 테두리 버튼으로 구분합니다. 키보드 포커스는 파란색 윤곽선으로 표시하고 터치 영역은 최소 44px를 기준으로 합니다.',
+    ctaExample: '주요 행동과 대안', linkExample: '페이지 이동', textLink: '내 이력 보기',
+    controlExample: '선택 상태 예시', controlOptions: ['목록 보기', '격자 보기'], selectedLabel: '선택됨', chipExample: '정보 태그',
+    uiNote: '섹션과 목록 사이의 구분선은 내용을 나누는 선이며 클릭 요소의 테두리와는 별개입니다. 정보 태그는 클릭하거나 선택하는 컨트롤이 아닙니다. 키보드 포커스는 파란색 윤곽선으로 표시하고 터치 영역은 최소 44px를 기준으로 합니다.',
     inverseTitle: '어두운 면에서도 같은 계층', inverseBody: '어바웃의 가치관과 이력의 주요 활동 영역은 밝은 제목, 보조 본문, 구분선의 반전 토큰을 함께 사용합니다.',
     performanceIntro: '다운로드를 기다리느라 글을 읽지 못하는 상황을 줄이는 것이 기준입니다. 실제 속도는 기기와 네트워크에 따라 달라집니다.',
     performanceRules: [['HTML부터 읽기', '정적 생성한 HTML에 제목과 본문을 포함해 JavaScript 실행 전에도 내용을 표시합니다.'], ['추가 폰트 요청 0개', '기기 폰트로 바로 표시하며 이 정리 페이지의 견본은 이미지 대신 HTML과 CSS로 구성합니다.'], ['필요한 리소스만 요청', '링크의 자동 미리 가져오기를 끄고, 이미지는 반응형 크기와 지연 로딩을 사용합니다. 첫 화면의 우선 이미지만 먼저 요청합니다.'], ['저데이터 환경에서는 효과 축소', 'Save-Data, 느린 연결, 동작 줄이기 설정을 감지하면 장식 모션을 생략합니다. Network Information API가 없는 브라우저에서도 정적 HTML과 로컬 폰트는 그대로 적용됩니다.']],
@@ -135,9 +176,17 @@ const copy = computed(() => locale.value === 'ko' ? {
     colorIntro: 'Light surfaces and dark text prioritize content. Blue signals actions and emphasis; red is reserved for the small logo accent.',
     layoutIntro: 'Shared spacing tokens establish a rhythm between sections and content groups. Thin rules separate content with minimal decoration.',
     layoutRules: [['Page padding', '5% of the content width on either side.'], ['Section spacing', 'Approximately 60 to 120px, adapting to the viewport.'], ['Responsive layout', 'Shared breakpoints at 768px and 1024px, with page composition changes at 640px. Main two-column sections stack on small screens.'], ['Corners', 'Editorial sections use square corners; shared buttons and chips retain their component rules.']],
-    uiIntro: 'Existing BaseButton, BaseChipList and BaseLink components provide shared behavior and styling.',
+    uiIntro: 'Borders follow an element’s role, rather than its position or decoration. The same role uses the same style through existing shared components.',
+    actionRules: [
+        ['01 / Primary action', 'Use a filled button for the action users should notice first. Each action group has at most one primary action.'],
+        ['02 / Secondary action', 'Use an outlined button only for an alternative next to a primary action in the same group. Do not use it for standalone navigation.'],
+        ['03 / Text link', 'Contents, back-to-list navigation, other pages and contact details have no border. Underlines appear only on hover or keyboard focus. Header navigation and language switching also remain borderless. The current page uses an underline, and the current language uses bold text.'],
+        ['04 / State control', 'Filters, sorting and view switches use outlines to identify the interactive area. Filled styling and selection indicators show the selected state; a separate outline marks keyboard focus.'],
+    ],
     primary: 'View company projects', secondary: 'About me',
-    uiNote: 'Filled buttons indicate primary actions; outlined buttons indicate secondary actions. Blue outlines mark keyboard focus, with a 44px minimum touch target.',
+    ctaExample: 'Primary action and alternative', linkExample: 'Page navigation', textLink: 'View my journey',
+    controlExample: 'Selection state example', controlOptions: ['List view', 'Grid view'], selectedLabel: 'Selected', chipExample: 'Information tags',
+    uiNote: 'Section and list dividers separate content and are independent of interactive borders. Information tags are not clickable or selectable controls. Blue outlines mark keyboard focus, with a 44px minimum touch target.',
     inverseTitle: 'The same hierarchy on dark surfaces', inverseBody: 'About and journey sections share inverse tokens for headings, supporting text and dividers.',
     performanceIntro: 'Content should remain readable while resources are loading. Actual speed depends on the device and connection.',
     performanceRules: [['Read HTML first', 'Prerendered HTML includes headings and body text before JavaScript executes.'], ['Zero extra font requests', 'Device fonts display immediately. Live specimens use HTML and CSS instead of images.'], ['Request resources when needed', 'Automatic link prefetching is disabled. Responsive images load lazily, with priority reserved for initial viewport images.'], ['Reduce optional effects', 'Save-Data, slow connections and reduced-motion preferences disable decorative motion. Static HTML and device fonts also work without the Network Information API.']],
@@ -160,6 +209,7 @@ const colors = [
     { label: 'Muted', token: '--color-text-muted', value: '#626262' },
     { label: 'Primary', token: '--color-primary', value: '#2354D8' },
     { label: 'Accent', token: '--color-accent', value: '#F12810' },
+    { label: 'Control border', token: '--color-control-border', value: '#A3A3A3' },
     { label: 'Divider', token: '--color-divider', value: '#BFC7D1' },
 ];
 usePortfolioSeo(() => ({

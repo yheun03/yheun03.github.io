@@ -2,7 +2,7 @@
     <AppLayout>
         <article class="gallery-detail section" aria-labelledby="project-title">
             <nav class="gallery-detail__breadcrumb" data-reveal :aria-label="t('gallery.breadcrumbLabel')">
-                <NuxtLink :to="config.basePath" class="gallery-detail__breadcrumb-link">
+                <NuxtLink :to="config.basePath" class="gallery-detail__breadcrumb-link base-text-link">
                     <svg
                         width="16"
                         height="16"
@@ -26,14 +26,15 @@
                 <div class="gallery-detail__hero-copy" data-reveal>
                     <h1 id="project-title" class="gallery-detail__title">{{ work.title }}</h1>
                     <p class="gallery-detail__intro">{{ work.introduction }}</p>
+                    <!-- links는 주요 행동을 첫 항목에 두고 나머지는 보조 행동으로 표시한다. -->
                     <p v-if="work.links?.length" class="gallery-detail__links">
                         <BaseButton
-                            v-for="link in work.links"
+                            v-for="(link, linkIndex) in work.links"
                             :key="link.href"
                             :label="projectLinkLabel(link)"
                             :href="link.href"
                             :aria-label="projectLinkAriaLabel(link)"
-                            :variant="isGithubLink(link.href) ? 'ghost' : 'primary'"
+                            :variant="linkIndex === 0 ? 'primary' : 'ghost'"
                         />
                     </p>
                 </div>
@@ -132,13 +133,9 @@
                             @click="captureView = 'image'"
                         />
                     </div>
-                    <BaseButton
-                        variant="ghost"
-                        :href="activeCapture"
-                        :label="t('gallery.openOriginal')"
-                        :aria-label="t('gallery.openOriginalLabel')"
-                        external
-                    />
+                    <BaseLink class="base-text-link" :href="activeCapture" :aria-label="t('gallery.openOriginalLabel')" external>
+                        {{ t('gallery.openOriginal') }} <span aria-hidden="true">↗</span>
+                    </BaseLink>
                     <p class="gallery-detail__viewer-hint">
                         {{ t(captureView === 'mockup' ? 'gallery.mockupScrollHint' : 'gallery.largeScrollHint') }}
                     </p>
@@ -232,7 +229,7 @@
                         </svg>
                     </NuxtLink>
                 </nav>
-                <BaseButton :to="config.basePath" :label="t(detailEndCtaKey)" variant="ghost">
+                <BaseLink :href="config.basePath" class="gallery-detail__return-link base-text-link">
                     <svg
                         width="16"
                         height="16"
@@ -249,7 +246,7 @@
                         <path d="M19 12H5" />
                     </svg>
                     {{ t(detailEndCtaKey) }}
-                </BaseButton>
+                </BaseLink>
             </footer>
         </article>
     </AppLayout>

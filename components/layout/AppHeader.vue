@@ -7,13 +7,14 @@
             <BaseLink
                 v-for="link in links"
                 :key="link.href"
+                class="base-text-link"
                 :href="link.href"
                 :aria-current="currentPath === link.href ? 'page' : currentPath.startsWith(`${link.href}/`) ? 'location' : undefined"
                 >{{ link.label }}</BaseLink
             >
         </nav>
         <div class="app-header__utilities">
-            <BaseLink class="app-header__contact" href="#contact">Contact <span aria-hidden="true">↗</span></BaseLink>
+            <BaseLink class="app-header__contact base-text-link" href="#contact">Contact <span aria-hidden="true">↗</span></BaseLink>
             <div class="app-header__language" role="group" aria-label="Language">
                 <button type="button" lang="ko" aria-label="KO, 한국어" :aria-pressed="locale === 'ko'" :disabled="switching" @click="switchLocale('ko')">
                     KO

@@ -40,9 +40,6 @@
         align-items: center;
         gap: clamp(16px, 2.4vw, 36px);
         font-size: var(--font-size-xs);
-        a {
-            padding: 8px 0;
-        }
         a:hover,
         a[aria-current] {
             color: var(--color-primary);
@@ -65,7 +62,7 @@
         font-size: var(--font-size-xs);
 
         button {
-            min-width: 30px;
+            min-width: var(--size-touch);
             min-height: 44px;
             margin: 0;
             padding: 8px 4px;
@@ -91,11 +88,6 @@
         }
     }
     &__contact {
-        display: flex;
-        align-items: center;
-        gap: 18px;
-        min-height: 44px;
-        font-size: var(--font-size-xs);
         span {
             font-size: 22px;
         }

@@ -4,7 +4,9 @@
    Components
 ========================================= */
 
-/* Button — 채움은 주요 행동에만, 보조 행동은 선으로 구분 */
+/* CTA: 그룹의 주요 행동은 primary 하나, 함께 있는 대안은 ghost를 사용한다.
+   필터와 보기 전환은 외곽선 컨트롤에 선택 상태를 별도로 표시한다.
+   탐색과 연락처는 .base-text-link를 사용하며 기본 테두리를 두지 않는다. */
 .base-button {
     display: inline-flex;
     align-items: center;
@@ -17,7 +19,7 @@
     border-radius: 0;
     cursor: pointer;
     font-family: inherit;
-    font-size: 14px;
+    font-size: var(--font-size-xs);
     font-weight: 500;
     line-height: 1.4;
     letter-spacing: -0.02em;
@@ -35,7 +37,7 @@
     }
 
     &:disabled {
-        cursor: wait;
+        cursor: not-allowed;
         opacity: 0.62;
     }
 
@@ -55,12 +57,47 @@
     &--ghost {
         background: transparent;
         color: var(--color-text-strong);
-        border-color: var(--color-border);
+        border-color: var(--color-control-border);
 
         &:hover {
             background: var(--color-surface);
             border-color: var(--color-text-muted);
         }
+    }
+
+    &[aria-pressed='true'] {
+        background: var(--color-surface-inverse);
+        border-color: var(--color-surface-inverse);
+        color: var(--color-surface);
+    }
+}
+
+/* 페이지 이동, 목차, 목록 복귀, 연락처에 공통으로 적용한다. */
+.base-text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: $space-3;
+    min-height: $size-touch;
+    min-width: $size-touch;
+    max-width: 100%;
+    padding: $space-3 0;
+    border: 0;
+    background: transparent;
+    color: var(--color-text);
+    font-size: var(--font-size-xs);
+    line-height: var(--line-height-ui);
+    text-decoration: none;
+    text-underline-offset: 0.25em;
+
+    &:hover,
+    &:focus-visible {
+        color: var(--color-primary);
+        text-decoration: underline;
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--color-primary);
+        outline-offset: 4px;
     }
 }
 

@@ -21,7 +21,7 @@
                         <dd>{{ stat.value }}<span>{{ stat.suffix }}</span></dd>
                     </div>
                 </dl>
-                <a class="home-text-link" href="#works">{{ copy('작업 보기', 'Explore work') }} <span aria-hidden="true">↗</span></a>
+                <a class="home-hero__work-link base-text-link" href="#works">{{ copy('작업 보기', 'Explore work') }} <span aria-hidden="true">↗</span></a>
             </div>
             <figure class="home-hero__art" aria-hidden="true" data-reveal>
                 <BaseMediaImage :src="resolveAppPath('/assets/images/editorial/blue-composition.webp')" alt="" sizes="(min-width: 1001px) 25vw, 43vw" />

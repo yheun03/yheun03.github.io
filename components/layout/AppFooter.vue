@@ -6,10 +6,10 @@
         <p class="portfolio-footer__description" data-reveal>
             {{ locale === 'ko' ? '채용이나 프로젝트 제안은 이메일로 보내주세요.' : 'For roles or project enquiries, please get in touch by email.' }}
         </p>
-        <a class="portfolio-footer__email" :href="`mailto:${contacts.email}`">{{ contacts.email }}</a>
+        <a class="portfolio-footer__email base-text-link" :href="`mailto:${contacts.email}`">{{ contacts.email }}</a>
         <div class="portfolio-footer__links" data-reveal>
-            <BaseLink :href="contacts.github" external>GitHub <span aria-hidden="true">↗</span></BaseLink>
-            <BaseLink :href="contacts.resume" external>{{ locale === 'ko' ? '이력서' : 'Résumé' }} <span aria-hidden="true">↗</span></BaseLink>
+            <BaseLink class="base-text-link" :href="contacts.github" external>GitHub <span aria-hidden="true">↗</span></BaseLink>
+            <BaseLink class="base-text-link" :href="contacts.resume" external>{{ locale === 'ko' ? '이력서' : 'Résumé' }} <span aria-hidden="true">↗</span></BaseLink>
         </div>
         <div class="portfolio-footer__bottom">
             <BaseLink class="portfolio-footer__brand" href="/" :aria-label="t('a11y.portfolioHome')">
@@ -17,10 +17,10 @@
             </BaseLink>
             <p>{{ t('footer.copyright') }}</p>
             <nav :aria-label="t('footer.navLabel')">
-                <NuxtLink to="/projects">{{ t('footer.careerLink') }}</NuxtLink>
-                <NuxtLink to="/personal">{{ t('footer.personalLink') }}</NuxtLink>
+                <NuxtLink class="base-text-link" to="/projects">{{ t('footer.careerLink') }}</NuxtLink>
+                <NuxtLink class="base-text-link" to="/personal">{{ t('footer.personalLink') }}</NuxtLink>
             </nav>
-            <a href="#main-content">{{ locale === 'ko' ? '맨 위로' : 'Back to top' }} <span aria-hidden="true">↑</span></a>
+            <a class="base-text-link" href="#main-content">{{ locale === 'ko' ? '맨 위로' : 'Back to top' }} <span aria-hidden="true">↑</span></a>
         </div>
     </footer>
 </template>

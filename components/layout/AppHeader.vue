@@ -35,9 +35,9 @@ const { resolveAppPath } = useAppPath();
 const { locale, setLocale, t } = useLocale();
 const switching = ref(false);
 const links = [
-    { label: 'About', href: '/about' },
     { label: 'Work', href: '/projects' },
     { label: 'Personal', href: '/personal' },
+    { label: 'About', href: '/about' },
     { label: 'Journey', href: '/journey' },
 ];
 async function switchLocale(value: 'ko' | 'en') {

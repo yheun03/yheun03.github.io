@@ -101,7 +101,7 @@ export default defineNuxtConfig({
         },
     },
 
-    css: ['~/assets/style/main.scss'],
+    css: ['lenis/dist/lenis.css', '~/assets/style/main.scss'],
 
     routeRules: {
         '/projects/infra': { redirect: { to: '/projects/framework/', statusCode: 301 } },
@@ -122,7 +122,7 @@ export default defineNuxtConfig({
         'build:manifest': (manifest) => {
             // 환경 확인 전에는 선택적 모션과 스크롤 청크를 미리 내려받지 않는다.
             for (const [id, chunk] of Object.entries(manifest)) {
-                if (!/node_modules\/motion\//.test(id)) continue;
+                if (!/node_modules\/(?:motion|lenis)\//.test(id)) continue;
                 chunk.preload = false;
                 chunk.prefetch = false;
             }

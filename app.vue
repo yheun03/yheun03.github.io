@@ -5,6 +5,7 @@
 
 <script setup lang="ts">
 const { initLocale } = useLocale();
+useSmoothScroll();
 
 onReducedEffectsChange((reduced) => {
     document.documentElement.classList.toggle('reduce-effects', reduced);

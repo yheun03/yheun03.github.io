@@ -9,7 +9,7 @@ HTML, SCSS와 Vue로 구현한 웹 퍼블리셔 은영환의 개인 포트폴리
 
 ## 실행
 
-Node.js 20.19 이상인 20 버전 또는 22.12 이상의 지원 버전을 사용합니다. 사이트는 Nuxt 3, Vue 3와 Sass로 구성하고, 선택적 모션에는 Motion mini를 사용하며 정적 빌드를 GitHub Pages에 배포합니다.
+Node.js 20.19 이상인 20 버전 또는 22.12 이상의 지원 버전을 사용합니다. 사이트는 Nuxt 3, Vue 3와 Sass로 구성하고, 선택적 모션에는 Motion mini와 Lenis를 사용하며 정적 빌드를 GitHub Pages에 배포합니다.
 
 ```bash
 npm ci

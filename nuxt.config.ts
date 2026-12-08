@@ -118,6 +118,17 @@ export default defineNuxtConfig({
         dirs: ['~/composables', '~/composables/**'],
     },
 
+    hooks: {
+        'build:manifest': (manifest) => {
+            // 환경 확인 전에는 선택적 모션과 스크롤 청크를 미리 내려받지 않는다.
+            for (const [id, chunk] of Object.entries(manifest)) {
+                if (!/node_modules\/motion\//.test(id)) continue;
+                chunk.preload = false;
+                chunk.prefetch = false;
+            }
+        },
+    },
+
     components: [
         { path: '~/components/base', pathPrefix: false },
         { path: '~/components/work', pathPrefix: false },

@@ -9,9 +9,11 @@ HTML, SCSS와 Vue로 구현한 웹 퍼블리셔 은영환의 개인 포트폴리
 
 ## 실행
 
-Node.js 20.19 이상인 20 버전 또는 22.12 이상의 지원 버전을 사용합니다. 사이트는 Nuxt 3, Vue 3와 Sass로 구성하고, 선택적 모션에는 Motion mini와 Lenis를 사용하며 정적 빌드를 GitHub Pages에 배포합니다.
+Node.js 26 LTS를 사용합니다. 정확한 실행 버전은 `.nvmrc`에 기록하며 CI도 같은 파일을 참조합니다. 사이트는 Nuxt 4.7.1, Vue 3와 Sass로 구성하고, 선택적 모션에는 Motion mini와 Lenis를 사용하며 정적 빌드를 GitHub Pages에 배포합니다.
 
 ```bash
+nvm install
+nvm use
 npm ci
 npm run dev
 ```
@@ -73,4 +75,8 @@ GitHub Pages의 배포 소스는 `gh-pages` 브랜치의 루트입니다. 정적
 
 2025 버전은 `public/ver.2025/`, 2026 초기 버전은 `public/ver.2026/`에 보관합니다. 보관본은 일반 빌드에서 다시 렌더링하지 않으며, 출처는 `public/ver.2026/archive.json`에 기록합니다. 현재 화면 정리 과정에서 보관본의 콘텐츠나 외부 라이선스를 임의로 바꾸지 않습니다.
 
+현재 포트폴리오는 Nuxt 4를 사용합니다. 과거 실무와 개인 프로젝트에 기재된 Nuxt 3는 당시 사용한 기술 이력입니다. 기존 루트의 `pages/`, `components/`, `assets/` 구조는 `srcDir` 설정으로 유지합니다.
+
 공통 서체는 자체 호스팅한 Pretendard Variable입니다. 문자 범위별 WOFF2 서브셋과 `font-display: swap`으로 본문을 먼저 표시합니다. Save-Data, 느린 연결 또는 데이터 절약 설정을 감지한 첫 로딩에서는 기기 폰트를 사용해 웹폰트 다운로드를 생략합니다. 운영체제의 글자 렌더링 차이는 남을 수 있습니다.
+
+`overrides`의 `tar`와 `minimatch`는 Nuxt 빌드 도구가 사용하는 간접 의존성의 보안 패치입니다. Nuxt를 다시 갱신할 때 `npm audit`와 정적 빌드를 확인하고, 상위 패키지에서 수정 버전을 제공하면 이 재정의를 제거합니다.

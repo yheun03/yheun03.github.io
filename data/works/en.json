@@ -989,19 +989,21 @@
       "type": "Personal / 2027 Portfolio",
       "role": "Design system, Vue publishing",
       "tech": [
+        "Nuxt 4",
         "Vue 3",
+        "Node.js 26 LTS",
         "SCSS",
         "CSS Custom Properties"
       ],
-      "introduction": "A living reference for the portfolio typography, colors, spacing and shared UI, using the same tokens as the real pages. Static HTML and local fonts keep content readable on limited connections.",
+      "introduction": "The portfolio runs on Nuxt 4, with typography, colors, spacing and shared UI documented using the same tokens as the live pages. Prerendered HTML appears first, with self-hosted typography and device fonts on data-saving connections.",
       "myWorks": [
         "Document typography, semantic colors and spacing",
         "Apply shared rules to home, about, projects and journey"
       ],
       "achievements": [],
       "points": [
-        "No external webfont requests",
-        "Static HTML first"
+        "Pretendard subsets with data-saving fallbacks",
+        "Nuxt 4 prerendered HTML"
       ],
       "pin": true,
       "duration": "",

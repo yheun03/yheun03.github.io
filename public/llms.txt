@@ -6,19 +6,20 @@
 
 - 이름: 은영환 (Younghwan Eun / Eun Younghwan)
 - 역할: 웹 퍼블리셔 / Vue UI 개발
-- 주요 기술: HTML, SCSS, JavaScript, Vue 3, Nuxt 3
+- 주요 기술: HTML, SCSS, JavaScript, Vue 3, Nuxt 3, Nuxt 4
+- 현재 포트폴리오: Nuxt 4, Node.js 26 LTS. 과거 프로젝트의 기술 버전은 당시 이력을 기준으로 표기합니다.
 - 연락처: eyh208@naver.com
 - GitHub: https://github.com/yheun03
 - 이력서: https://github.com/yheun03/yheun03.github.io/blob/main/RESUME.md
 - 기본 언어: 한국어. 사이트에서 영어 표시도 지원합니다.
 - 이 문서 갱신일: 2026-12-08
 
-Younghwan Eun is a web publisher who builds corporate websites and business interfaces with HTML, SCSS, JavaScript, Vue 3, and Nuxt 3.
+Younghwan Eun is a web publisher who builds corporate websites and business interfaces with HTML, SCSS, JavaScript, Vue 3, and Nuxt. This portfolio uses Nuxt 4 and Node.js 26 LTS; historical project pages retain the versions used at the time.
 
 ## 공식 페이지와 프로젝트
 
 - [웹 퍼블리셔 은영환 포트폴리오 | HTML, SCSS, Vue 3 UI 개발](https://yheun03.github.io/): HTML, SCSS, JavaScript와 Vue 3로 기업 홈페이지와 업무 시스템 UI를 구현하는 7년차 웹 퍼블리셔 은영환의 포트폴리오입니다. 반응형 웹 퍼블리싱, 제조와 물류 시스템, 공통 컴포넌트 개발 사례를 프로젝트별 담당 역할, 사용 기술과 실제 화면으로 소개합니다.
-- [웹 퍼블리셔 은영환 소개 | 나의 이야기](https://yheun03.github.io/about/): HTML, SCSS와 Vue로 화면을 만드는 웹 퍼블리셔 은영환을 소개합니다. 평소의 성향과 신념, 일관된 리듬과 작은 디테일을 담은 eun. 로고 이야기를 만나보세요.
+- [웹 퍼블리셔 은영환 소개 | 나의 이야기](https://yheun03.github.io/about/): HTML, SCSS와 Vue로 반응형 화면을 만드는 웹 퍼블리셔 은영환입니다. 요구사항 정리, 공통 UI 구현, 화면 검증과 문서화를 중심으로 일하는 방식을 소개합니다.
 - [경력과 학업 이력](https://yheun03.github.io/journey/): 회사에서 맡은 일과 학교에서 배운 내용을 시기별로 정리했습니다.
 - [실무 프로젝트](https://yheun03.github.io/projects/): 구축, 리뉴얼, 운영에 참여한 21개 프로젝트입니다. 각 프로젝트에서 맡은 업무와 사용 기술을 확인할 수 있습니다.
 - [개인 프로젝트](https://yheun03.github.io/personal/): 직접 기획하거나 팀으로 참여한 12개 개인 프로젝트입니다.
@@ -43,7 +44,7 @@ Younghwan Eun is a web publisher who builds corporate websites and business inte
 - [인천대학교 공과대학 홈페이지 리뉴얼](https://yheun03.github.io/projects/incheon-university/): 인천대학교 공과대학 홈페이지 리뉴얼 퍼블리싱을 담당했습니다. 학교 브로슈어와 공식 홈페이지의 교수 데이터가 서로 다른 것을 발견해 직접 확인을 요청했고, 정확한 정보로 수정하고 보완하는 과정까지 챙겼습니다. 담당 역할: 전체 화면 퍼블리싱 단독 담당. 사용 기술: HTML, CSS, jQuery.
 - [태림포장 TOS 리뉴얼](https://yheun03.github.io/projects/tos-renewal/): 태림포장 사내 주문 시스템(TOS) 리뉴얼 작업입니다. 전자정부 프레임워크 환경에서 업무 시스템 화면을 다뤘고, 이후 태림포장과의 장기 협업(TOMS / TMS)으로 이어졌습니다. 담당 역할: 전체 화면 퍼블리싱 단독 담당. 사용 기술: HTML, CSS, jQuery.
 - [TOMS 서비스 구축](https://yheun03.github.io/projects/toms/): 태림포장 사내 원지 및 박스 주문 서비스를 구축하며 디자인 협업, UX 기획, 전체 화면 퍼블리싱을 맡았습니다. Figma로 고객 요구사항과 업무 흐름을 화면에 반영했고, 결과물은 스마트앱어워드 2022 업무향상 부문 대상을 수상했습니다. 담당 역할: 전체 화면 퍼블리싱 단독 담당, 디자인과 UX 기획 참여. 사용 기술: HTML, CSS, jQuery.
-- [2027 포트폴리오 디자인 시스템](https://yheun03.github.io/personal/portfolio-2027-design-system/): 바뀐 포트폴리오의 폰트 계층, 색상, 간격과 공통 UI를 실제 화면과 같은 토큰으로 정리했습니다. 저데이터 환경에서도 콘텐츠를 먼저 읽을 수 있도록 정적 HTML과 로컬 폰트를 사용합니다. 담당 역할: 디자인 시스템 설계, Vue 퍼블리싱. 사용 기술: Vue, SCSS, HTML.
+- [2027 포트폴리오 디자인 시스템](https://yheun03.github.io/personal/portfolio-2027-design-system/): Nuxt 4로 갱신한 포트폴리오의 폰트 계층, 색상, 간격과 공통 UI를 실제 화면과 같은 토큰으로 정리했습니다. 정적 HTML을 먼저 표시하고 공통 서체를 자체 호스팅하며, 저데이터 연결에서는 기기 폰트를 사용합니다. 담당 역할: 디자인 시스템 설계, Vue 퍼블리싱. 사용 기술: Vue, SCSS, HTML.
 - [PackPing / 팩핑 준비물 체크리스트](https://yheun03.github.io/personal/packping/): 나가기 전에 챙길 물건과 할 일을 장소별로 등록하고 확인하는 체크리스트 앱입니다. Flutter로 iOS, Android와 웹 화면을 공유하며, 모바일에서는 위젯과 장소 이탈 알림으로 남은 항목을 확인합니다. 로그인 없이 기기나 브라우저에 저장하고, Nuxt 3 소개 사이트에서 웹 앱으로 이어집니다. 담당 역할: 기획 / UI 구성 / 앱과 소개 사이트 개발. 사용 기술: Flutter, Dart, Swift, Kotlin, Vue 3, SCSS.
 - [Flight Shade / 비행 창가 좌석 추천](https://yheun03.github.io/personal/flight-shade/): 출도착 공항과 출발 일시, 비행시간을 입력하면 태양의 위치를 계산해 창가 좌석을 추천하는 Vue 3 웹 앱입니다. 그늘, 햇빛, 일출, 일몰 중 선호를 선택하고 지도와 타임라인으로 결과를 확인하며, 항공편 링크나 PNG 추천 카드로 공유할 수 있습니다. 담당 역할: 기획 / 퍼블리싱 / 프론트엔드 개발. 사용 기술: Vue 3, JavaScript, SCSS, Vite.
 - [Planearby / 주변 항공기 레이더](https://yheun03.github.io/personal/planearby/): 운전하거나 운동할 때 보이는 비행기가 궁금해 만들었습니다. 주변 30km의 항공기를 레이더와 공항 전광판 형태로 보여 줍니다. Flightradar24에서 자주 쓰던 기능 중 주변 항공기 조회에 집중했고, Codex Sol 6.1만으로 제작했습니다. 담당 역할: 기획 / 기능 범위 정의 / Codex Sol 6.1을 활용한 제작. 사용 기술: Vue 3, JavaScript, SCSS, Vite.

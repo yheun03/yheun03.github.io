@@ -23,7 +23,7 @@
         "identityDotTitle": "One more check",
         "identityDotDescription": "Before I finish a screen, I take another look at the spacing and button states. The red dot is a small reminder to give those details some extra care.",
         "viewWorks": "Explore my work",
-        "roleAnswer": "Eun is a web publisher who builds responsive interfaces with HTML and SCSS and develops UI with Vue 3 and Nuxt 3. Work examples are available in the professional and personal project archives.",
+        "roleAnswer": "Eun is a web publisher building responsive interfaces with HTML, SCSS and Vue. This portfolio runs on Nuxt 4. Project pages describe his responsibilities and the technologies used at the time.",
         "beliefStatement": "Define the interface conventions, then check the implementation through to completion."
     },
     "gallery": {
@@ -33,7 +33,7 @@
         "careerMetaDescription": "Explore Eun’s professional work across corporate websites, CMS, manufacturing and logistics systems, including responsibilities, technologies and implementation results.",
         "personalTitle": "Personal Projects",
         "personalMetaTitle": "Personal Projects | Younghwan Eun, Web Publisher",
-        "personalMetaDescription": "Discover Flight Shade, Planearby, a baseball community website and UI clones: independently built Vue 3 and Nuxt 3 services, from planning to interface implementation.",
+        "personalMetaDescription": "Explore the 2027 portfolio updated to Nuxt 4, Flight Shade, Planearby and UI clones, with planning and interface implementation details for each project.",
         "duration": "Duration",
         "captures": "Screenshots",
         "captureViewMode": "Screenshot view",
@@ -178,6 +178,7 @@
                 "JavaScript",
                 "Vue 3",
                 "Nuxt 3",
+                "Nuxt 4",
                 "CMS Customizing",
                 "UI/UX",
                 "Accessibility",

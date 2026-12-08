@@ -58,14 +58,15 @@ await writeFile(
 
 - 이름: 은영환 (Younghwan Eun / Eun Younghwan)
 - 역할: ${content.profile.role}
-- 주요 기술: HTML, SCSS, JavaScript, Vue 3, Nuxt 3
+- 주요 기술: HTML, SCSS, JavaScript, Vue 3, Nuxt 3, Nuxt 4
+- 현재 포트폴리오: Nuxt 4, Node.js 26 LTS. 과거 프로젝트의 기술 버전은 당시 이력을 기준으로 표기합니다.
 - 연락처: ${content.profile.contacts.email}
 - GitHub: ${content.profile.contacts.github}
 - 이력서: ${content.profile.contacts.resume}
 - 기본 언어: 한국어. 사이트에서 영어 표시도 지원합니다.
 - 이 문서 갱신일: ${searchReferenceUpdated}
 
-Younghwan Eun is a web publisher who builds corporate websites and business interfaces with HTML, SCSS, JavaScript, Vue 3, and Nuxt 3.
+Younghwan Eun is a web publisher who builds corporate websites and business interfaces with HTML, SCSS, JavaScript, Vue 3, and Nuxt. This portfolio uses Nuxt 4 and Node.js 26 LTS; historical project pages retain the versions used at the time.
 
 ## 공식 페이지와 프로젝트
 

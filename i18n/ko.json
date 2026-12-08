@@ -23,7 +23,7 @@
         "identityDotTitle": "작은 부분까지 살피는 마음",
         "identityDotDescription": "작업을 마칠 때면 글자 간격이나 버튼 상태를 한 번 더 확인해요. 빨간 점에는 그런 작은 부분까지 챙기고 싶다는 마음을 담았습니다.",
         "viewWorks": "내가 만든 화면 보기",
-        "roleAnswer": "HTML과 SCSS를 중심으로 반응형 웹 화면을 만들고, Vue 3와 Nuxt 3 기반 UI 개발까지 맡는 웹 퍼블리셔입니다. 작업 사례는 실무 프로젝트와 개인 프로젝트에서 확인할 수 있습니다.",
+        "roleAnswer": "HTML과 SCSS로 반응형 웹 화면을 만들고 Vue 기반 UI를 개발하는 웹 퍼블리셔입니다. 현재 포트폴리오는 Nuxt 4로 구현했습니다. 실무와 개인 프로젝트에서 담당 역할과 당시 사용한 기술을 확인할 수 있습니다.",
         "beliefStatement": "화면의 기준을 정리하고, 구현한 결과를 끝까지 확인합니다."
     },
     "gallery": {
@@ -33,7 +33,7 @@
         "careerMetaDescription": "기업 홈페이지, CMS, 제조와 물류 업무 시스템까지 은영환이 참여한 실무 프로젝트를 소개합니다. 프로젝트별 담당 업무, 사용 기술과 구현 결과를 확인하세요.",
         "personalTitle": "개인 프로젝트",
         "personalMetaTitle": "개인 프로젝트 | 웹 퍼블리셔 은영환",
-        "personalMetaDescription": "Flight Shade, Planearby, 야구 선교단 홈페이지와 UI 클론 등 직접 만든 웹 서비스를 소개합니다. Vue 3, Nuxt 3 기반의 기획과 화면 구현 과정을 확인하세요.",
+        "personalMetaDescription": "Nuxt 4로 갱신한 2027 포트폴리오, Flight Shade, Planearby와 UI 클론 등 직접 만든 웹 서비스를 소개합니다. 프로젝트별 기획과 화면 구현 과정을 확인하세요.",
         "duration": "소요 시간",
         "captures": "프로젝트 화면",
         "captureViewMode": "캡처 보기 방식",
@@ -181,6 +181,7 @@
                 "JavaScript",
                 "Vue 3",
                 "Nuxt 3",
+                "Nuxt 4",
                 "CMS Customizing",
                 "UI/UX",
                 "Accessibility",
@@ -371,14 +372,7 @@
                 "NCA",
                 "컴퓨터활용능력 1급 필기합격"
             ],
-            "roles": [
-                "i-AWARDS 평가위원",
-                "편성기준 개발위원",
-                "출제/검토위원",
-                "외부평가 감독위원",
-                "모니터링/컨설팅위원",
-                "과정지정 심사위원"
-            ],
+            "roles": ["i-AWARDS 평가위원", "편성기준 개발위원", "출제/검토위원", "외부평가 감독위원", "모니터링/컨설팅위원", "과정지정 심사위원"],
             "activities": [
                 "한국공학대학교 임시학생회 운영",
                 "청소년 연합 자기개발 동아리 MC 설립/운영",

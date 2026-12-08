@@ -42,6 +42,7 @@
 | **솔루션**    | `ICE CMS` `WebSquare` `Nexacro` `eGovFrame`                                     |
 | **협업**      | `Figma` `Git` `문서화` `교육 지원` `운영 대응`                                  |
 | **사용 경험** | `React 환경 퍼블리싱` `jQuery` `Chart.js`                                       |
+| **현재 개인 포트폴리오** | `Nuxt 4` `Vue 3` `Node.js 26 LTS` `정적 생성`                        |
 
 ## Selected Projects
 

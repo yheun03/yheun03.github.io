@@ -25,6 +25,9 @@ if (isAnalyticsEnabled) {
 }
 
 export default defineNuxtConfig({
+    // 기존 pages, components, assets 경로를 Nuxt 4에서도 유지한다.
+    srcDir: '.',
+    dir: { app: 'app' },
     compatibilityDate: '2026-05-02',
     // 개발 서버 실행 중 generate를 돌려도 개발용 .nuxt를 덮어쓰지 않는다.
     $production: {

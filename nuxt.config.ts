@@ -36,7 +36,7 @@ export default defineNuxtConfig({
     features: { inlineStyles: false },
     experimental: {
         appManifest: false,
-        defaults: { nuxtLink: { prefetchOn: { visibility: false, interaction: true } } },
+        defaults: { nuxtLink: { prefetch: false } },
     },
 
     runtimeConfig: {

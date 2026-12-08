@@ -86,6 +86,7 @@ let moveY: ((value: number, start?: number) => void) | undefined;
 let pointerInside = false;
 let pointerX = 0;
 let pointerY = 0;
+let pointerFrame = 0;
 let dispose: (() => void) | undefined;
 let unmounted = false;
 const activeImage = computed(() => approachImages[activeApproach.value]);
@@ -114,6 +115,7 @@ onMotionReady(async () => {
             const resizeObserver = new ResizeObserver(() => updatePreview(true));
             resizeObserver.observe(showcase.value!);
             return () => {
+                cancelPreviewFrame();
                 resizeObserver.disconnect();
                 interactive.value = false;
                 moveX = undefined;
@@ -122,16 +124,20 @@ onMotionReady(async () => {
         });
         dispose = () => media.revert();
     } catch {
+        cancelPreviewFrame();
         // A failed decorative chunk must leave the static preview usable.
     }
 });
 
 onReducedEffectsChange((reduced) => {
-    if (reduced) dispose?.();
+    if (reduced) {
+        cancelPreviewFrame();
+        dispose?.();
+    }
 });
 
 function updatePreview(snap = false) {
-    if (!interactive.value || !showcase.value || !preview.value) return;
+    if (unmounted || !interactive.value || !showcase.value || !preview.value) return;
     const bounds = showcase.value.getBoundingClientRect();
     const image = preview.value;
     // The list's text starts at 36%; reserve a gap so the image cannot cover it.
@@ -141,6 +147,11 @@ function updatePreview(snap = false) {
     const y = pointerInside ? Math.min(maxY, Math.max(0, pointerY - bounds.top - image.offsetHeight / 2)) : 0;
     moveX?.(x, snap ? x : undefined);
     moveY?.(y, snap ? y : undefined);
+}
+
+function cancelPreviewFrame() {
+    cancelAnimationFrame(pointerFrame);
+    pointerFrame = 0;
 }
 
 function enterPreview(event: PointerEvent) {
@@ -153,16 +164,23 @@ function movePreview(event: PointerEvent) {
     if (event.pointerType === 'touch') return;
     pointerX = event.clientX;
     pointerY = event.clientY;
-    updatePreview();
+    if (unmounted || !interactive.value || pointerFrame) return;
+    // 같은 프레임의 이동 이벤트는 마지막 좌표로 한 번만 처리한다.
+    pointerFrame = requestAnimationFrame(() => {
+        pointerFrame = 0;
+        updatePreview();
+    });
 }
 
 function leavePreview() {
+    cancelPreviewFrame();
     pointerInside = false;
     updatePreview();
 }
 
 onBeforeUnmount(() => {
     unmounted = true;
+    cancelPreviewFrame();
     dispose?.();
 });
 

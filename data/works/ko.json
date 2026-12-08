@@ -982,6 +982,39 @@
   ],
   "personal": [
     {
+      "id": "portfolio-2027-design-system",
+      "category": "personal",
+      "title": "2027 포트폴리오 디자인 시스템",
+      "period": "2026.12",
+      "type": "개인 / 2027 포트폴리오",
+      "role": "디자인 시스템 설계, Vue 퍼블리싱",
+      "tech": [
+        "Vue 3",
+        "SCSS",
+        "CSS Custom Properties"
+      ],
+      "introduction": "바뀐 포트폴리오의 폰트 계층, 색상, 간격과 공통 UI를 실제 화면과 같은 토큰으로 정리했습니다. 저데이터 환경에서도 콘텐츠를 먼저 읽을 수 있도록 정적 HTML과 로컬 폰트를 사용합니다.",
+      "myWorks": [
+        "폰트 계층과 의미별 색상, 간격 토큰 정리",
+        "메인, 어바웃, 프로젝트, 이력 화면에 공통 규칙 적용"
+      ],
+      "achievements": [],
+      "points": [
+        "외부 웹폰트 요청 없음",
+        "정적 HTML 우선 렌더링"
+      ],
+      "pin": true,
+      "duration": "",
+      "captures": [
+        "/assets/images/personal/portfolio-2027-design-system.webp"
+      ],
+      "languages": [
+        "Vue",
+        "SCSS",
+        "HTML"
+      ]
+    },
+    {
       "id": "packping",
       "category": "personal",
       "title": "PackPing / 팩핑 준비물 체크리스트",

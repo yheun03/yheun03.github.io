@@ -982,6 +982,39 @@
   ],
   "personal": [
     {
+      "id": "portfolio-2027-design-system",
+      "category": "personal",
+      "title": "2027 Portfolio Design System",
+      "period": "2026.12",
+      "type": "Personal / 2027 Portfolio",
+      "role": "Design system, Vue publishing",
+      "tech": [
+        "Vue 3",
+        "SCSS",
+        "CSS Custom Properties"
+      ],
+      "introduction": "A living reference for the portfolio typography, colors, spacing and shared UI, using the same tokens as the real pages. Static HTML and local fonts keep content readable on limited connections.",
+      "myWorks": [
+        "Document typography, semantic colors and spacing",
+        "Apply shared rules to home, about, projects and journey"
+      ],
+      "achievements": [],
+      "points": [
+        "No external webfont requests",
+        "Static HTML first"
+      ],
+      "pin": true,
+      "duration": "",
+      "captures": [
+        "/assets/images/personal/portfolio-2027-design-system.webp"
+      ],
+      "languages": [
+        "Vue",
+        "SCSS",
+        "HTML"
+      ]
+    },
+    {
       "id": "packping",
       "category": "personal",
       "title": "PackPing / Packing checklist",

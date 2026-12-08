@@ -23,12 +23,13 @@ const props = withDefaults(
         height?: number;
         sizes?: string;
         priority?: boolean;
+        preload?: boolean;
         eager?: boolean;
         responsive?: boolean;
         thumbnail?: boolean;
         preview?: boolean;
     }>(),
-    { sizes: '(min-width: 1024px) 45vw, 90vw', priority: false, eager: false, responsive: true, thumbnail: false, preview: false },
+    { sizes: '(min-width: 1024px) 45vw, 90vw', priority: false, preload: true, eager: false, responsive: true, thumbnail: false, preview: false },
 );
 
 const image = computed(() => {
@@ -46,7 +47,7 @@ const imageSizes = computed(() => props.priority || props.eager ? props.sizes : 
 const imageSrc = computed(() => thumbnailSrc.value ?? sources.value.at(-1)?.src ?? props.src);
 const srcset = computed(() => sources.value.map(({ src, width }) => `${src} ${width}w`).join(', ') || undefined);
 // The preload uses the same candidates as the image so the browser issues one request.
-if (import.meta.server && props.priority && srcset.value) {
+if (import.meta.server && props.priority && props.preload && srcset.value) {
     useHead({ link: [{
         rel: 'preload', as: 'image', imagesrcset: srcset.value, imagesizes: imageSizes.value,
         fetchpriority: 'high',

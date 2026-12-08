@@ -52,7 +52,8 @@
                         :src="resolveAppPath(device.src)"
                         :alt="devices.length > 1 ? `${alt} (${deviceLabels[device.type]})` : alt"
                         :sizes="captureSizes ?? sizes"
-                        :priority="priority"
+                        :priority="priority && device.type === devices[0]?.type"
+                        :preload="false"
                         :preview="!scrollable && device.type === 'desktop'"
                     />
                 </div>
@@ -62,7 +63,7 @@
                 :src="resolveAppPath(device.frame)"
                 alt=""
                 :sizes="sizes"
-                :priority="priority"
+                :priority="priority && device.type === devices[0]?.type"
                 aria-hidden="true"
             />
         </div>

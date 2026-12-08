@@ -13,10 +13,11 @@
                     :selected="filterModes"
                     :options="filterOptions"
                     :label="filterLegend"
+                    :controls="resultsId"
                     @update:selected="filterModes = $event"
                 />
                 <div class="gallery-page__sort">
-                    <p role="status" aria-live="polite">{{ resultLabel }}</p>
+                    <p role="status" aria-live="polite" aria-atomic="true">{{ resultLabel }}</p>
                     <div class="gallery-page__sort-control">
                         <span>{{ sortLegend }}</span>
                         <details
@@ -28,7 +29,7 @@
                             <summary :aria-label="`${sortLegend}, ${selectedSortLabel}`">{{ selectedSortLabel }}<span aria-hidden="true">⌄</span></summary>
                             <ul :aria-label="sortLegend">
                                 <li v-for="option in sortOptions" :key="option.value">
-                                    <button type="button" :aria-pressed="sortMode === option.value" @click="selectSort(option.value)">
+                                    <button type="button" :aria-pressed="sortMode === option.value" :aria-controls="resultsId" @click="selectSort(option.value)">
                                         {{ option.label }}<span v-if="sortMode === option.value" aria-hidden="true">✓</span>
                                     </button>
                                 </li>
@@ -37,11 +38,12 @@
                     </div>
                 </div>
             </div>
-            <ul class="gallery-page__grid" role="list">
+            <ul v-if="filteredWorks.length" :id="resultsId" class="gallery-page__grid" role="list">
                 <li v-for="(work, index) in filteredWorks" :key="work.id" class="gallery-page__item">
                     <ProjectGalleryCard :priority="index === 0" :work="work" :to="`${basePath}/${work.id}`" />
                 </li>
             </ul>
+            <p v-else :id="resultsId" class="gallery-page__empty">{{ t('gallery.noResults') }}</p>
         </article>
     </AppLayout>
 </template>
@@ -54,6 +56,7 @@ const props = defineProps<{
 }>();
 
 const { locale } = useLocale();
+const resultsId = `gallery-${props.variant}-results`;
 const { data: works } = await useGalleryRouteWorks(props.variant);
 
 const { t, sortMode, filterModes, sortOptions, filterOptions, filteredWorks, lead, sortLegend, filterLegend, toolbarAriaLabel, titleKey, basePath } =

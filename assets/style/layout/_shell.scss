@@ -16,7 +16,7 @@
     }
 
     [id] {
-        scroll-margin-top: 108px;
+        scroll-margin-top: 0;
     }
 
     a:focus-visible,
@@ -63,10 +63,4 @@
 
     display: grid;
     gap: var(--section-gap);
-}
-
-@media (max-width: 640px) {
-    .app-layout [id] {
-        scroll-margin-top: 140px;
-    }
 }

@@ -209,7 +209,7 @@ const colors = [
     { label: 'Muted', token: '--color-text-muted', value: '#626262' },
     { label: 'Primary', token: '--color-primary', value: '#2354D8' },
     { label: 'Accent', token: '--color-accent', value: '#F12810' },
-    { label: 'Control border', token: '--color-control-border', value: '#A3A3A3' },
+    { label: 'Control border', token: '--color-control-border', value: '#858585' },
     { label: 'Divider', token: '--color-divider', value: '#BFC7D1' },
 ];
 usePortfolioSeo(() => ({

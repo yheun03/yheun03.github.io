@@ -1,5 +1,5 @@
 <template>
-    <header class="app-header">
+    <header ref="headerRoot" class="app-header">
         <BaseLink class="app-header__brand" href="/" :aria-label="t('a11y.portfolioHome')"
             ><img :src="resolveAppPath('/assets/icons/logo-eun.svg')" width="120" height="49" alt=""
         /></BaseLink>
@@ -29,6 +29,22 @@
 </template>
 
 <script setup lang="ts">
+const headerRoot = ref<HTMLElement | null>(null);
+let headerObserver: ResizeObserver | undefined;
+
+onMounted(() => {
+    const header = headerRoot.value;
+    if (!header) return;
+    // 확대, 메뉴 줄바꿈, 언어 전환 이후에도 앵커와 포커스를 헤더 아래로 보낸다.
+    const updateHeaderHeight = () => document.documentElement.style.setProperty('--layout-header-height', `${header.offsetHeight}px`);
+    updateHeaderHeight();
+    if ('ResizeObserver' in window) {
+        headerObserver = new ResizeObserver(updateHeaderHeight);
+        headerObserver.observe(header);
+    }
+});
+onBeforeUnmount(() => headerObserver?.disconnect());
+
 const route = useRoute();
 const currentPath = computed(() => route.path.replace(/\/+$/, '') || '/');
 const { resolveAppPath } = useAppPath();

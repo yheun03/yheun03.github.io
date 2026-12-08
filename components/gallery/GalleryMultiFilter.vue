@@ -10,12 +10,13 @@
                 class="gallery-filter__chip"
                 :class="{ 'gallery-filter__chip--active': selected.length === 0 }"
                 :aria-pressed="selected.length === 0"
+                :aria-controls="controls"
                 @click="emit('update:selected', [])"
             >
                 {{ t('gallery.filterAll') }}
             </button>
             <label v-for="option in options" :key="option.value" class="gallery-filter__option">
-                <input type="checkbox" class="visually-hidden" :checked="selected.includes(option.value)" @change="toggle(option.value)" />
+                <input type="checkbox" class="visually-hidden" :checked="selected.includes(option.value)" :aria-controls="controls" @change="toggle(option.value)" />
                 <span class="gallery-filter__chip">
                     <svg
                         width="14"
@@ -46,6 +47,7 @@ const props = defineProps<{
     selected: readonly WorkFilterMode[];
     options: readonly { value: WorkFilterMode; label: string }[];
     label: string;
+    controls?: string;
 }>();
 
 const emit = defineEmits<{

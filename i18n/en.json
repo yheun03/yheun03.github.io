@@ -42,7 +42,7 @@
         "mockupView": "Device view",
         "largeView": "Large view",
         "openOriginal": "Open original",
-        "openOriginalLabel": "Open original image in a new tab",
+        "openOriginalLabel": "Open original image",
         "mockupScrollHint": "Scroll or drag up and down inside the device to explore long screenshots. Choose Large view for a closer look.",
         "largeScrollHint": "Scroll or drag up and down inside the image to explore the full screenshot.",
         "captureScrollRegion": "Scrollable and draggable screenshot",
@@ -67,6 +67,7 @@
         "filterTeam": "Team",
         "filterHint": "Choose one or more categories",
         "filteredCount": "{count} projects",
+        "noResults": "No projects match these filters. Choose All or clear a selected filter.",
         "careerLead": "{total} client and in-house projects I helped build, redesign, or maintain, with my responsibilities and the technologies used.",
         "personalLead": "{total} personal projects, built independently or as part of a team.",
         "type": "Type",
@@ -110,7 +111,8 @@
         "skipToContent": "Skip to main content",
         "portfolioHome": "Portfolio home",
         "primaryNavigation": "Primary pages",
-        "errorActions": "Error page navigation"
+        "errorActions": "Error page navigation",
+        "opensInNewTab": "Opens in a new tab"
     },
     "error": {
         "eyebrow404": "Page not found",

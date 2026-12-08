@@ -42,7 +42,7 @@
         "mockupView": "목업 보기",
         "largeView": "크게 보기",
         "openOriginal": "원본 열기",
-        "openOriginalLabel": "원본 이미지 새 탭에서 열기",
+        "openOriginalLabel": "원본 열기",
         "mockupScrollHint": "목업 안에서 스크롤하거나 위아래로 드래그해 긴 캡처를 확인하세요. 작게 보이면 크게 보기를 선택하세요.",
         "largeScrollHint": "이미지 안에서 스크롤하거나 위아래로 드래그하면 캡처를 끝까지 볼 수 있습니다.",
         "captureScrollRegion": "캡처 이미지 스크롤 및 드래그 영역",
@@ -67,6 +67,7 @@
         "filterTeam": "팀 제작",
         "filterHint": "여러 유형을 선택할 수 있어요",
         "filteredCount": "{count}개 프로젝트",
+        "noResults": "조건에 맞는 프로젝트가 없습니다. 전체를 선택하거나 필터를 해제해 주세요.",
         "careerLead": "구축, 리뉴얼, 운영에 참여한 {total}개 프로젝트입니다. 각 프로젝트에서 맡은 업무와 사용 기술을 확인할 수 있습니다.",
         "personalLead": "직접 기획하거나 팀으로 참여한 {total}개 개인 프로젝트입니다.",
         "type": "유형",
@@ -110,7 +111,8 @@
         "skipToContent": "본문으로 건너뛰기",
         "portfolioHome": "포트폴리오 홈",
         "primaryNavigation": "주요 페이지",
-        "errorActions": "오류 페이지 메뉴"
+        "errorActions": "오류 페이지 메뉴",
+        "opensInNewTab": "새 탭에서 열립니다"
     },
     "error": {
         "eyebrow404": "페이지를 찾을 수 없습니다",

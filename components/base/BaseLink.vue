@@ -1,9 +1,17 @@
 <template>
-    <NuxtLink v-if="isAppRoute(href)" v-bind="$attrs" :to="href">
+    <NuxtLink v-if="isAppRoute(href) && !external && !target" v-bind="$attrs" :to="href">
         <slot />
     </NuxtLink>
-    <a v-else v-bind="$attrs" :href="resolvedHref" :target="targetAttr" :rel="relAttr">
+    <a
+        v-else
+        v-bind="$attrs"
+        :href="resolvedHref"
+        :target="targetAttr"
+        :rel="relAttr"
+        :aria-describedby="[$attrs['aria-describedby'], targetAttr === '_blank' ? newTabId : undefined].filter(Boolean).join(' ') || undefined"
+    >
         <slot />
+        <span v-if="targetAttr === '_blank'" :id="newTabId" hidden>{{ t('a11y.opensInNewTab') }}</span>
     </a>
 </template>
 
@@ -25,6 +33,8 @@ const props = withDefaults(
 );
 
 const { isAppRoute, resolveAppPath } = useAppPath();
+const { t } = useLocale();
+const newTabId = useId();
 
 const resolvedHref = computed(() => resolveAppPath(props.href));
 const isExternalUrl = computed(() => props.external || /^(https?:)?\/\//i.test(props.href));

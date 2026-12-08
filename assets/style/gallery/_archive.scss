@@ -105,6 +105,11 @@
     &__item {
         min-width: 0;
     }
+
+    &__empty {
+        padding-block: var(--block-gap);
+        color: var(--color-text-muted);
+    }
 }
 .gallery-filter {
     min-width: 0;

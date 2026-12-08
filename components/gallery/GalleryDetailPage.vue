@@ -310,11 +310,12 @@ async function selectCapture(index: number, focusThumbnail = false) {
     if (focusThumbnail) button.focus({ preventScroll: true });
     rail.scrollTo({
         left: button.offsetLeft - (rail.clientWidth - button.offsetWidth) / 2,
-        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+        behavior: useReducedEffects() ? 'instant' : 'smooth',
     });
 }
 
 function handleCaptureKeydown(event: KeyboardEvent) {
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
     if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
     event.preventDefault();
     const buttons = Array.from(captureThumbnailsRef.value?.querySelectorAll('button') ?? []);

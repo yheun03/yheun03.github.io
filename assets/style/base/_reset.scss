@@ -15,11 +15,11 @@ html {
     font-size: 100%;
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
-    scroll-padding-top: 6rem;
+    scroll-padding-top: calc(var(--layout-header-height) + var(--space-6));
 }
 
 :where([id]) {
-    scroll-margin-top: 6rem;
+    scroll-margin-top: 0;
 }
 
 html,
@@ -229,5 +229,11 @@ html.reduce-effects {
     50% {
         transform: translateY(-2px) scale(1.05);
         opacity: 1;
+    }
+}
+
+@media (max-height: 500px) {
+    html {
+        scroll-padding-top: var(--space-6);
     }
 }

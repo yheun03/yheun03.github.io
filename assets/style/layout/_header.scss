@@ -37,9 +37,13 @@
     }
     &__links {
         display: flex;
+        flex-wrap: wrap;
         align-items: center;
         gap: clamp(16px, 2.4vw, 36px);
         font-size: var(--font-size-xs);
+        a {
+            white-space: nowrap;
+        }
         a:hover,
         a[aria-current] {
             color: var(--color-primary);
@@ -112,5 +116,12 @@
             gap: 10px;
             font-size: var(--font-size-xs);
         }
+    }
+}
+
+/* 확대 또는 가로 화면에서 고정 헤더가 본문을 가리지 않도록 한다. */
+@media (max-height: 500px) {
+    .app-header {
+        position: relative;
     }
 }

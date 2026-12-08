@@ -5,7 +5,6 @@
     color: var(--color-text);
     font-family: var(--font-editorial);
     word-break: keep-all;
-    scroll-margin-top: 100px;
     a {
         text-decoration: none;
     }
@@ -77,7 +76,6 @@
 }
 @media (max-width: 640px) {
     .portfolio-footer {
-        scroll-margin-top: 140px;
         &__title {
             font-size: 17vw;
         }

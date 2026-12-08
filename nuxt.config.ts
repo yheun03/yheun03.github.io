@@ -69,6 +69,11 @@ export default defineNuxtConfig({
                 { rel: 'alternate', type: 'text/plain', title: 'AI-readable portfolio summary', href: llmsHref },
             ],
             script: [
+                {
+                    // 첫 화면 레이아웃 전에 판별해 저데이터 연결의 폰트 요청을 줄인다.
+                    innerHTML: "(()=>{const c=navigator.connection;if(c?.saveData||['slow-2g','2g','3g'].includes(c?.effectiveType)||(c?.downlink<1.5)||(c?.rtt>=500)||matchMedia('(prefers-reduced-data: reduce)').matches)document.documentElement.dataset.systemFonts='';})()",
+                    tagPriority: 'critical',
+                },
                 ...(googleTagManagerId
                     ? [
                           {
@@ -101,7 +106,7 @@ export default defineNuxtConfig({
         },
     },
 
-    css: ['lenis/dist/lenis.css', '~/assets/style/main.scss'],
+    css: ['@fontsource-variable/pretendard/dynamic-subset.css', 'lenis/dist/lenis.css', '~/assets/style/main.scss'],
 
     routeRules: {
         '/projects/infra': { redirect: { to: '/projects/framework/', statusCode: 301 } },

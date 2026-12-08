@@ -1,5 +1,15 @@
 <template>
-    <div class="project-mockup" :class="{ 'project-mockup--multiple': devices.length > 1, 'project-mockup--scrollable': scrollable }">
+    <div
+        class="project-mockup"
+        :class="{
+            'project-mockup--multiple': devices.length > 1,
+            'project-mockup--scrollable': scrollable,
+            'project-mockup--spreadable': spreadOnHover && devices.length > 1,
+            'project-mockup--pair': devices.length === 2,
+            'project-mockup--with-mobile': devices.some((device) => device.type === 'mobile'),
+            'project-mockup--landscape-tablet': devices.some((device) => device.type === 'tablet' && isLandscape(device.src)),
+        }"
+    >
         <div
             v-for="device in devices"
             :key="device.type"
@@ -72,8 +82,9 @@ const props = withDefaults(
         captureSizes?: string;
         priority?: boolean;
         scrollable?: boolean;
+        spreadOnHover?: boolean;
     }>(),
-    { sizes: '(min-width: 641px) 45vw, 90vw', priority: false, scrollable: false },
+    { sizes: '(min-width: 641px) 45vw, 90vw', priority: false, scrollable: false, spreadOnHover: false },
 );
 const { resolveAppPath } = useAppPath();
 const { t, locale } = useLocale();

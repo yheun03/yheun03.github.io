@@ -64,6 +64,62 @@
             url('../../icons/cursor-arrow.svg') 24 24,
             pointer;
     }
+
+    .gallery-card .project-mockup--spreadable {
+        .project-mockup__device {
+            transform-origin: top left;
+            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        // 컨테이너 높이의 85%에 하단 정렬. 폭 54/23/12%, 좌측 1/58/86%.
+        .project-mockup__device--desktop {
+            --spread-transform: translate(0, 27.25992%) scale(0.627907);
+        }
+
+        .project-mockup__device--tablet {
+            --spread-transform: translate(-33.33333%, 13.84208%) scale(0.766667);
+        }
+
+        .project-mockup__device--mobile {
+            --spread-transform: translate(176.47059%, 10.47794%) scale(0.705882);
+        }
+
+        // 가로 태블릿 3기기: 폭 50/28/12%, 좌측 1/54/86%.
+        &.project-mockup--landscape-tablet .project-mockup__device--desktop {
+            --spread-transform: translate(0, 31.91108%) scale(0.581395);
+        }
+
+        &.project-mockup--landscape-tablet .project-mockup__device--tablet {
+            --spread-transform: translate(-15.78947%, 5.5247%) scale(0.736842);
+        }
+
+        // PC + 태블릿: PC 폭 58%, 세로 태블릿 28%, 가로 태블릿 34%.
+        &.project-mockup--pair .project-mockup__device--desktop {
+            --spread-transform: translate(0, 22.60875%) scale(0.674419);
+        }
+
+        &.project-mockup--pair .project-mockup__device--tablet {
+            --spread-transform: translate(0, -2.82459%) scale(0.933333);
+        }
+
+        &.project-mockup--pair .project-mockup__device--landscape {
+            --spread-transform: translate(10.52632%, -10.26477%) scale(0.894737);
+        }
+
+        // PC + 모바일: 폭 68/17%, 좌측 3/80%.
+        &.project-mockup--pair.project-mockup--with-mobile .project-mockup__device--desktop {
+            --spread-transform: translate(2.32558%, 10.98085%) scale(0.790698);
+        }
+
+        &.project-mockup--pair.project-mockup--with-mobile .project-mockup__device--mobile {
+            --spread-transform: translate(141.17647%, -18.93382%);
+        }
+    }
+
+    .gallery-card:hover .project-mockup--spreadable .project-mockup__device,
+    .gallery-card:focus-visible .project-mockup--spreadable .project-mockup__device {
+        transform: var(--spread-transform);
+    }
 }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
     .gallery-card__heading > span {

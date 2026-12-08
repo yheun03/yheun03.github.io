@@ -17,6 +17,7 @@
                     :alt="`${work.title} ${t('gallery.captures')}`"
                     :sizes="sizes"
                     :capture-sizes="captureSizes"
+                    spread-on-hover
                 />
             </div>
         </div>
@@ -61,6 +62,8 @@ let loading = false;
 async function initMotion(event: PointerEvent) {
     if (event.pointerType === 'touch' || unmounted || loading || dispose || useReducedEffects()) return;
     if (!window.matchMedia('(min-width: 641px) and (hover: hover) and (pointer: fine)').matches) return;
+    // 다중 기기는 CSS로 펼치므로 전체 목업의 기울임과 GSAP 로딩을 생략한다.
+    if (cardRoot.value?.$el.querySelector('.project-mockup--spreadable')) return;
     loading = true;
     try {
         const { gsap } = await import('gsap');

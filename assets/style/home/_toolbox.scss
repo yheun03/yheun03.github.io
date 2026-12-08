@@ -62,6 +62,9 @@
         padding: 0;
         list-style: none;
     }
+    &__image {
+        display: none;
+    }
     &__item {
         min-height: var(--approach-row-height);
         padding: 25px 28px 20px 36%;

@@ -180,41 +180,6 @@
             font-size: var(--font-size-xs);
         }
     }
-    .home-approach {
-        &__heading {
-            padding-left: 0;
-            margin-bottom: 28px;
-            p {
-                margin-top: 20px;
-            }
-        }
-        &__preview {
-            position: relative;
-            left: auto;
-            top: auto;
-            width: 100%;
-            height: auto;
-            aspect-ratio: 16 / 9;
-            margin-bottom: 28px;
-            transform: none;
-            &--square {
-                clip-path: inset(0 5% round 16px);
-            }
-        }
-        &__item {
-            height: auto;
-            min-height: 82px;
-            padding: 20px 16px;
-            h3 {
-                font-size: var(--font-size-title-1);
-            }
-            p {
-                font-size: var(--font-size-body-1);
-                padding-right: 0;
-                margin-top: 16px;
-            }
-        }
-    }
     .home-process {
         &__lead {
             margin-top: 20px;
@@ -224,19 +189,65 @@
         }
     }
 }
+/* 터치 환경에서는 각 설명과 이미지를 함께 읽을 수 있는 카드로 표시한다. */
+@media (max-width: 640px), (hover: none), (pointer: coarse) {
+    .home-approach {
+        &__heading {
+            padding-left: 0;
+            margin-bottom: var(--block-gap);
+            p {
+                margin-top: var(--space-fluid-md);
+            }
+        }
+        &__preview {
+            display: none;
+        }
+        &__list {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: var(--block-gap) var(--space-fluid-md);
+        }
+        &__image {
+            display: block;
+            width: 100%;
+            height: auto;
+            aspect-ratio: 4 / 3;
+            margin-bottom: var(--space-fluid-md);
+            object-fit: cover;
+        }
+        &__item {
+            min-height: 0;
+            padding: var(--card-padding);
+            border: 0;
+            background: var(--color-surface);
+            color: var(--color-text);
+            transition: none;
+            &:last-child {
+                border-bottom: 0;
+            }
+            h3 {
+                font-size: var(--font-size-title-1);
+                line-height: var(--line-height-title);
+            }
+            p {
+                margin-top: var(--space-6);
+                font-size: var(--font-size-body-1);
+                line-height: var(--line-height-body);
+            }
+        }
+    }
+}
+
+@media (max-width: 640px) {
+    .home-approach__list {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     .portfolio-page--home *,
     .portfolio-page--home *::before,
     .portfolio-page--home *::after {
         transition: none !important;
-    }
-}
-
-.portfolio-page--home [id] {
-    scroll-margin-top: 100px;
-}
-@media (max-width: 640px) {
-    .portfolio-page--home [id] {
-        scroll-margin-top: 140px;
     }
 }

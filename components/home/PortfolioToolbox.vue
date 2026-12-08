@@ -36,9 +36,15 @@
                     v-for="(item, index) in approaches"
                     :key="item.title"
                     class="home-approach__item"
-                    :class="{ 'home-approach__item--active': activeApproach === index }"
+                    :class="{ 'home-approach__item--active': interactive && activeApproach === index }"
                     @pointerenter="previewApproach($event, index)"
                 >
+                    <BaseMediaImage
+                        class="home-approach__image"
+                        :src="resolveAppPath(approachImages[index].src)"
+                        :alt="copy(approachImages[index].altKo, approachImages[index].altEn)"
+                        sizes="(min-width: 641px) 45vw, 90vw"
+                    />
                     <h3>{{ item.title }}</h3>
                     <p>{{ item.description }}</p>
                 </li>

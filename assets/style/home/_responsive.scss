@@ -78,15 +78,7 @@
             margin-bottom: 32px;
 
             h1 {
-                margin-top: 28px;
                 font-size: var(--font-size-hero);
-            }
-        }
-        &__byline {
-            font-size: var(--font-size-xs);
-
-            span:last-child {
-                text-align: right;
             }
         }
         &__intro {
@@ -107,7 +99,6 @@
         }
         &__stats {
             gap: 16px;
-            margin-top: 24px;
 
             dd {
                 font-size: 3.8rem;
@@ -119,9 +110,6 @@
         &__art img {
             height: 100%;
             min-height: 292px;
-        }
-        &__art figcaption {
-            font-size: var(--font-size-xs);
         }
         &__feature {
             margin-top: 0;
@@ -166,11 +154,7 @@
     }
     .home-works {
         &__heading {
-            display: block;
             margin-bottom: 30px;
-            > p {
-                margin-top: 20px;
-            }
         }
         &__grid {
             grid-template-columns: 1fr;
@@ -184,9 +168,6 @@
         }
     }
     .home-process {
-        &__lead {
-            margin-top: 20px;
-        }
         &__grid {
             grid-template-columns: 1fr;
         }

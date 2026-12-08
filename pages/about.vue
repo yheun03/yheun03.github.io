@@ -3,7 +3,6 @@
         <article class="about-page" aria-labelledby="about-page-title">
             <header class="page-heading" data-reveal>
                 <h1 id="about-page-title">About me</h1>
-                <p>{{ t('aboutMe.intro') }}</p>
             </header>
             <section class="about-page__intro" data-reveal>
                 <h2>{{ t('aboutMe.titleLine1') }}<br />{{ t('aboutMe.titleLine2') }}</h2>

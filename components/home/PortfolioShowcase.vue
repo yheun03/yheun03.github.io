@@ -2,13 +2,9 @@
     <section id="works" class="home-works home-section" aria-labelledby="works-title">
         <div class="home-works__heading" data-reveal>
             <h2 id="works-title" class="home-title">Selected work</h2>
-            <p>
-                {{ copy('웹사이트 구축, 업무 화면 개발, 공통 UI 작업을 모았습니다.', 'Websites, business applications and shared UI components.') }}
-            </p>
         </div>
         <ul class="home-works__grid" role="list">
             <li v-for="(work, index) in selectedWorks" :key="work.id" class="home-works__item">
-                <p class="home-works__index" aria-hidden="true">{{ String(index + 1).padStart(2, '0') }} / SELECTED WORK</p>
                 <ProjectGalleryCard
                     :work="work"
                     :to="`/projects/${work.id}`"

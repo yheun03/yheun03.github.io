@@ -199,14 +199,6 @@
             object-fit: cover;
             filter: grayscale(1);
         }
-        figcaption {
-            display: flex;
-            justify-content: space-between;
-            gap: 16px;
-            margin-top: 12px;
-            color: var(--color-text-muted);
-            font-size: var(--font-size-xs);
-        }
     }
     &__statement {
         margin-bottom: 24px;

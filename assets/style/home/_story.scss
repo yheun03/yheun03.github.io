@@ -2,17 +2,7 @@
     background: var(--color-surface);
 
     &__heading {
-        display: grid;
-        grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
-        align-items: end;
-        gap: 45px;
         margin-bottom: 64px;
-
-        > p {
-            color: var(--color-text-muted);
-            font-size: var(--font-size-body-1);
-            line-height: var(--line-height-body);
-        }
     }
     &__grid {
         display: grid;
@@ -36,12 +26,6 @@
             aspect-ratio: 5 / 4;
             padding: 8%;
         }
-    }
-    &__index {
-        margin-bottom: 12px;
-        color: var(--color-primary);
-        font-size: var(--font-size-xs);
-        letter-spacing: 0.04em;
     }
     &__more {
         display: flex;

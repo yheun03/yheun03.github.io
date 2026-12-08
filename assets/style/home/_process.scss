@@ -1,14 +1,6 @@
 .home-process {
     background: #eaf0fb;
 
-    &__lead {
-        margin-top: 24px;
-        color: var(--color-text-muted);
-        font-size: var(--font-size-body-1);
-        font-weight: var(--font-weight-regular);
-        line-height: var(--line-height-body);
-    }
-
     &__grid {
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));

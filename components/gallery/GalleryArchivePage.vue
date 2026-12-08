@@ -5,7 +5,6 @@
                 <h1 id="gallery-title">
                     <template v-for="(line, index) in titleLines" :key="index"><br v-if="index" />{{ line }}</template>
                 </h1>
-                <p>{{ lead }}</p>
             </header>
             <div class="gallery-page__toolbar" data-reveal role="group" :aria-label="toolbarAriaLabel">
                 <GalleryMultiFilter
@@ -59,7 +58,7 @@ const { locale } = useLocale();
 const resultsId = `gallery-${props.variant}-results`;
 const { data: works } = await useGalleryRouteWorks(props.variant);
 
-const { t, sortMode, filterModes, sortOptions, filterOptions, filteredWorks, lead, sortLegend, filterLegend, toolbarAriaLabel, titleKey, basePath } =
+const { t, sortMode, filterModes, sortOptions, filterOptions, filteredWorks, sortLegend, filterLegend, toolbarAriaLabel, titleKey, basePath } =
     useGalleryArchive(props.variant, works);
 
 const resultLabel = computed(() => t('gallery.filteredCount').replace('{count}', String(filteredWorks.value.length)));

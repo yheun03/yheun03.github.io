@@ -2,7 +2,6 @@
     <section id="approach" class="home-approach home-section" aria-labelledby="approach-title">
         <div class="home-approach__heading" data-reveal>
             <h2 id="approach-title" class="home-title">What I do</h2>
-            <p>{{ copy('화면 구현부터 공통화와 운영까지 담당합니다.', 'From screen implementation to shared components and maintenance.') }}</p>
         </div>
         <div
             ref="showcase"

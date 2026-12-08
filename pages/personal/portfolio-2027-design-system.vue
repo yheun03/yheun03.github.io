@@ -4,7 +4,6 @@
             <BaseLink class="base-text-link" href="/personal/">← {{ t('gallery.backToPersonalList') }}</BaseLink>
             <header class="page-heading">
                 <div>
-                    <p class="design-system__eyebrow">2027 PORTFOLIO / DESIGN SYSTEM</p>
                     <h1 id="design-system-title">{{ work!.title }}</h1>
                 </div>
                 <p>{{ work!.introduction }}</p>
@@ -15,7 +14,6 @@
 
             <section id="typography" class="design-system__section" aria-labelledby="typography-title">
                 <header>
-                    <p class="design-system__eyebrow">01 / TYPOGRAPHY</p>
                     <h2 id="typography-title">{{ copy.sections[0] }}</h2>
                     <p>{{ copy.typeIntro }}</p>
                 </header>
@@ -32,7 +30,6 @@
 
             <section id="colors" class="design-system__section" aria-labelledby="colors-title">
                 <header>
-                    <p class="design-system__eyebrow">02 / COLOR</p>
                     <h2 id="colors-title">{{ copy.sections[1] }}</h2>
                     <p>{{ copy.colorIntro }}</p>
                 </header>
@@ -48,7 +45,6 @@
 
             <section id="layout" class="design-system__section" aria-labelledby="layout-title">
                 <header>
-                    <p class="design-system__eyebrow">03 / SPACE &amp; LAYOUT</p>
                     <h2 id="layout-title">{{ copy.sections[2] }}</h2>
                     <p>{{ copy.layoutIntro }}</p>
                 </header>
@@ -66,7 +62,6 @@
 
             <section id="interface" class="design-system__section" aria-labelledby="interface-title">
                 <header>
-                    <p class="design-system__eyebrow">04 / INTERFACE</p>
                     <h2 id="interface-title">{{ copy.sections[3] }}</h2>
                     <p>{{ copy.uiIntro }}</p>
                 </header>
@@ -118,7 +113,6 @@
 
             <section id="performance" class="design-system__section" aria-labelledby="performance-title">
                 <header>
-                    <p class="design-system__eyebrow">05 / PERFORMANCE</p>
                     <h2 id="performance-title">{{ copy.sections[4] }}</h2>
                     <p>{{ copy.performanceIntro }}</p>
                 </header>

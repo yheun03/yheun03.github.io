@@ -1,5 +1,6 @@
 <template>
     <img
+        draggable="false"
         :src="imageSrc"
         :srcset="srcset"
         :sizes="srcset ? imageSizes : undefined"

@@ -1,5 +1,5 @@
 <template>
-    <div ref="layoutRoot" class="app-layout" :class="{ 'app-layout--home': home }">
+    <div ref="layoutRoot" class="app-layout" :class="{ 'app-layout--home': home }" @dragstart.capture="preventImageDrag">
         <a class="skip-link" href="#main-content" @click="focusMainContent">{{ t('a11y.skipToContent') }}</a>
         <AppHeader />
         <main id="main-content" ref="pageRoot" class="portfolio-page" :class="{ 'portfolio-page--home': home }" tabindex="-1">
@@ -20,6 +20,11 @@ const pageRoot = ref<HTMLElement | null>(null);
 const layoutRoot = ref<HTMLElement | null>(null);
 
 usePageMotion(layoutRoot);
+
+function preventImageDrag(event: DragEvent) {
+    const target = event.target;
+    if (target instanceof Element && (target.matches('img') || target.closest('a')?.querySelector('img'))) event.preventDefault();
+}
 
 function focusMainContent(event: MouseEvent) {
     event.preventDefault();

@@ -13,7 +13,7 @@
         </div>
         <div class="portfolio-footer__bottom">
             <BaseLink class="portfolio-footer__brand" href="/" :aria-label="t('a11y.portfolioHome')">
-                <img :src="resolveAppPath('/assets/icons/logo-eun.svg')" width="120" height="49" alt="" />
+                <img draggable="false" :src="resolveAppPath('/assets/icons/logo-eun.svg')" width="120" height="49" alt="" />
             </BaseLink>
             <p>{{ t('footer.copyright') }}</p>
             <nav :aria-label="t('footer.navLabel')">

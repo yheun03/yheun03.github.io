@@ -8,6 +8,7 @@
                     <NuxtLink :to="`/projects/${project}`">
                         <span v-for="company in partners" :key="company.id" class="home-companies__logo-frame">
                             <img
+                                draggable="false"
                                 :src="resolveAppPath(`/assets/images/companies/${company.file}`)"
                                 :alt="company.name"
                                 :class="`home-companies__logo--${company.id}`"

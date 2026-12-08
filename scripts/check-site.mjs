@@ -108,6 +108,7 @@ for (const url of urls) {
     for (const [, tag] of html.matchAll(/<img\b([^>]+)>/g)) {
         const src = /\bsrc="([^"]+)"/.exec(tag)?.[1];
         assert.ok(/(?:^|\s)alt(?:=|\s|$)/.test(tag), `${pathname}: image missing alt`);
+        assert.ok(/\bdraggable="false"/.test(tag), `${pathname}: native image dragging must be disabled`);
         if (/(?:^|\s)class="[^"]*\bproject-mockup__frame\b/.test(tag)) {
             assert.ok(/(?:^|\s)alt(?:="")?(?=\s|$)/.test(tag) && /\baria-hidden="true"/.test(tag), `${pathname}: decorative device frame must stay hidden`);
         } else if (src?.includes('/projects/') && !src.endsWith('-thumb.webp')) {

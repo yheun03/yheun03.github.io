@@ -113,6 +113,11 @@ button {
     vertical-align: middle;
 }
 
+img {
+    -webkit-user-drag: none;
+    user-select: none;
+}
+
 img,
 svg,
 canvas,

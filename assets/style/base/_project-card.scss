@@ -121,6 +121,12 @@
         transform: var(--spread-transform);
     }
 }
+@media (min-width: 641px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .gallery-card__motion {
+        transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+}
+
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
     .gallery-card__heading > span {
         display: inline-block;

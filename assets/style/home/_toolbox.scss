@@ -30,7 +30,8 @@
         clip-path: inset(0 0 round 2px);
         transition:
             opacity 0.2s,
-            clip-path 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+            clip-path 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+            transform var(--preview-motion-duration, 0s) cubic-bezier(0.165, 0.84, 0.44, 1);
         &.is-ready {
             opacity: 1;
         }
@@ -52,6 +53,7 @@
         }
     }
     &__showcase--interactive &__preview {
+        --preview-motion-duration: 0.4s;
         left: 0;
         top: 0;
     }

@@ -81,13 +81,12 @@ const approachImages = [
 const showcase = ref<HTMLElement | null>(null);
 const preview = ref<HTMLElement | null>(null);
 const interactive = ref(false);
-let moveX: ((value: number, start?: number) => void) | undefined;
-let moveY: ((value: number, start?: number) => void) | undefined;
+let hoverMedia: MediaQueryList | undefined;
+let resizeObserver: ResizeObserver | undefined;
 let pointerInside = false;
 let pointerX = 0;
 let pointerY = 0;
 let pointerFrame = 0;
-let dispose: (() => void) | undefined;
 let unmounted = false;
 const activeImage = computed(() => approachImages[activeApproach.value]);
 const previewReady = ref(false);
@@ -97,44 +96,30 @@ onMounted(() => {
 });
 watch(activeApproach, () => { previewReady.value = false; });
 
-// Reuse the deferred GSAP setup and keep the preview inside the image column.
-onMotionReady(async () => {
-    if (unmounted || useReducedEffects() || !window.matchMedia('(min-width: 641px) and (hover: hover) and (pointer: fine)').matches) return;
-    try {
-        const { gsap } = await import('gsap');
-        if (unmounted || !showcase.value || !preview.value || useReducedEffects()) return;
-        const media = gsap.matchMedia();
-        media.add('(min-width: 641px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)', () => {
-            if (useReducedEffects()) return;
-            const image = preview.value!;
-            gsap.set(image, { x: showcase.value!.clientWidth * 0.07, y: 0 });
-            moveX = gsap.quickTo(image, 'x', { duration: 0.4, ease: 'power3.out' });
-            moveY = gsap.quickTo(image, 'y', { duration: 0.4, ease: 'power3.out' });
-            interactive.value = true;
-            updatePreview(true);
-            const resizeObserver = new ResizeObserver(() => updatePreview(true));
-            resizeObserver.observe(showcase.value!);
-            return () => {
-                cancelPreviewFrame();
-                resizeObserver.disconnect();
-                interactive.value = false;
-                moveX = undefined;
-                moveY = undefined;
-            };
-        });
-        dispose = () => media.revert();
-    } catch {
-        cancelPreviewFrame();
-        // A failed decorative chunk must leave the static preview usable.
-    }
+// 미리보기 이동은 transform만 갱신하고 보간은 CSS에 맡긴다.
+onMotionReady(() => {
+    if (unmounted || !('ResizeObserver' in window)) return;
+    hoverMedia = window.matchMedia('(min-width: 641px) and (hover: hover) and (pointer: fine)');
+    hoverMedia.addEventListener('change', updateInteractive);
+    updateInteractive();
 });
+onReducedEffectsChange(updateInteractive);
 
-onReducedEffectsChange((reduced) => {
-    if (reduced) {
-        cancelPreviewFrame();
-        dispose?.();
+function updateInteractive() {
+    const enabled = !unmounted && Boolean(hoverMedia?.matches) && !useReducedEffects();
+    if (enabled === interactive.value || !showcase.value || !preview.value) return;
+    cancelPreviewFrame();
+    interactive.value = enabled;
+    if (enabled) {
+        updatePreview(true);
+        resizeObserver = new ResizeObserver(() => updatePreview(true));
+        resizeObserver.observe(showcase.value);
+    } else {
+        resizeObserver?.disconnect();
+        pointerInside = false;
+        preview.value.style.removeProperty('transform');
     }
-});
+}
 
 function updatePreview(snap = false) {
     if (unmounted || !interactive.value || !showcase.value || !preview.value) return;
@@ -145,8 +130,13 @@ function updatePreview(snap = false) {
     const maxY = Math.max(0, bounds.height - image.offsetHeight);
     const x = pointerInside ? Math.min(1, Math.max(0, (pointerX - bounds.left) / bounds.width)) * maxX : Math.min(maxX, bounds.width * 0.07);
     const y = pointerInside ? Math.min(maxY, Math.max(0, pointerY - bounds.top - image.offsetHeight / 2)) : 0;
-    moveX?.(x, snap ? x : undefined);
-    moveY?.(y, snap ? y : undefined);
+    if (snap) image.style.transition = 'none';
+    image.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+    if (snap) {
+        // 초기화와 크기 변경은 애니메이션 없이 새 위치에 바로 맞춘다.
+        void image.offsetWidth;
+        image.style.removeProperty('transition');
+    }
 }
 
 function cancelPreviewFrame() {
@@ -181,7 +171,8 @@ function leavePreview() {
 onBeforeUnmount(() => {
     unmounted = true;
     cancelPreviewFrame();
-    dispose?.();
+    hoverMedia?.removeEventListener('change', updateInteractive);
+    resizeObserver?.disconnect();
 });
 
 function previewApproach(event: PointerEvent, index: number) {

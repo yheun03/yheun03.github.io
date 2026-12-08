@@ -4,7 +4,10 @@
         :to="to"
         class="gallery-card"
         data-reveal
-        @pointerenter="initMotion"
+        @pointerenter="startTilt"
+        @pointermove="moveTilt"
+        @pointerleave="resetTilt"
+        @pointercancel="resetTilt"
     >
         <div class="gallery-card__stage" :class="{ 'gallery-card__stage--empty': isPlaceholderCover }">
             <GalleryEmptyCapture v-if="isPlaceholderCover" :description="work.captureNotice" />
@@ -53,81 +56,54 @@ const coverCapture = computed(() => props.work.captures[0] || '');
 const { t } = useLocale();
 const isPlaceholderCover = computed(() => isPlaceholderCapture(coverCapture.value));
 const cardRoot = ref<{ $el: HTMLElement } | null>(null);
-let dispose: (() => void) | undefined;
-let unmounted = false;
+let pointerQuery: MediaQueryList | undefined;
+let image: HTMLElement | null = null;
+let pointerX = 0;
+let pointerY = 0;
+let frame = 0;
 
-let loading = false;
-
-// Create tilt only for a card the user actually points at; scrolling uses page motion.
-async function initMotion(event: PointerEvent) {
-    if (event.pointerType === 'touch' || unmounted || loading || dispose || useReducedEffects()) return;
-    if (!window.matchMedia('(min-width: 641px) and (hover: hover) and (pointer: fine)').matches) return;
-    // 다중 기기는 CSS로 펼치므로 전체 목업의 기울임과 GSAP 로딩을 생략한다.
-    if (cardRoot.value?.$el.querySelector('.project-mockup--spreadable')) return;
-    loading = true;
-    try {
-        const { gsap } = await import('gsap');
-        const card = cardRoot.value?.$el;
-        if (unmounted || !card || useReducedEffects()) return;
-        const media = gsap.matchMedia();
-        media.add('(min-width: 641px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)', () => {
-            if (useReducedEffects()) return;
-            const image = card.querySelector('.gallery-card__motion');
-            if (!image) return;
-            gsap.set(image, { transformPerspective: 900 });
-            const rotateX = gsap.quickTo(image, 'rotationX', { duration: 0.4, ease: 'power3.out' });
-            const rotateY = gsap.quickTo(image, 'rotationY', { duration: 0.4, ease: 'power3.out' });
-            let frame = 0;
-            let pointerX = event.clientX;
-            let pointerY = event.clientY;
-            const update = () => {
-                frame = 0;
-                const rect = card.getBoundingClientRect();
-                const x = gsap.utils.clamp(-0.5, 0.5, (pointerX - rect.left) / rect.width - 0.5);
-                const y = gsap.utils.clamp(-0.5, 0.5, (pointerY - rect.top) / rect.height - 0.5);
-                rotateX(-y * 5);
-                rotateY(x * 5);
-            };
-            const move = (event: PointerEvent) => {
-                if (event.pointerType === 'touch') return;
-                pointerX = event.clientX;
-                pointerY = event.clientY;
-                if (!frame) frame = requestAnimationFrame(update);
-            };
-            const reset = () => {
-                cancelAnimationFrame(frame);
-                frame = 0;
-                rotateX(0);
-                rotateY(0);
-            };
-            card.addEventListener('pointermove', move);
-            card.addEventListener('pointerleave', reset);
-            card.addEventListener('pointercancel', reset);
-            if (card.matches(':hover')) update();
-            return () => {
-                cancelAnimationFrame(frame);
-                card.removeEventListener('pointermove', move);
-                card.removeEventListener('pointerleave', reset);
-                card.removeEventListener('pointercancel', reset);
-            };
-        });
-        dispose = () => media.revert();
-    } catch {
-        // Keep the link usable when the optional motion chunk cannot load.
-    } finally {
-        loading = false;
+function startTilt(event: PointerEvent) {
+    if (event.pointerType === 'touch' || useReducedEffects()) return;
+    const card = cardRoot.value?.$el;
+    // 다중 기기의 CSS 펼침은 전체 목업 기울임과 함께 적용하지 않는다.
+    if (!card || card.querySelector('.project-mockup--spreadable')) return;
+    if (!pointerQuery) {
+        pointerQuery = window.matchMedia('(min-width: 641px) and (hover: hover) and (pointer: fine)');
+        pointerQuery.addEventListener('change', resetTilt);
     }
+    if (!pointerQuery.matches) return;
+    image = card.querySelector<HTMLElement>('.gallery-card__motion');
+    moveTilt(event);
+}
+
+function moveTilt(event: PointerEvent) {
+    if (!image || event.pointerType === 'touch') return;
+    pointerX = event.clientX;
+    pointerY = event.clientY;
+    if (frame) return;
+    frame = requestAnimationFrame(() => {
+        frame = 0;
+        const card = cardRoot.value?.$el;
+        if (!card || !image) return;
+        const rect = card.getBoundingClientRect();
+        const x = Math.max(-0.5, Math.min(0.5, (pointerX - rect.left) / rect.width - 0.5));
+        const y = Math.max(-0.5, Math.min(0.5, (pointerY - rect.top) / rect.height - 0.5));
+        image.style.transform = `perspective(900px) rotateX(${-y * 5}deg) rotateY(${x * 5}deg)`;
+    });
+}
+
+function resetTilt() {
+    cancelAnimationFrame(frame);
+    frame = 0;
+    if (image) image.style.removeProperty('transform');
+    image = null;
 }
 
 onReducedEffectsChange((reduced) => {
-    if (reduced) {
-        dispose?.();
-        dispose = undefined;
-    }
+    if (reduced) resetTilt();
 });
-
 onBeforeUnmount(() => {
-    unmounted = true;
-    dispose?.();
+    resetTilt();
+    pointerQuery?.removeEventListener('change', resetTilt);
 });
 </script>

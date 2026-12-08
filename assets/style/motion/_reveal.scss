@@ -1,4 +1,4 @@
-// GSAP applies temporary styles after mounting. Content stays visible without JS.
+// Optional motion keeps server-rendered content visible.
 @media (prefers-reduced-motion: reduce) {
     [data-reveal] {
         opacity: 1 !important;

@@ -68,15 +68,15 @@
 - `--color-bg: #f5f5f5`: 페이지 기본 바탕
 - `--color-surface: #ffffff`: 밝은 콘텐츠 면
 - `--color-surface-strong: #e5e8eb`: 강조한 중립 면
-- `--color-text: #222a35`: 기본 본문
-- `--color-text-strong: #191f28`: 강한 텍스트
-- `--color-text-heading: #262626`: 제목
+- `--color-text: #191919`: 기본 본문
+- `--color-text-strong: #191919`: 강한 텍스트
+- `--color-text-heading: #191919`: 제목
 - `--color-text-muted: #626262`: 설명과 보조 정보
 
 ### 강조와 반전 영역
 
 - `--color-primary`, `--color-action`, `--primary-600: #2354d8`: 링크 상태, 선택과 행동 강조
-- `--color-accent: #f12810`: 로고와 메인 Hero의 마침표, 푸터의 브랜드 포인트
+- `--color-accent: #FF4500`: 로고와 메인 Hero의 마침표, 푸터의 브랜드 포인트
 - `--color-bg-inverse: #252624`: About의 작업 기준처럼 어두운 섹션
 - `--color-surface-inverse: #262626`: 주요 버튼과 선택 컨트롤의 채움
 - `--color-text-inverse: #f3f3ef`: 반전 영역의 주요 텍스트

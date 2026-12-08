@@ -1,16 +1,14 @@
 .portfolio-page--home {
-    --color-text-heading: var(--color-surface-inverse);
-    --color-text-muted: #626262;
     --section-pad-y: clamp(64px, 7vw, 120px);
     background: var(--color-bg);
     color: var(--color-text);
     font-family: var(--font-editorial);
     font-size: var(--font-size-body-1);
-    line-height: 1.6;
-    letter-spacing: -0.03em;
+    line-height: var(--line-height-body);
+    letter-spacing: var(--tracking-body);
     overflow: clip;
     word-break: keep-all;
-    overflow-wrap: normal;
+    overflow-wrap: anywhere;
     hyphens: none;
 
     h1,
@@ -171,13 +169,14 @@
 }
 .home-title {
     font-size: var(--page-title-size);
-    line-height: 1.05;
-    letter-spacing: -0.065em;
+    line-height: var(--line-height-page-title);
+    letter-spacing: var(--tracking-page-title);
 
     &::after {
         content: '.' / '';
     }
 }
+
 .home-text-link {
     display: inline-flex;
     align-items: center;

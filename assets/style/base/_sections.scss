@@ -56,13 +56,13 @@
         font-family: inherit;
         font-size: var(--page-title-size);
         font-weight: var(--font-weight-regular);
-        line-height: 1.05;
-        letter-spacing: -0.065em;
+        line-height: var(--line-height-page-title);
+        letter-spacing: var(--tracking-page-title);
     }
     > p {
         margin: 0 0 6px;
         font-size: var(--font-size-body-1);
-        line-height: 1.65;
+        line-height: var(--line-height-body);
         color: var(--color-text-muted);
     }
 }

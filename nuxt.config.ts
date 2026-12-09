@@ -35,8 +35,8 @@ export default defineNuxtConfig({
     },
     ignore: ['.nuxt-build/**'],
     devtools: { enabled: process.env.NODE_ENV !== 'production' },
-    // Shared styles are downloaded once and cached across page visits.
-    features: { inlineStyles: false },
+    // 페이지와 컴포넌트 CSS는 HTML에 포함하고 공통 CSS는 파일로 캐싱한다.
+    features: { inlineStyles: (id) => Boolean(id?.includes('.vue')) },
     experimental: {
         appManifest: false,
         defaults: { nuxtLink: { prefetch: false } },

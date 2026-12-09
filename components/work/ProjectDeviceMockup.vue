@@ -53,6 +53,7 @@
                         :alt="devices.length > 1 ? `${alt} (${deviceLabels[device.type]})` : alt"
                         :sizes="captureSizes ?? sizes"
                         :priority="priority && device.type === devices[0]?.type"
+                        :eager="eager"
                         :preload="false"
                         :preview="!scrollable && device.type === 'desktop'"
                     />
@@ -64,6 +65,7 @@
                 alt=""
                 :sizes="sizes"
                 :priority="priority && device.type === devices[0]?.type"
+                :eager="eager"
                 aria-hidden="true"
             />
         </div>
@@ -82,10 +84,11 @@ const props = withDefaults(
         sizes?: string;
         captureSizes?: string;
         priority?: boolean;
+        eager?: boolean;
         scrollable?: boolean;
         spreadOnHover?: boolean;
     }>(),
-    { sizes: '(min-width: 641px) 45vw, 90vw', priority: false, scrollable: false, spreadOnHover: false },
+    { sizes: '(min-width: 641px) 45vw, 90vw', priority: false, eager: false, scrollable: false, spreadOnHover: false },
 );
 const { resolveAppPath } = useAppPath();
 const { t, locale } = useLocale();

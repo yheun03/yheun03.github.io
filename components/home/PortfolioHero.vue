@@ -21,7 +21,7 @@
                 <a class="home-hero__work-link base-text-link" href="#works">{{ copy('작업 보기', 'Explore work') }} <span aria-hidden="true">↗</span></a>
             </div>
             <figure class="home-hero__art" aria-hidden="true" data-reveal>
-                <BaseMediaImage :src="resolveAppPath('/assets/images/editorial/blue-composition.webp')" alt="" sizes="(min-width: 1001px) 25vw, 43vw" />
+                <BaseMediaImage :src="resolveAppPath('/assets/images/editorial/blue-composition.webp')" alt="" sizes="(min-width: 1001px) 25vw, 43vw" priority />
             </figure>
             <figure class="home-hero__feature" data-reveal>
                 <NuxtLink to="/projects/framework" class="home-hero__visual" :aria-label="copy('조앤소프트 프레임워크 프로젝트 보기', 'Explore the Jonsoft framework project')">
@@ -30,7 +30,7 @@
                         :alt="copy('조앤소프트 프레임워크 실제 화면', 'Jonsoft framework interface')"
                         sizes="(min-width: 1001px) 38vw, (min-width: 641px) 74vw, 76vw"
                         capture-sizes="(min-width: 1001px) 29vw, (min-width: 641px) 57vw, 59vw"
-                        priority
+                        eager
                     />
                     <span class="home-hero__visual-arrow" aria-hidden="true">↗</span>
                 </NuxtLink>

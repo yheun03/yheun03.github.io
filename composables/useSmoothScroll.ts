@@ -7,9 +7,10 @@ export function useSmoothScroll() {
     let pointerMedia: MediaQueryList | undefined;
     let loading = false;
     let unmounted = false;
+    let interactionReady = false;
 
     const resetScroll = () => scroll?.reset();
-    const canSmooth = () => !unmounted && Boolean(pointerMedia?.matches) && !useReducedEffects();
+    const canSmooth = () => interactionReady && !unmounted && Boolean(pointerMedia?.matches) && !useReducedEffects();
 
     async function updateScroll() {
         if (!canSmooth()) {
@@ -49,6 +50,10 @@ export function useSmoothScroll() {
     const stopPageStart = nuxtApp.hook('page:start', resetScroll);
     const stopPageFinish = nuxtApp.hook('page:finish', () => scroll?.resize());
     onReducedEffectsChange(updateScroll);
+    onMotionReady(() => {
+        interactionReady = true;
+        void updateScroll();
+    });
     onMounted(() => {
         pointerMedia = window.matchMedia('(min-width: 641px) and (hover: hover) and (pointer: fine)');
         pointerMedia.addEventListener('change', updateScroll);

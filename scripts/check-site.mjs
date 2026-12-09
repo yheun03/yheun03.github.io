@@ -48,7 +48,7 @@ for (const url of urls) {
     assert.equal((html.match(/<h1\b/g) ?? []).length, 1, `${pathname}: one h1 is required`);
     const priorityImages = [...html.matchAll(/<img\b[^>]*\bfetchpriority="high"[^>]*>/g)];
     const imagePreloads = [...html.matchAll(/<link\b[^>]*\brel="preload"[^>]*\bas="image"[^>]*>/g)];
-    // 대표 목업의 화면과 프레임만 우선 요청하고 LCP 프레임 하나만 사전 로딩한다.
+    // 화면별 대표 이미지에만 우선순위를 주고 사전 로딩은 하나로 제한한다.
     assert.ok(priorityImages.length <= 2, `${pathname}: competing high-priority images`);
     assert.ok(imagePreloads.length <= 1, `${pathname}: competing image preloads`);
     assert.ok(html.includes(`rel="canonical" href="${url}"`), `${pathname}: canonical mismatch`);
@@ -132,6 +132,8 @@ for (const [path, project] of projectsByPath) {
     assert.ok(reference.includes(`담당 역할: ${project.role}`), `${path}: reference role differs from visible project content`);
 }
 const homeHtml = await readFile(join(directory, 'index.html'), 'utf8');
+const heroArt = /<figure\b[^>]*class="home-hero__art"[^>]*>([\s\S]*?)<\/figure>/.exec(homeHtml)?.[1] ?? '';
+assert.ok(/<img\b[^>]*loading="eager"[^>]*fetchpriority="high"/.test(heroArt), 'Home LCP image must load eagerly with high priority');
 const homeHeading = /<h1\b[^>]*>([\s\S]*?)<\/h1>/.exec(homeHtml)?.[1] ?? '';
 assert.ok(homeHeading.includes('웹 퍼블리셔 포트폴리오'), 'Home heading must describe the portfolio');
 const errorHtml = await readFile(join(directory, '404.html'), 'utf8');

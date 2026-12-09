@@ -123,14 +123,14 @@
                             :label="t('gallery.mockupView')"
                             :aria-pressed="captureView === 'mockup'"
                             :aria-controls="capturePreviewId"
-                            @click="captureView = 'mockup'"
+                            @click="selectCaptureView('mockup')"
                         />
                         <BaseButton
                             variant="ghost"
                             :label="t('gallery.largeView')"
                             :aria-pressed="captureView === 'image'"
                             :aria-controls="capturePreviewId"
-                            @click="captureView = 'image'"
+                            @click="selectCaptureView('image')"
                         />
                     </div>
                     <BaseLink class="base-text-link" :href="activeCapture" :aria-label="t('gallery.openOriginalLabel')" external>
@@ -165,6 +165,7 @@
                             :draggable="false"
                             :src="resolveAppPath(activeCapture)"
                             :alt="captureAlt(activeCaptureIndex)"
+                            :eager="captureRequested"
                             sizes="90vw"
                         />
                         <ProjectDeviceMockup
@@ -174,6 +175,7 @@
                             :device="deviceForCapture(activeCapture)"
                             scrollable
                             :alt="captureAlt(activeCaptureIndex)"
+                            :eager="captureRequested"
                             sizes="90vw"
                         />
                     </div>
@@ -287,6 +289,7 @@ const detailEndCtaKey = computed(() => (props.variant === 'career' ? 'gallery.de
 const galleryCaptures = computed(() => (props.work.captures.length ? props.work.captures : ['']));
 const activeCaptureIndex = ref(0);
 const captureView = ref<'mockup' | 'image'>('mockup');
+const captureRequested = ref(false);
 const captureFigureRef = ref<HTMLElement | null>(null);
 useDragScroll(captureFigureRef);
 const captureThumbnailsRef = ref<HTMLOListElement | null>(null);
@@ -298,10 +301,12 @@ watch(
     () => {
         activeCaptureIndex.value = 0;
         captureView.value = 'mockup';
+        captureRequested.value = false;
     },
 );
 
 async function selectCapture(index: number, focusThumbnail = false) {
+    captureRequested.value = true;
     activeCaptureIndex.value = Math.max(0, Math.min(index, galleryCaptures.value.length - 1));
     await nextTick();
     const rail = captureThumbnailsRef.value;
@@ -312,6 +317,11 @@ async function selectCapture(index: number, focusThumbnail = false) {
         left: button.offsetLeft - (rail.clientWidth - button.offsetWidth) / 2,
         behavior: useReducedEffects() ? 'instant' : 'smooth',
     });
+}
+
+function selectCaptureView(value: 'mockup' | 'image') {
+    captureRequested.value = true;
+    captureView.value = value;
 }
 
 function handleCaptureKeydown(event: KeyboardEvent) {

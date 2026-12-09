@@ -7,14 +7,14 @@
                 <li v-for="[project, partners] in group.projects" :key="project" :class="{ 'home-companies__partners': partners.length > 1 }">
                     <NuxtLink :to="`/projects/${project}`">
                         <span v-for="company in partners" :key="company.id" class="home-companies__logo-frame">
-                            <img
+                            <BaseMediaImage
                                 draggable="false"
                                 :src="resolveAppPath(`/assets/images/companies/${company.file}`)"
                                 :alt="company.name"
                                 :class="`home-companies__logo--${company.id}`"
-                                width="160"
-                                height="80"
-                                loading="lazy"
+                                :width="160"
+                                :height="80"
+                                sizes="144px"
                             />
                         </span>
                         <span class="visually-hidden">{{ copy('프로젝트 보기', 'View project') }}</span>

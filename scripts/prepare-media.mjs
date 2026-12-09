@@ -5,6 +5,11 @@ import sharp from 'sharp';
 
 const sourceDir = 'assets/images';
 const outputDir = 'public/assets/media';
+// 변환 옵션이나 반응형 크기가 바뀌면 이전 생성물도 다시 만든다.
+const transformModified = Math.max(
+    (await stat(new URL(import.meta.url))).mtimeMs,
+    (await stat(new URL('../data/responsive-widths.mjs', import.meta.url))).mtimeMs,
+);
 const manifest = {};
 const expected = new Set();
 async function collect(directory) {
@@ -12,14 +17,14 @@ async function collect(directory) {
     const nested = await Promise.all(entries.map((entry) => (entry.isDirectory() ? collect(join(directory, entry.name)) : [join(directory, entry.name)])));
     return nested.flat();
 }
-// Logos and social previews keep their original files; screenshots and photos use responsive copies.
-const files = (await collect(sourceDir)).filter((file) => /\.(?:webp|jpe?g|png)$/i.test(file) && !/\/(?:companies|common)\//.test(file));
+// 래스터 로고도 반응형 복사본을 만들고 SVG와 소셜 미리보기는 원본을 유지한다.
+const files = (await collect(sourceDir)).filter((file) => /\.(?:webp|jpe?g|png)$/i.test(file) && !/\/common\//.test(file));
 for (const file of files) {
     const { width, height } = await sharp(file).metadata();
     if (!width || !height) continue;
     const widths = responsiveWidths(width);
     const name = relative(sourceDir, file).replace(/\.[^.]+$/, '');
-    const modified = (await stat(file)).mtimeMs;
+    const modified = Math.max((await stat(file)).mtimeMs, transformModified);
     for (const size of widths) {
         const output = join(outputDir, `${name}-${size}.webp`);
         expected.add(output);
@@ -42,7 +47,7 @@ for (const file of files) {
         const cached = await stat(output).catch(() => null);
         if (cached && cached.mtimeMs >= modified) continue;
         await mkdir(dirname(output), { recursive: true });
-        await sharp(file).rotate().resize({ width: size, withoutEnlargement: true }).webp({ quality: 80, effort: 5 }).toFile(output);
+        await sharp(file).rotate().resize({ width: size, withoutEnlargement: true }).webp({ quality: name.startsWith('companies/') ? 72 : 80, effort: 5 }).toFile(output);
     }
     // The capture rail only displays the top of each screenshot at 112 x 63 CSS pixels.
     if (name.startsWith('projects/')) {

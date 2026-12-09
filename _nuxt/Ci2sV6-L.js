@@ -1,0 +1,2 @@
+//# allFunctionsCalledOnLoad
+import{A as e,F as t,Y as n,dt as r,q as i,z as a}from"#entry";var o=[`aria-label`],s=Object.assign(a({__name:`BaseChipList`,props:{items:{},ariaLabel:{}},setup(a){return(s,c)=>(i(),t(`ul`,{class:`base-chip-list`,"aria-label":a.ariaLabel},[(i(!0),t(e,null,n(a.items,e=>(i(),t(`li`,{key:e,class:`base-chip`},r(e),1))),128))],8,o))}}),{__name:`BaseChipList`});export{s as t};

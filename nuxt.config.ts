@@ -146,6 +146,15 @@ export default defineNuxtConfig({
     ],
 
     vite: {
+        plugins: [{
+            name: 'pretendard-font-display',
+            enforce: 'pre',
+            transform(source, id) {
+                if (!id.split('?')[0]?.endsWith('/@fontsource-variable/pretendard/dynamic-subset.css')) return;
+                // 원본 서브셋을 유지하면서 늦은 폰트 교체로 인한 깜빡임을 막는다.
+                return { code: source.replace(/font-display:\s*swap/g, 'font-display: optional'), map: null };
+            },
+        }],
         css: {
             preprocessorOptions: {
                 scss: {

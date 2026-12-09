@@ -35,7 +35,7 @@
 - 본문, 제목과 편집형 텍스트는 `Pretendard Variable`을 공유합니다. `--font-display`와 `--font-editorial`은 `--font-body`를 참조합니다.
 - 기본 폴백은 `-apple-system`, `BlinkMacSystemFont`, `Segoe UI`, `Malgun Gothic`, `sans-serif` 순서입니다.
 - 코드와 토큰 이름은 `--font-mono`를 사용합니다. 값은 `ui-monospace`, `SFMono-Regular`, `Menlo`, `Consolas`, `monospace` 순서입니다.
-- Pretendard는 자체 호스팅하며 `unicode-range`로 나눈 WOFF2 서브셋과 `font-display: swap`을 사용합니다.
+- Pretendard는 자체 호스팅하며 `unicode-range`로 나눈 WOFF2 서브셋과 `font-display: optional`을 사용합니다. 제목과 기본 문자의 91번 서브셋만 사전 요청하고, 늦게 도착하면 해당 페이지에서는 기기 폰트를 유지해 뒤늦은 글꼴 교체를 막습니다.
 - 데이터 절약 설정이나 느린 연결을 첫 로딩에서 감지하면 루트의 `data-system-fonts` 속성으로 기기 폰트를 사용합니다. 이 경우 웹폰트를 요청하지 않습니다.
 - 같은 웹폰트를 사용해 운영체제별 서체 차이를 줄입니다. 글자의 안티앨리어싱과 폴백 렌더링까지 동일하게 보장하지는 않습니다.
 

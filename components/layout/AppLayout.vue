@@ -1,5 +1,6 @@
 <template>
     <div ref="layoutRoot" class="app-layout" :class="{ 'app-layout--home': home }" @dragstart.capture="preventImageDrag">
+        <AppIntro v-if="home" />
         <a class="skip-link" href="#main-content" @click="focusMainContent">{{ t('a11y.skipToContent') }}</a>
         <AppHeader />
         <main id="main-content" ref="pageRoot" class="portfolio-page" :class="{ 'portfolio-page--home': home }" tabindex="-1">

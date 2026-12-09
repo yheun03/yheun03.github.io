@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFile, readdir, stat } from 'node:fs/promises';
 import { join } from 'node:path';
+import { runInNewContext } from 'node:vm';
 import { pageModifiedDates, searchReferenceUpdated } from '../data/site-metadata.mjs';
 
 // Reviewed capture types: long desktop pages must not be confused with mobile UI.
@@ -132,6 +133,31 @@ for (const [path, project] of projectsByPath) {
     assert.ok(reference.includes(`담당 역할: ${project.role}`), `${path}: reference role differs from visible project content`);
 }
 const homeHtml = await readFile(join(directory, 'index.html'), 'utf8');
+const fontLoader = /<script\b[^>]*data-hid="primary-font-preload"[^>]*>([\s\S]*?)<\/script>/.exec(homeHtml)?.[1];
+assert.ok(fontLoader, 'Primary font preload must be present before the app initializes');
+const primaryFont = /link\.href=("[^"]+")/.exec(fontLoader)?.[1];
+assert.ok(primaryFont, 'Primary font preload URL must be explicit');
+const fontPath = JSON.parse(primaryFont);
+assert.ok((await stat(join(directory, fontPath))).size < 64 * 1024, 'Preload must use a small subset instead of the full font');
+const entryStylesheet = /<link\b[^>]*rel="stylesheet"[^>]*href="([^"]*entry\.[^"]+\.css)"/.exec(homeHtml)?.[1];
+assert.ok(entryStylesheet, 'Shared stylesheet must be present');
+const entryCss = await readFile(join(directory, entryStylesheet), 'utf8');
+assert.ok(entryCss.includes(fontPath.split('/').at(-1)), 'Preload and CSS must reuse the same font file');
+const fontFaces = [...entryCss.matchAll(/@font-face\{[^}]+\}/g)].map((match) => match[0]).filter((face) => face.includes('Pretendard'));
+assert.ok(fontFaces.length && fontFaces.every((face) => face.includes('font-display:optional')), 'Late fonts must not replace already visible text');
+for (const systemFonts of [false, true]) {
+    const links = [];
+    runInNewContext(fontLoader, { document: {
+        documentElement: { hasAttribute: () => systemFonts },
+        createElement: () => ({}),
+        head: { append: (link) => links.push(link) },
+    } });
+    assert.equal(links.length, systemFonts ? 0 : 1, 'Font preload must respect data-saving mode');
+    if (links.length) assert.equal(links[0].crossOrigin, 'anonymous', 'Font preload must reuse the CSS request credentials mode');
+}
+assert.ok(/class="app-intro" aria-hidden="true"/.test(homeHtml), 'Home intro must remain decorative');
+assert.ok(homeHtml.includes('portfolio:home-intro-date'), 'Home intro initializer must be included in the static document');
+assert.ok(/html\[data-home-intro\] \.app-intro\{/.test(homeHtml), 'Intro visibility rules must target only the overlay');
 const heroArt = /<figure\b[^>]*class="home-hero__art"[^>]*>([\s\S]*?)<\/figure>/.exec(homeHtml)?.[1] ?? '';
 assert.ok(/<img\b[^>]*loading="eager"[^>]*fetchpriority="high"/.test(heroArt), 'Home LCP image must load eagerly with high priority');
 const homeHeading = /<h1\b[^>]*>([\s\S]*?)<\/h1>/.exec(homeHtml)?.[1] ?? '';

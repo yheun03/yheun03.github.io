@@ -13,7 +13,7 @@
     --tracking-page-title: -0.055em;
     --tracking-section: -0.045em;
     --tracking-body: -0.025em;
-    /* 공통 웹폰트는 swap으로 표시하고, 저데이터 연결에서는 기기 폰트로 대체한다. */
+    /* 공통 웹폰트는 optional로 늦은 교체를 막고, 저데이터 연결에서는 기기 폰트를 쓴다. */
     --font-size-body-1: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
     --font-size-display-3: clamp(2.5rem, 5vw, 5.25rem);
     --font-size-display-4: clamp(1.9rem, 3.2vw, 3.05rem);

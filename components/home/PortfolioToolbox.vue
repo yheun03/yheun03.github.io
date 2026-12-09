@@ -15,11 +15,15 @@
                 :class="[`home-approach__preview--${activeImage.shape}`, { 'is-ready': previewReady }]"
             >
                 <BaseMediaImage
-                    :key="activeImage.src"
-                    :src="resolveAppPath(activeImage.src)"
-                    :alt="copy(activeImage.altKo, activeImage.altEn)"
-                    class="is-active"
-                    @load="previewReady = true"
+                    v-for="index in previewApproaches"
+                    :key="approachImages[index].src"
+                    :src="resolveAppPath(approachImages[index].src)"
+                    :alt="copy(approachImages[index].altKo, approachImages[index].altEn)"
+                    :class="{ 'is-active': displayedApproach === index }"
+                    :data-preview-index="index"
+                    :aria-hidden="displayedApproach !== index"
+                    :eager="interactive && index !== 0"
+                    @load="showPreview(index, $event.target as HTMLImageElement)"
                     sizes="(min-width: 641px) 25vw, 90vw"
                 />
             </div>
@@ -57,6 +61,8 @@ const { locale } = useLocale();
 const { resolveAppPath } = useAppPath();
 const copy = (ko: string, en: string) => (locale.value === 'ko' ? ko : en);
 const activeApproach = ref(0);
+const displayedApproach = ref(0);
+const previewApproaches = ref([0]);
 const approachImages = [
     {
         src: '/assets/images/capabilities/publishing.webp',
@@ -93,13 +99,23 @@ let pointerX = 0;
 let pointerY = 0;
 let pointerFrame = 0;
 let unmounted = false;
-const activeImage = computed(() => approachImages[activeApproach.value]);
+const activeImage = computed(() => approachImages[displayedApproach.value]);
 const previewReady = ref(false);
 onMounted(() => {
     const image = preview.value?.querySelector('img');
-    previewReady.value = Boolean(image?.complete && image.naturalWidth);
+    if (image?.complete && image.naturalWidth) void showPreview(0, image);
 });
-watch(activeApproach, () => { previewReady.value = false; });
+
+async function showPreview(index: number, image: HTMLImageElement) {
+    try {
+        await image.decode();
+    } catch {
+        return;
+    }
+    if (unmounted || !image.isConnected) return;
+    if (activeApproach.value === index) displayedApproach.value = index;
+    if (displayedApproach.value === index) previewReady.value = true;
+}
 
 // 미리보기 이동은 transform만 갱신하고 보간은 CSS에 맡긴다.
 onMotionReady(() => {
@@ -181,7 +197,11 @@ onBeforeUnmount(() => {
 });
 
 function previewApproach(event: PointerEvent, index: number) {
-    if (!useReducedEffects() && (event.pointerType === 'mouse' || event.pointerType === 'pen')) activeApproach.value = index;
+    if (!interactive.value || useReducedEffects() || !['mouse', 'pen'].includes(event.pointerType)) return;
+    if (!previewApproaches.value.includes(index)) previewApproaches.value.push(index);
+    activeApproach.value = index;
+    const image = preview.value?.querySelector<HTMLImageElement>(`img[data-preview-index="${index}"]`);
+    if (image?.complete && image.naturalWidth) void showPreview(index, image);
 }
 const approaches = computed(() => [
     {

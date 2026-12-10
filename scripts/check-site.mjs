@@ -28,10 +28,18 @@ const projectsByPath = new Map(Object.entries(koreanWorks).flatMap(([variant, it
 ));
 const sitemap = await readFile(join(directory, 'sitemap.xml'), 'utf8');
 const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
+assert.ok(urls.length > 0, 'Sitemap must contain public URLs');
 assert.equal(new Set(urls).size, urls.length, 'Sitemap contains duplicate URLs');
+const sitemapIndex = await readFile(join(directory, 'sitemap-index.xml'), 'utf8');
+assert.ok(/<sitemapindex\s+xmlns="http:\/\/www.sitemaps.org\/schemas\/sitemap\/0.9">/.test(sitemapIndex), 'Sitemap index must use the sitemap namespace');
+assert.deepEqual([...sitemapIndex.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]), [`${origin}/sitemap.xml`], 'Sitemap index must reference the canonical sitemap');
+assert.equal((await readFile(join(directory, 'sitemap.txt'), 'utf8')).trim(), urls.join('\n'), 'Text sitemap must match the XML sitemap');
 const assets = new Set();
 for (const url of urls) {
-    const pathname = new URL(url).pathname;
+    const parsedUrl = new URL(url);
+    assert.equal(parsedUrl.origin, origin, `${url}: sitemap URL must belong to the Search Console property`);
+    assert.ok(!parsedUrl.search && !parsedUrl.hash, `${url}: sitemap URL must not contain query parameters or fragments`);
+    const pathname = parsedUrl.pathname;
     const html = await readFile(join(directory, pathname, 'index.html'), 'utf8');
     assert.ok(/<html\b[^>]*\blang="ko"/.test(html), `${pathname}: missing default document language`);
     assert.ok(/<title>[^<]+<\/title>/.test(html), `${pathname}: missing title`);
@@ -134,6 +142,7 @@ for (const url of urls) {
 const robots = await readFile(join(directory, 'robots.txt'), 'utf8');
 assert.ok(/^User-agent:\s*\*$/m.test(robots) && /^Allow:\s*\/$/m.test(robots), 'Public pages must remain crawlable');
 assert.ok(robots.includes(`Sitemap: ${origin}/sitemap.xml`), 'robots.txt must declare the canonical sitemap');
+assert.ok(robots.includes(`Sitemap: ${origin}/sitemap-index.xml`), 'robots.txt must declare the sitemap index');
 const reference = await readFile(join(directory, 'llms.txt'), 'utf8');
 assert.ok(reference.includes(`이 문서 갱신일: ${searchReferenceUpdated}`), 'Reference review date differs from source');
 for (const [path, project] of projectsByPath) {

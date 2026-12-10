@@ -13,7 +13,8 @@
 - 경력과 활동: `public/content/{locale}/journey.json`
 - 반응형 이미지, 상단 미리보기와 썸네일: `public/assets/media/`
 - 이미지 크기 목록: `data/media.json`
-- 사이트맵, RSS와 공개 요약: `public/sitemap.xml`, `sitemap.txt`, `rss.xml`, `llms.txt`
+- 사이트맵 색인과 URL 목록: `public/sitemap-index.xml`, `sitemap.xml`, `sitemap.txt`
+- RSS와 공개 요약: `public/rss.xml`, `llms.txt`
 
 프로젝트 요약, 대표 작업과 이전 및 다음 프로젝트 탐색 데이터는 `data/work-summaries.mjs`의 공통 변환 함수를 사용합니다. 개발 서버와 정적 생성이 같은 구조를 반환하도록 이 파일에서 기준을 관리합니다.
 
@@ -74,6 +75,17 @@ npm run check:site -- --analytics
 `usePortfolioSeo`는 페이지별 제목, 설명, canonical, OG와 구조화 데이터를 관리합니다. 보이는 본문과 다른 FAQ, 별도 언어 URL 또는 확인되지 않은 성과를 검색용으로 추가하지 않습니다. 상세의 공유 제목과 설명은 한국어를 유지하고 본문은 선택한 언어로 표시합니다.
 
 배포 후 실제 도메인에서 페이지와 검색 리소스의 응답을 확인합니다. Search Console과 네이버 서치어드바이저에서 소유 확인, 사이트맵 및 RSS 수집과 색인 상태를 별도로 확인합니다. 검색 노출과 분석 이벤트 수신은 로컬 빌드 검사만으로 완료 처리하지 않습니다.
+
+Search Console은 `https://yheun03.github.io/` URL 접두사 속성을 사용합니다. 새 사이트맵 입력에는 `sitemap-index.xml`을 제출합니다. 색인 파일은 같은 루트의 `sitemap.xml`을 참조하며, 기존 XML과 텍스트 사이트맵 주소도 유지합니다. 파일명 뒤에 `/`를 붙인 `sitemap.xml/`은 별도 주소이고 GitHub Pages에서 404를 반환하므로 제출하지 않습니다.
+
+사이트맵을 가져올 수 없으면 다음 순서로 확인합니다.
+
+1. 실제 배포 URL의 HTTP 200 응답, XML 본문과 `application/xml` 응답 형식을 확인합니다.
+2. XML 문법, 사이트맵 내부 URL의 도메인, 중복, 리다이렉트와 검색 제외 여부를 확인합니다.
+3. Search Console에서 사이트맵 URL의 실제 URL 테스트를 실행하고 크롤링 허용 여부와 페이지 가져오기 성공을 확인합니다. 사이트맵 파일 자체의 검색 색인 생성은 요청하지 않습니다.
+4. 정상 파일을 정확한 주소로 다시 제출하고 사이트맵 보고서의 최종 처리 결과를 확인합니다. 제출 접수나 실제 URL 테스트 성공을 사이트맵 처리 성공으로 간주하지 않습니다.
+
+2026-12-10 확인 당시 기존 `sitemap.xml`의 HTTP 응답과 XML, 내부 공개 URL 38개가 정상이었고 Google 실제 URL 테스트의 가져오기도 성공했습니다. 정상 주소 재제출 후에도 사이트맵 보고서는 읽기 실패를 표시했습니다. 별도 제출 경로를 확인하기 위해 표준 사이트맵 색인을 추가했으며, 이것만으로 Google의 처리 실패가 해결된다고 보장하지 않습니다. 과거 전체 실패 원인은 현재 응답만으로 확정할 수 없습니다. [Google 사이트맵 보고서 안내](https://support.google.com/webmasters/answer/7451001?hl=ko)를 기준으로 처리 상태를 구분합니다.
 
 GA4는 GTM에서 관리합니다. 이메일 링크의 `mailto:` 클릭 이벤트는 문의 동작의 시작이며 외부 메일 앱에서 발송이 끝났음을 뜻하지 않습니다. GitHub Pages의 응답 헤더는 저장소의 `_headers` 파일로 설정할 수 없습니다.
 

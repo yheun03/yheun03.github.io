@@ -1,0 +1,3 @@
+# Exclude archived portfolio versions from GitHub language statistics.
+public/ver.2025/** linguist-detectable=false
+public/ver.2026/** linguist-detectable=false

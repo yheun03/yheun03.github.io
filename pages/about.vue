@@ -71,7 +71,7 @@ usePortfolioSeo(() => ({
     imageWidth: 1200,
     imageHeight: 630,
     personDescription: t('aboutMe.intro'),
-    dateModified: '2026-12-08',
+    dateModified: '2026-12-08T18:27:02+09:00',
     relatedLinks: ['/', '/journey/'],
     significantLinks: ['/projects/'],
     breadcrumbs: [

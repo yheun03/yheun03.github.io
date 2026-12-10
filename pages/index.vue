@@ -21,7 +21,7 @@ usePortfolioSeo(() => ({
     locale: locale.value,
     imageAlt: t('meta.ogTitle'),
     dateCreated: '2026-04-16T17:24:07+09:00',
-    dateModified: '2026-12-08',
+    dateModified: '2026-12-08T16:18:15+09:00',
     relatedLinks: ['/about/', '/projects/', '/personal/', '/journey/'],
     significantLinks: ['/projects/', '/journey/'],
 }));

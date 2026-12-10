@@ -77,6 +77,14 @@ for (const url of urls) {
     assert.equal(webpage?.url, url, `${pathname}: structured-data URL mismatch`);
     assert.equal(webpage?.inLanguage, 'ko', `${pathname}: structured-data language mismatch`);
     assert.equal(webpage?.author?.['@id'], `${origin}/#person`, `${pathname}: missing page author`);
+    if (webpage?.['@type'] === 'ProfilePage') {
+        for (const field of ['dateCreated', 'dateModified']) {
+            const value = webpage[field];
+            if (value === undefined) continue;
+            assert.match(value, /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:Z|[+-]\d{2}:\d{2})$/, `${pathname}: ${field} must include time and timezone`);
+            assert.ok(Number.isFinite(Date.parse(value)), `${pathname}: ${field} must be a valid datetime`);
+        }
+    }
     const reviewedDate = pageModifiedDates[pathname];
     if (reviewedDate) {
         assert.equal(webpage?.dateModified?.slice(0, 10), reviewedDate, `${pathname}: reviewed date differs from structured data`);

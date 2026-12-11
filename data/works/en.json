@@ -11,18 +11,24 @@
       "pin": false,
       "duration": "",
       "captures": [
-        "/assets/images/projects/sk-hynix-access/captures/sk-hynix-login.webp"
+        "/assets/images/projects/sk-hynix-access/captures/sk-hynix-login-desktop.webp",
+        "/assets/images/projects/sk-hynix-access/captures/sk-hynix-login-tablet.webp",
+        "/assets/images/projects/sk-hynix-access/captures/sk-hynix-login-mobile.webp"
       ],
       "languages": [
         "JSP",
         "CSS"
       ],
-      "thumbnail": "/assets/images/projects/sk-hynix-access/captures/sk-hynix-login.webp",
+      "thumbnail": "/assets/images/projects/sk-hynix-access/captures/sk-hynix-login-desktop.webp",
       "mockup": {
-        "desktop": "/assets/images/projects/sk-hynix-access/captures/sk-hynix-login.webp"
+        "desktop": "/assets/images/projects/sk-hynix-access/captures/sk-hynix-login-desktop.webp",
+        "tablet": "/assets/images/projects/sk-hynix-access/captures/sk-hynix-login-tablet.webp",
+        "mobile": "/assets/images/projects/sk-hynix-access/captures/sk-hynix-login-mobile.webp"
       },
       "captureDevices": {
-        "/assets/images/projects/sk-hynix-access/captures/sk-hynix-login.webp": "desktop"
+        "/assets/images/projects/sk-hynix-access/captures/sk-hynix-login-desktop.webp": "desktop",
+        "/assets/images/projects/sk-hynix-access/captures/sk-hynix-login-tablet.webp": "tablet",
+        "/assets/images/projects/sk-hynix-access/captures/sk-hynix-login-mobile.webp": "mobile"
       },
       "title": "SK hynix Access Change Management System",
       "type": "Business system / Web publishing",
@@ -43,7 +49,9 @@
         "Accessibility and responsive layouts"
       ],
       "captureLabels": [
-        "Public login and self-service screen. The main dashboard requires authentication and is not included in this capture."
+        "Desktop login and self-service, MacBook 1280 × 800. The main dashboard requires authentication and is not included.",
+        "Tablet login and self-service, iPad 1024 × 1366",
+        "Mobile login and self-service, iPhone 440 × 956"
       ],
       "links": [
         {

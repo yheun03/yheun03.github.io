@@ -11,18 +11,24 @@
       "pin": false,
       "duration": "",
       "captures": [
-        "/assets/images/projects/sk-hynix-access/captures/sk-hynix-login.webp"
+        "/assets/images/projects/sk-hynix-access/captures/sk-hynix-login-desktop.webp",
+        "/assets/images/projects/sk-hynix-access/captures/sk-hynix-login-tablet.webp",
+        "/assets/images/projects/sk-hynix-access/captures/sk-hynix-login-mobile.webp"
       ],
       "languages": [
         "JSP",
         "CSS"
       ],
-      "thumbnail": "/assets/images/projects/sk-hynix-access/captures/sk-hynix-login.webp",
+      "thumbnail": "/assets/images/projects/sk-hynix-access/captures/sk-hynix-login-desktop.webp",
       "mockup": {
-        "desktop": "/assets/images/projects/sk-hynix-access/captures/sk-hynix-login.webp"
+        "desktop": "/assets/images/projects/sk-hynix-access/captures/sk-hynix-login-desktop.webp",
+        "tablet": "/assets/images/projects/sk-hynix-access/captures/sk-hynix-login-tablet.webp",
+        "mobile": "/assets/images/projects/sk-hynix-access/captures/sk-hynix-login-mobile.webp"
       },
       "captureDevices": {
-        "/assets/images/projects/sk-hynix-access/captures/sk-hynix-login.webp": "desktop"
+        "/assets/images/projects/sk-hynix-access/captures/sk-hynix-login-desktop.webp": "desktop",
+        "/assets/images/projects/sk-hynix-access/captures/sk-hynix-login-tablet.webp": "tablet",
+        "/assets/images/projects/sk-hynix-access/captures/sk-hynix-login-mobile.webp": "mobile"
       },
       "title": "SK하이닉스 권한변경관리 시스템",
       "type": "업무 시스템 / 웹 퍼블리싱",
@@ -43,7 +49,9 @@
         "웹 접근성, 반응형 레이아웃 대응"
       ],
       "captureLabels": [
-        "공개 로그인 및 셀프 서비스 화면. 로그인 이후 메인 대시보드는 인증이 필요해 캡처에 포함하지 않았습니다."
+        "PC 로그인 및 셀프 서비스, MacBook 1280 × 800. 인증이 필요한 메인 대시보드는 제외했습니다.",
+        "태블릿 로그인 및 셀프 서비스, iPad 1024 × 1366",
+        "모바일 로그인 및 셀프 서비스, iPhone 440 × 956"
       ],
       "links": [
         {

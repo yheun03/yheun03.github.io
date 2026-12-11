@@ -112,6 +112,7 @@ export default defineNuxtConfig({
     css: ['@fontsource-variable/pretendard/dynamic-subset.css', 'lenis/dist/lenis.css', '~/assets/style/main.scss'],
 
     routeRules: {
+        '/og-preview/': { prerender: true },
         '/projects/infra': { redirect: { to: '/projects/framework/', statusCode: 301 } },
         '/projects/infra/': { redirect: { to: '/projects/framework/', statusCode: 301 } },
         '/personal/jonsoft-framework-portfolio': { redirect: { to: '/personal/portfolio-2026/', statusCode: 301 } },

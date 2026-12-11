@@ -28,7 +28,7 @@ type PortfolioSeoOptions = {
 };
 
 const SITE_URL = 'https://yheun03.github.io/';
-const DEFAULT_IMAGE = '/assets/images/common/og/og-image-2026.jpg';
+const DEFAULT_IMAGE = '/assets/images/common/og/home.jpg';
 export function getPortfolioAbsoluteUrl(path = '/') {
     return new URL(path.startsWith('/') ? path.slice(1) : path, SITE_URL).toString();
 }
@@ -53,8 +53,8 @@ export function usePortfolioSeo(options: MaybeRefOrGetter<PortfolioSeoOptions>) 
         const dateModified = page.dateModified ?? pageModifiedDates[canonicalPath as keyof typeof pageModifiedDates];
         const imagePath = page.image?.endsWith('.svg') ? DEFAULT_IMAGE : (page.image ?? DEFAULT_IMAGE);
         const image = getPortfolioAbsoluteUrl(imagePath);
-        const imageWidth = page.imageWidth ?? (imagePath === DEFAULT_IMAGE ? 1402 : undefined);
-        const imageHeight = page.imageHeight ?? (imagePath === DEFAULT_IMAGE ? 1122 : undefined);
+        const imageWidth = page.imageWidth ?? (imagePath === DEFAULT_IMAGE ? 1200 : undefined);
+        const imageHeight = page.imageHeight ?? (imagePath === DEFAULT_IMAGE ? 630 : undefined);
         const title = page.ogTitle ?? page.title;
         const description = page.ogDescription ?? page.description;
         const keywordList = [...new Set([profile.name, ...(page.keywords ?? []), ...seo.keywords])].slice(0, 16);

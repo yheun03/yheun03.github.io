@@ -213,7 +213,7 @@ usePortfolioSeo(() => ({
     locale: locale.value,
     type: 'article',
     keywords: [work.value!.title, ...work.value!.tech],
-    image: '/assets/images/common/og/personal.jpg',
+    image: '/assets/images/common/og/personal-portfolio-2027-design-system.jpg',
     imageWidth: 1200,
     imageHeight: 630,
     imageAlt: work.value!.title,

@@ -1,0 +1,91 @@
+.og-preview {
+    padding: var(--space-fluid-md) var(--page-pad-x) var(--section-pad-y);
+
+    &__nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-6) var(--space-fluid-md);
+        padding-bottom: var(--block-gap);
+    }
+
+    &__section {
+        padding-block: var(--block-gap);
+        border-top: 1px solid var(--color-divider);
+        scroll-margin-top: calc(var(--layout-header-height) + 24px);
+
+        h2 {
+            margin-bottom: var(--space-fluid-md);
+            font-size: var(--font-size-display-6);
+            letter-spacing: var(--tracking-section);
+        }
+
+        h2 span {
+            margin-left: var(--space-3);
+            color: var(--color-text-muted);
+            font-size: var(--font-size-body-1);
+            font-weight: var(--font-weight-regular);
+        }
+    }
+
+    &__grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: var(--block-gap) var(--space-fluid-md);
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    &__card {
+        min-width: 0;
+    }
+
+    &__image-link {
+        display: block;
+        border: 1px solid var(--color-border);
+
+        img {
+            display: block;
+            width: 100%;
+            height: auto;
+            aspect-ratio: 1200 / 630;
+        }
+    }
+
+    &__caption {
+        padding-top: var(--space-6);
+
+        h3 {
+            font-size: var(--font-size-title-1);
+            line-height: var(--line-height-title);
+        }
+
+        p {
+            margin-top: var(--space-3);
+            color: var(--color-text-muted);
+            font-family: var(--font-mono);
+            font-size: var(--font-size-xs);
+            overflow-wrap: anywhere;
+        }
+    }
+
+    &__links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-6);
+        margin-top: var(--space-6);
+        font-size: var(--font-size-xs);
+    }
+}
+
+@media (max-width: #{$bp-max-tablet}) {
+    .og-preview__grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: #{$bp-max-mobile}) {
+    .og-preview__grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

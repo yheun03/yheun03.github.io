@@ -32,3 +32,8 @@ function focusMainContent(event: MouseEvent) {
     pageRoot.value?.focus({ preventScroll: false });
 }
 </script>
+
+<style lang="scss">
+// 공통 화면 스타일은 레이아웃과 함께 정적 HTML에 포함한다.
+@use '~/assets/style/main';
+</style>

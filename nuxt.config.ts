@@ -19,6 +19,33 @@ const isAnalyticsEnabled = process.env.NODE_ENV === 'production' && process.env.
 const naverAnalyticsId = isAnalyticsEnabled ? (process.env.NUXT_PUBLIC_NAVER_ANALYTICS_ID?.trim() ?? '') : '';
 const googleTagManagerId = isAnalyticsEnabled ? (process.env.NUXT_PUBLIC_GOOGLE_TAG_MANAGER_ID?.trim() ?? '') : '';
 
+// 수집 큐는 즉시 준비하고, 외부 분석 스크립트는 첫 화면 로드 이후 유휴 시간에 요청한다.
+const analyticsLoader = `(() => {
+    window.dataLayer = window.dataLayer || [];
+    let started = false;
+    const start = () => {
+        if (started) return;
+        started = true;
+        window.removeEventListener('pointerdown', start);
+        window.removeEventListener('keydown', start);
+        ${googleTagManagerId ? `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${googleTagManagerId}');` : ''}
+        ${naverAnalyticsId ? `var wcs_add = window.wcs_add = window.wcs_add || {}; wcs_add.wa = '${naverAnalyticsId}';
+        const naver = document.createElement('script');
+        naver.src = 'https://wcs.pstatic.net/wcslog.js';
+        naver.async = true;
+        naver.onload = () => { if (window.wcs) window.wcs_do(); };
+        document.head.append(naver);` : ''}
+    };
+    window.addEventListener('pointerdown', start, { once: true, passive: true });
+    window.addEventListener('keydown', start, { once: true });
+    const schedule = () => {
+        if ('requestIdleCallback' in window) window.requestIdleCallback(start, { timeout: 2000 });
+        else window.setTimeout(start, 0);
+    };
+    if (document.readyState === 'complete') schedule();
+    else window.addEventListener('load', schedule, { once: true });
+})();`;
+
 if (isAnalyticsEnabled) {
     if (!/^GTM-[A-Z0-9]+$/.test(googleTagManagerId)) throw new Error('배포에 필요한 NUXT_PUBLIC_GOOGLE_TAG_MANAGER_ID를 .env에 설정해 주세요.');
     if (!/^[a-f0-9]+$/i.test(naverAnalyticsId)) throw new Error('배포에 필요한 NUXT_PUBLIC_NAVER_ANALYTICS_ID를 .env에 설정해 주세요.');
@@ -35,7 +62,7 @@ export default defineNuxtConfig({
     },
     ignore: ['.nuxt-build/**'],
     devtools: { enabled: process.env.NODE_ENV !== 'production' },
-    // 페이지와 컴포넌트 CSS는 HTML에 포함하고 공통 CSS는 파일로 캐싱한다.
+    // 화면과 공통 레이아웃 CSS는 HTML에 포함하고 폰트 선언은 파일로 캐싱한다.
     features: { inlineStyles: (id) => Boolean(id?.includes('.vue')) },
     experimental: {
         appManifest: false,
@@ -77,23 +104,11 @@ export default defineNuxtConfig({
                     innerHTML: "(()=>{const c=navigator.connection;if(c?.saveData||['slow-2g','2g','3g'].includes(c?.effectiveType)||(c?.downlink<1.5)||(c?.rtt>=500)||matchMedia('(prefers-reduced-data: reduce)').matches)document.documentElement.dataset.systemFonts='';})()",
                     tagPriority: 'critical',
                 },
-                ...(googleTagManagerId
+                ...(googleTagManagerId || naverAnalyticsId
                     ? [
                           {
-                              innerHTML: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${googleTagManagerId}');`,
-                          },
-                      ]
-                    : []),
-                ...(naverAnalyticsId
-                    ? [
-                          {
-                              src: 'https://wcs.pstatic.net/wcslog.js',
-                              defer: true,
-                              tagPosition: 'bodyClose' as const,
-                          },
-                          {
-                              innerHTML: `if (!wcs_add) var wcs_add = {}; wcs_add.wa = '${naverAnalyticsId}'; document.addEventListener('DOMContentLoaded', function () { if (window.wcs) wcs_do(); }, { once: true });`,
-                              tagPosition: 'bodyClose' as const,
+                              key: 'deferred-analytics',
+                              innerHTML: analyticsLoader,
                           },
                       ]
                     : []),
@@ -109,7 +124,7 @@ export default defineNuxtConfig({
         },
     },
 
-    css: ['@fontsource-variable/pretendard/dynamic-subset.css', 'lenis/dist/lenis.css', '~/assets/style/main.scss'],
+    css: ['@fontsource-variable/pretendard/dynamic-subset.css', 'lenis/dist/lenis.css'],
 
     routeRules: {
         '/og-preview/': { prerender: true },

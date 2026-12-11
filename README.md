@@ -4,6 +4,15 @@
 
 [운영 사이트](https://yheun03.github.io/) | [공개 이력서](RESUME.md) | [최신 릴리스](https://github.com/yheun03/yheun03.github.io/releases/latest)
 
+## 이 저장소의 적용 기준
+
+- 공통 작업 원칙은 [CLAUDE.md](CLAUDE.md)를 따릅니다. 아래 설정은 이 포트폴리오에만 적용합니다.
+- 모든 자체 Vue 컴포넌트는 `App` 접두사의 PascalCase로 통일합니다. `<script setup lang="ts">`와 Nuxt에 설정된 자동 import를 사용합니다.
+- 라우트는 `pages/`, 공통 UI와 레이아웃은 `components/common/`, `components/layout/`에서 관리합니다. 홈 조각은 `components/pages/index/`, 갤러리는 `components/project/portfolio/gallery/`입니다.
+- 공통 기능과 콘텐츠 조회는 `composables/core/`, `composables/feature/`, 스타일은 `assets/style/`의 기존 구현을 참고합니다.
+- 콘텐츠는 `data/works/`, `i18n/`의 원본에서 수정합니다. 공개 본문은 정적 HTML로 제공하고 검색 정보는 `usePortfolioSeo`에서 관리합니다. 생성 절차와 이미지 설정은 [유지보수](docs/maintenance.md)를 참고합니다.
+- 현재 콘텐츠 조회는 기존 `composables/feature/`와 정적 JSON을 사용합니다. 공통 지침의 API 계층은 서버 연동 기능에 적용하며, 기존 콘텐츠를 임시 데이터로 옮기거나 별도 API와 store를 만들지 않습니다.
+
 ## 설치와 실행
 
 Node.js는 [.nvmrc](.nvmrc), 의존성과 명령은 [package.json](package.json)을 기준으로 합니다.
@@ -23,8 +32,8 @@ npm run dev
 
 ## 문서
 
-- [작업 지침](CLAUDE.md): 코드 작성 원칙, App 컴포넌트 명명과 소스 위치
+- [작업 지침](CLAUDE.md): 다른 개인 웹 프로젝트에도 재사용하는 공통 원칙
 - [유지보수](docs/maintenance.md): 콘텐츠, 이미지, 검사와 운영 절차
 - [디자인 기준](docs/design-system.md): 토큰, 화면 구성과 반응형
 
-`AGENTS.md`와 `.cursor/rules/project-guide.mdc`는 작업 지침으로 연결하는 시작점입니다. 규칙은 `CLAUDE.md` 한 곳에서 관리합니다.
+`AGENTS.md`와 `.cursor/rules/project-guide.mdc`는 공통 지침과 이 저장소의 적용 기준으로 연결하는 시작점입니다.

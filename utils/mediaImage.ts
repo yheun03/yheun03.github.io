@@ -13,7 +13,8 @@ export function getMediaImage(src: string): MediaImage | undefined {
     const size = images[path];
     if (!Array.isArray(size)) return;
     const [width, height] = size;
-    if (typeof width !== 'number' || typeof height !== 'number' || !Number.isFinite(width) || !Number.isFinite(height) || width <= 0 || height <= 0) return;
+    if (typeof width !== 'number' || typeof height !== 'number' || !Number.isFinite(width) || !Number.isFinite(height) || width <= 0 || height <= 0)
+        return;
     const base = src.slice(0, index) + '/assets/media/' + path.replace(/\.[^.]+$/, '');
     return { width, height, base };
 }

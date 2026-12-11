@@ -29,12 +29,16 @@ const analyticsLoader = `(() => {
         window.removeEventListener('pointerdown', start);
         window.removeEventListener('keydown', start);
         ${googleTagManagerId ? `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${googleTagManagerId}');` : ''}
-        ${naverAnalyticsId ? `var wcs_add = window.wcs_add = window.wcs_add || {}; wcs_add.wa = '${naverAnalyticsId}';
+        ${
+            naverAnalyticsId
+                ? `var wcs_add = window.wcs_add = window.wcs_add || {}; wcs_add.wa = '${naverAnalyticsId}';
         const naver = document.createElement('script');
         naver.src = 'https://wcs.pstatic.net/wcslog.js';
         naver.async = true;
         naver.onload = () => { if (window.wcs) window.wcs_do(); };
-        document.head.append(naver);` : ''}
+        document.head.append(naver);`
+                : ''
+        }
     };
     window.addEventListener('pointerdown', start, { once: true, passive: true });
     window.addEventListener('keydown', start, { once: true });
@@ -101,7 +105,8 @@ export default defineNuxtConfig({
             script: [
                 {
                     // 첫 화면 레이아웃 전에 판별해 저데이터 연결의 폰트 요청을 줄인다.
-                    innerHTML: "(()=>{const c=navigator.connection;if(c?.saveData||['slow-2g','2g','3g'].includes(c?.effectiveType)||(c?.downlink<1.5)||(c?.rtt>=500)||matchMedia('(prefers-reduced-data: reduce)').matches)document.documentElement.dataset.systemFonts='';})()",
+                    innerHTML:
+                        "(()=>{const c=navigator.connection;if(c?.saveData||['slow-2g','2g','3g'].includes(c?.effectiveType)||(c?.downlink<1.5)||(c?.rtt>=500)||matchMedia('(prefers-reduced-data: reduce)').matches)document.documentElement.dataset.systemFonts='';})()",
                     tagPriority: 'critical',
                 },
                 ...(googleTagManagerId || naverAnalyticsId
@@ -161,15 +166,17 @@ export default defineNuxtConfig({
     ],
 
     vite: {
-        plugins: [{
-            name: 'pretendard-font-display',
-            enforce: 'pre',
-            transform(source, id) {
-                if (!id.split('?')[0]?.endsWith('/@fontsource-variable/pretendard/dynamic-subset.css')) return;
-                // 원본 서브셋을 유지하면서 늦은 폰트 교체로 인한 깜빡임을 막는다.
-                return { code: source.replace(/font-display:\s*swap/g, 'font-display: optional'), map: null };
+        plugins: [
+            {
+                name: 'pretendard-font-display',
+                enforce: 'pre',
+                transform(source, id) {
+                    if (!id.split('?')[0]?.endsWith('/@fontsource-variable/pretendard/dynamic-subset.css')) return;
+                    // 원본 서브셋을 유지하면서 늦은 폰트 교체로 인한 깜빡임을 막는다.
+                    return { code: source.replace(/font-display:\s*swap/g, 'font-display: optional'), map: null };
+                },
             },
-        }],
+        ],
         css: {
             preprocessorOptions: {
                 scss: {

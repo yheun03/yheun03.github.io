@@ -6,7 +6,7 @@
 
 ## 이 저장소의 적용 기준
 
-- 공통 작업 원칙은 [CLAUDE.md](CLAUDE.md)를 따릅니다. 아래 설정은 이 포트폴리오에만 적용합니다.
+- 프로젝트 생성과 개발 지침은 [CLAUDE.md](CLAUDE.md)를 따릅니다. 이 포트폴리오는 기존 Nuxt 구조를 유지하며 아래 설정을 적용합니다.
 - 모든 자체 Vue 컴포넌트는 `App` 접두사의 PascalCase로 통일합니다. `<script setup lang="ts">`와 Nuxt에 설정된 자동 import를 사용합니다.
 - 라우트는 `pages/`, 공통 UI와 레이아웃은 `components/common/`, `components/layout/`에서 관리합니다. 홈 조각은 `components/pages/index/`, 갤러리는 `components/project/portfolio/gallery/`입니다.
 - 공통 기능과 콘텐츠 조회는 `composables/core/`, `composables/feature/`, 스타일은 `assets/style/`의 기존 구현을 참고합니다.
@@ -32,7 +32,7 @@ npm run dev
 
 ## 문서
 
-- [작업 지침](CLAUDE.md): 다른 개인 웹 프로젝트에도 재사용하는 공통 원칙
+- [작업 지침](CLAUDE.md): 신규 Vue 프로젝트의 기준 구조와 계층별 개발 규칙
 - [유지보수](docs/maintenance.md): 콘텐츠, 이미지, 검사와 운영 절차
 - [디자인 기준](docs/design-system.md): 토큰, 화면 구성과 반응형
 

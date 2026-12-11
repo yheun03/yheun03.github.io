@@ -2,6 +2,8 @@ export type WorkCategory = 'project' | 'operation' | 'solution' | 'renewal' | 'a
 
 export type CaptureDevice = 'desktop' | 'tablet' | 'mobile';
 
+export type WorkMockup = Partial<Record<CaptureDevice, string>>;
+
 export type WorkItem = {
     id: string;
     category: WorkCategory;
@@ -19,7 +21,7 @@ export type WorkItem = {
     captures: string[];
     languages: string[];
     thumbnail?: string;
-    mockup?: { desktop?: string; tablet?: string; mobile?: string };
+    mockup?: WorkMockup;
     captureDevices?: Record<string, CaptureDevice>;
     captureLabels?: string[];
     captureNotice?: string;

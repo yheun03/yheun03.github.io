@@ -26,6 +26,9 @@ jobs:
             - name: Install dependencies
               run: npm ci
 
+            - name: Check Vue and TypeScript types
+              run: npm run typecheck
+
             - name: Generate static site
               run: npm run generate
 

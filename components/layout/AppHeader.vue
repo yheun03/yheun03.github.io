@@ -16,11 +16,25 @@
         <div class="app-header__utilities">
             <BaseLink class="app-header__contact base-text-link" href="#contact">Contact <span aria-hidden="true">↗</span></BaseLink>
             <div class="app-header__language" role="group" aria-label="Language">
-                <button type="button" lang="ko" aria-label="KO, 한국어" :aria-pressed="locale === 'ko'" :disabled="switching" @click="switchLocale('ko')">
+                <button
+                    type="button"
+                    lang="ko"
+                    aria-label="KO, 한국어"
+                    :aria-pressed="locale === 'ko'"
+                    :disabled="switching"
+                    @click="switchLocale('ko')"
+                >
                     KO
                 </button>
                 <span aria-hidden="true">/</span>
-                <button type="button" lang="en" aria-label="EN, English" :aria-pressed="locale === 'en'" :disabled="switching" @click="switchLocale('en')">
+                <button
+                    type="button"
+                    lang="en"
+                    aria-label="EN, English"
+                    :aria-pressed="locale === 'en'"
+                    :disabled="switching"
+                    @click="switchLocale('en')"
+                >
                     EN
                 </button>
             </div>

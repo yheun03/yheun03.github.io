@@ -16,7 +16,13 @@
                 {{ t('gallery.filterAll') }}
             </button>
             <label v-for="option in options" :key="option.value" class="gallery-filter__option">
-                <input type="checkbox" class="visually-hidden" :checked="selected.includes(option.value)" :aria-controls="controls" @change="toggle(option.value)" />
+                <input
+                    type="checkbox"
+                    class="visually-hidden"
+                    :checked="selected.includes(option.value)"
+                    :aria-controls="controls"
+                    @change="toggle(option.value)"
+                />
                 <span class="gallery-filter__chip">
                     <svg
                         width="14"
@@ -41,7 +47,7 @@
 </template>
 
 <script setup lang="ts">
-import type { WorkFilterMode } from '~/composables/gallery/useGallery';
+import type { WorkFilterMode } from '~/constants/gallery';
 
 const props = defineProps<{
     selected: readonly WorkFilterMode[];

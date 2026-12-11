@@ -35,23 +35,32 @@ const props = withDefaults(
 
 const image = computed(() => {
     const info = getMediaImage(props.src);
-    if (!info || !props.preview || !props.responsive || props.thumbnail || !props.src.includes('/projects/')) return info;
+    if (!info || !props.preview || !props.responsive || props.thumbnail) return info;
     return { ...info, base: `${info.base}-preview`, height: Math.min(info.height, Math.round(info.width / 1.6)) };
 });
-const thumbnailSrc = computed(() => props.thumbnail && props.src.includes('/assets/images/projects/') && image.value ? `${image.value.base}-thumb.webp` : undefined);
+const thumbnailSrc = computed(() =>
+    props.thumbnail && image.value ? `${image.value.base}-thumb.webp` : undefined,
+);
 const sources = computed(() => {
     const info = image.value;
     if (!props.responsive || thumbnailSrc.value || !info) return [];
     return responsiveWidths(info.width).map((width: number) => ({ width, src: `${info.base}-${width}.webp` }));
 });
-const imageSizes = computed(() => props.priority || props.eager ? props.sizes : `auto, ${props.sizes}`);
+const imageSizes = computed(() => (props.priority || props.eager ? props.sizes : `auto, ${props.sizes}`));
 const imageSrc = computed(() => thumbnailSrc.value ?? sources.value.at(-1)?.src ?? props.src);
 const srcset = computed(() => sources.value.map(({ src, width }) => `${src} ${width}w`).join(', ') || undefined);
 // The preload uses the same candidates as the image so the browser issues one request.
 if (import.meta.server && props.priority && props.preload && srcset.value) {
-    useHead({ link: [{
-        rel: 'preload', as: 'image', imagesrcset: srcset.value, imagesizes: imageSizes.value,
-        fetchpriority: 'high',
-    }] });
+    useHead({
+        link: [
+            {
+                rel: 'preload',
+                as: 'image',
+                imagesrcset: srcset.value,
+                imagesizes: imageSizes.value,
+                fetchpriority: 'high',
+            },
+        ],
+    });
 }
 </script>

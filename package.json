@@ -20,7 +20,9 @@
         "postinstall": "npm run prepare:assets && nuxt prepare",
         "prepare:assets": "node scripts/prepare-content.mjs && node scripts/prepare-media.mjs && node scripts/generate-search-assets.mjs",
         "predev": "npm run prepare:assets",
-        "check:site": "node scripts/check-home-intro.mjs && node scripts/check-site.mjs"
+        "check:site": "node scripts/check-home-intro.mjs && node scripts/check-site.mjs",
+        "typecheck": "nuxt prepare --envName development && vue-tsc --noEmit",
+        "check": "npm run typecheck && npm run check:site"
     },
     "dependencies": {
         "@fontsource-variable/pretendard": "5.2.2",
@@ -33,7 +35,9 @@
         "@types/node": "^26.6.11",
         "gh-pages": "^6.3.0",
         "sass": "^1.109.0",
-        "sharp": "^0.35.6"
+        "sharp": "^0.35.6",
+        "typescript": "^6.0.3",
+        "vue-tsc": "^3.4.1"
     },
     "overrides": {
         "@mapbox/node-pre-gyp": {

@@ -38,11 +38,7 @@
                         />
                     </p>
                 </div>
-                <figure
-                    class="gallery-detail__cover"
-                    data-reveal
-                    :class="{ 'gallery-detail__cover--empty': isPlaceholderCapture(coverCapture) }"
-                >
+                <figure class="gallery-detail__cover" data-reveal :class="{ 'gallery-detail__cover--empty': isPlaceholderCapture(coverCapture) }">
                     <GalleryEmptyCapture v-if="isPlaceholderCapture(coverCapture)" :description="work.captureNotice" />
                     <ProjectDeviceMockup
                         v-else
@@ -256,7 +252,8 @@
 
 <script setup lang="ts">
 import type { CaptureDevice, WorkItem } from '@data/works';
-import { type GalleryArchiveVariant, getGalleryVariantConfig, isPlaceholderCapture } from '~/composables/gallery/useGallery';
+import { galleryVariantConfig, type GalleryArchiveVariant } from '~/constants/gallery';
+import { isPlaceholderCapture } from '~/utils/workCapture';
 
 const props = defineProps<{
     variant: GalleryArchiveVariant;
@@ -265,20 +262,17 @@ const props = defineProps<{
 
 const { t, locale } = useLocale();
 const { resolveAppPath } = useAppPath();
-const config = getGalleryVariantConfig(props.variant);
+const config = galleryVariantConfig[props.variant];
 // 공유 정보는 화면의 언어 설정과 관계없이 한국어 프로젝트 데이터를 사용한다.
-const { data: koreanWork } = await useAsyncData(
-    `work-ko-${props.variant}-${props.work.id}`,
-    () => $fetch<WorkItem>(resolveAppPath(`/content/ko/works/${props.variant}/${props.work.id}.json`)),
-    { deep: false },
-);
+const { data: koreanWork } = await useGalleryShareWork(props.variant, props.work.id);
 const capturesTitleId = `gallery-${props.variant}-captures`;
 const briefTitleId = `gallery-${props.variant}-brief`;
 const techTitleId = `gallery-${props.variant}-technologies`;
 const capturePreviewId = `gallery-${props.variant}-preview`;
 
-const metaFields = computed(() => (['type', 'period', 'duration', 'role'] as const)
-    .filter((field) => field === 'type' || field === 'role' || props.work[field]));
+const metaFields = computed(() =>
+    (['type', 'period', 'duration', 'role'] as const).filter((field) => field === 'type' || field === 'role' || props.work[field]),
+);
 const briefGroups = computed(() => [
     { key: 'solutionLabel', items: props.work.myWorks },
     ...(props.work.achievements.length ? [{ key: 'results', items: props.work.achievements }] : []),
@@ -339,18 +333,13 @@ function handleCaptureKeydown(event: KeyboardEvent) {
 }
 
 const coverCapture = computed(() => galleryCaptures.value[0] || '');
-const { data: works } = await useAsyncData(
-    () => `navigation-${locale.value}-${props.variant}`,
-    () => $fetch<Pick<WorkItem, 'id' | 'title'>[]>(resolveAppPath(`/content/${locale.value}/navigation-${props.variant}.json`)),
-    { default: () => [], deep: false },
-);
+const { data: works } = await useGalleryNavigation(props.variant);
 const currentWorkIndex = computed(() => works.value.findIndex((item) => item.id === props.work.id));
 const nextWorks = computed(() => {
     if (works.value.length < 2 || currentWorkIndex.value < 0) return [];
-    return Array.from(
-        { length: Math.min(4, works.value.length - 1) },
-        (_, offset) => works.value[(currentWorkIndex.value + offset + 1) % works.value.length],
-    );
+    // 현재 항목을 제외하고 목록 끝에서 처음으로 이어지는 순서를 유지한다.
+    const followingWorks = [...works.value.slice(currentWorkIndex.value + 1), ...works.value.slice(0, currentWorkIndex.value)];
+    return followingWorks.slice(0, 4);
 });
 const captureControls = [
     { step: -1, labelKey: 'gallery.previousImage', path: 'm15 18-6-6 6-6' },

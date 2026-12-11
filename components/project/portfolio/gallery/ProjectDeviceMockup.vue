@@ -55,7 +55,7 @@
                         :priority="priority && device.type === devices[0]?.type"
                         :eager="eager"
                         :preload="false"
-                        :preview="!scrollable && device.type === 'desktop'"
+                        :preview="!scrollable && device.type === 'desktop' && device.src.includes('/assets/images/projects/')"
                     />
                 </div>
             </div>
@@ -73,13 +73,13 @@
 </template>
 
 <script setup lang="ts">
-import type { CaptureDevice, WorkItem } from '@data/works';
+import type { CaptureDevice, WorkMockup } from '@data/works';
 
 const props = withDefaults(
     defineProps<{
         src: string;
         alt: string;
-        mockup?: WorkItem['mockup'];
+        mockup?: WorkMockup;
         device?: CaptureDevice;
         sizes?: string;
         captureSizes?: string;
@@ -103,9 +103,9 @@ const isLandscape = (src: string) => {
 };
 const devices = computed(() => {
     // Image height cannot identify a device: desktop full-page captures can be tall.
-    const fallbackType = props.src.includes('tablet') ? 'tablet' : props.src.includes('mobile') ? 'mobile' : 'desktop';
+    const fallbackType: CaptureDevice = props.src.includes('tablet') ? 'tablet' : props.src.includes('mobile') ? 'mobile' : 'desktop';
     // A per-image device overrides both the composition and aspect-ratio inference.
-    const captures = props.device
+    const captures: { type: CaptureDevice; src: string }[] = props.device
         ? [{ type: props.device, src: props.src }]
         : props.mockup
           ? (['desktop', 'tablet', 'mobile'] as const).flatMap((type) => {

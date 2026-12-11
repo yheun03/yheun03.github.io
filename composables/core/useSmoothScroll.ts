@@ -29,7 +29,8 @@ export function useSmoothScroll() {
                 anchors: false,
                 syncTouch: false,
                 stopInertiaOnNavigate: true,
-                prevent: (node) => node.matches('[data-drag-scroll], .gallery-detail__thumbnails, [data-lenis-prevent], input, textarea, select, [contenteditable]'),
+                prevent: (node) =>
+                    node.matches('[data-drag-scroll], .gallery-detail__thumbnails, [data-lenis-prevent], input, textarea, select, [contenteditable]'),
             });
         } catch {
             // 장식 리소스를 불러오지 못해도 기본 스크롤은 계속 사용할 수 있다.

@@ -65,7 +65,7 @@
 
 스마트팩토리 정부 사업은 1~3번 PC, 4~5번 모바일이고 자사 홈페이지 리뉴얼 2022는 1번 PC, 2번 모바일입니다. 두 프로젝트의 대표 카드는 MacBook을 사용합니다. 태블릿은 캡처의 가로세로 비율에 맞는 프레임을 선택합니다.
 
-화면은 목업 안에서 가로 폭을 맞추고 상단에 배치합니다. 고정 데스크톱 목업은 `prepare:assets`가 생성한 상단 16:10 미리보기를 사용해 보이지 않는 하단까지 내려받지 않습니다. 스크롤 가능한 상세와 원본 보기에는 전체 캡처를 사용합니다. 기기 프레임과 화면의 둥근 모서리, `overflow` 설정은 `components/work/ProjectDeviceMockup.vue`에서 관리합니다.
+화면은 목업 안에서 가로 폭을 맞추고 상단에 배치합니다. 고정 데스크톱 목업은 `prepare:assets`가 생성한 상단 16:10 미리보기를 사용해 보이지 않는 하단까지 내려받지 않습니다. 스크롤 가능한 상세와 원본 보기에는 전체 캡처를 사용합니다. 기기 프레임과 화면의 둥근 모서리, `overflow` 설정은 `components/project/portfolio/gallery/ProjectDeviceMockup.vue`에서 관리합니다.
 
 프레임 출처와 MIT 라이선스는 `assets/images/devices/LICENSE.txt`에 보관합니다.
 

@@ -1,10 +1,18 @@
 <template>
-    <button v-if="!linkTarget" v-bind="$attrs" type="button" class="base-button" :class="`base-button--${variant}`"
-        :aria-label="ariaLabel || label">
+    <button v-if="!linkTarget" v-bind="$attrs" type="button" class="base-button" :class="`base-button--${variant}`" :aria-label="ariaLabel || label">
         <slot>{{ label }}</slot>
     </button>
-    <BaseLink v-else v-bind="$attrs" class="base-button" :class="`base-button--${variant}`" :href="linkTarget"
-        :external="external" :target="target" :rel="rel" :aria-label="ariaLabel || label">
+    <BaseLink
+        v-else
+        v-bind="$attrs"
+        class="base-button"
+        :class="`base-button--${variant}`"
+        :href="linkTarget"
+        :external="external"
+        :target="target"
+        :rel="rel"
+        :aria-label="ariaLabel || label"
+    >
         <slot>{{ label }}</slot>
     </BaseLink>
 </template>

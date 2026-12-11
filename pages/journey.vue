@@ -43,18 +43,9 @@
 </template>
 
 <script setup lang="ts">
-import type messages from '@i18n/ko.json';
-
-type JourneyContent = Pick<typeof messages.content, 'journey' | 'highlights'>;
 const { t, locale } = useLocale();
-const { resolveAppPath } = useAppPath();
-const { data: journeyContent } = await useAsyncData(
-    () => `journey-${locale.value}`,
-    () => $fetch<JourneyContent>(resolveAppPath(`/content/${locale.value}/journey.json`)),
-    { deep: false, default: () => ({ journey: [], highlights: { awards: [], certifications: [], roles: [], activities: [] } }) },
-);
-const { affiliationBlocks } = useJourneyView(computed(() => journeyContent.value.journey));
-const highlights = computed(() => journeyContent.value.highlights);
+const { content, affiliationBlocks, highlights } = useJourneyView();
+await content;
 const highlightKeys = ['awards', 'certifications', 'roles', 'activities'] as const;
 
 usePortfolioSeo(() => ({

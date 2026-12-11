@@ -57,8 +57,14 @@ npm run dev
 ## 소스 구조
 
 - `pages/`: 홈, 소개, 경력, 프로젝트 목록과 상세 라우트
-- `components/`: 화면 영역, 레이아웃과 공통 UI
-- `composables/`: 언어 전환, SEO, 이미지와 모션 처리
+- `components/common/`: 화면과 무관하게 재사용하는 Base UI
+- `components/layout/`: 사이트 헤더, 푸터와 레이아웃
+- `components/pages/index/`: 홈에서만 사용하는 화면 영역
+- `components/project/portfolio/gallery/`: 홈, 실무와 개인 프로젝트 화면이 공유하는 갤러리 부품
+- `composables/core/`: 언어 전환, 경로, SEO와 모션 등 사이트 공통 기능
+- `composables/feature/`: 프로젝트 콘텐츠 로딩, 목록 필터와 경력 조회 등 화면 기능
+- `constants/`: 갤러리 화면별 경로, 문구 키와 필터 타입
+- `utils/`: 이미지 메타데이터 검증 등 상태나 Vue 생명주기에 의존하지 않는 공통 처리
 - `assets/style/`: 공통 토큰과 SCSS, 화면별 스타일
 - `assets/images/`, `assets/icons/`: 이미지와 로고 원본, 출처 및 라이선스
 - `data/works/`: 한국어와 영어 프로젝트 원본
@@ -69,6 +75,10 @@ npm run dev
 
 `data/messages/`, `public/content/`, `public/assets/media/`는 빌드 시 생성합니다. 직접 수정하지 않습니다. 화면에서는 페이지에 필요한 데이터만 읽고 Nuxt payload를 재사용합니다. 경력과 활동 데이터는 공통 문구에서 분리해 경력 페이지에서만 읽습니다.
 
+화면 전용 조각은 `components/pages/{페이지 경로}/`에 두고, 여러 화면이 쓰는 포트폴리오 부품은 `components/project/portfolio/`에 둡니다. 파일을 옮겨도 기존 컴포넌트 이름을 유지하도록 Nuxt의 `pathPrefix: false` 설정을 사용합니다.
+
+화면은 마크업, 사용자 동작, 문구와 SEO를 담당하고, 기능 composable은 정적 콘텐츠 로딩과 정렬 및 필터 상태를 담당합니다. 데이터 흐름은 `pages 또는 components → composables/feature → public/content`입니다. 외부 업무 API를 사용하지 않으므로 API 계층이나 통신 전용 라이브러리를 추가하지 않습니다. 기존 `useAsyncData` 키와 Nuxt payload 재사용 방식은 유지합니다.
+
 새 화면은 유사한 Vue 파일과 공통 컴포넌트를 먼저 참고합니다. SCSS는 기존 토큰과 BEM 구조를 따르고, 관련 선택자를 `&-modes`, `&--active`처럼 읽기 쉬운 범위에서 묶습니다. 본문 폭은 개별 문단의 고정값보다 주변 레이아웃으로 정합니다. U+00B7 문자는 문구와 코드 설명에 사용하지 않습니다.
 
 ## 빌드와 검사
@@ -77,10 +87,12 @@ npm run dev
 
 ```bash
 ANALYTICS_ENABLED=false npm run generate
-npm run check:site
+npm run check
 ```
 
-검사는 생성된 공개 페이지와 리소스를 대상으로 문서 언어, 제목, 본문 영역, 건너뛰기 링크, 이미지 경로와 대체 텍스트, canonical, 공유 정보, 구조화 데이터와 원본 콘텐츠 일치를 확인합니다. 이전 버전 보관본의 텍스트 리소스도 금지 문자 검사에 포함합니다.
+`npm run typecheck`는 Vue 템플릿과 TypeScript를 검사합니다. `npm run check`는 타입 검사와 기존 사이트 검사를 함께 실행합니다. CI도 정적 생성 전에 타입 검사를 실행합니다.
+
+사이트 검사는 생성된 공개 페이지와 리소스를 대상으로 문서 언어, 제목, 본문 영역, 건너뛰기 링크, 이미지 경로와 대체 텍스트, canonical, 공유 정보, 구조화 데이터와 원본 콘텐츠 일치를 확인합니다. 이전 버전 보관본의 텍스트 리소스도 금지 문자 검사에 포함합니다.
 
 자동 검사를 통과한 뒤 화면 크기별 레이아웃, 키보드 조작, 한국어와 영어 전환을 브라우저에서 확인합니다. 세부 절차는 [유지보수와 검증](docs/maintenance.md)을 참고합니다.
 

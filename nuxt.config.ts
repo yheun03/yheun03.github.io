@@ -138,10 +138,9 @@ export default defineNuxtConfig({
     },
 
     components: [
-        { path: '~/components/base', pathPrefix: false },
-        { path: '~/components/work', pathPrefix: false },
-        { path: '~/components/gallery', pathPrefix: false },
-        { path: '~/components/home', pathPrefix: false },
+        { path: '~/components/common', pathPrefix: false },
+        { path: '~/components/project', pathPrefix: false },
+        { path: '~/components/pages', pathPrefix: false },
         { path: '~/components/layout', pathPrefix: false },
     ],
 

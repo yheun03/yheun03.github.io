@@ -34,7 +34,7 @@
 
 <script setup lang="ts">
 import type { WorkCard } from '@data/works';
-import { isPlaceholderCapture } from '~/composables/gallery/useGallery';
+import { isPlaceholderCapture } from '~/utils/workCapture';
 
 const props = withDefaults(
     defineProps<{

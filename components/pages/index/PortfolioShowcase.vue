@@ -9,12 +9,16 @@
                     :work="work"
                     :to="`/projects/${work.id}`"
                     heading-tag="h3"
-                    :sizes="index % 4 === 1 || index % 4 === 2
-                        ? '(min-width: 1001px) 27vw, (min-width: 641px) 33vw, 65vw'
-                        : '(min-width: 1001px) 38vw, (min-width: 641px) 33vw, 65vw'"
-                    :capture-sizes="index % 4 === 1 || index % 4 === 2
-                        ? '(min-width: 1001px) 21vw, (min-width: 641px) 25vw, 50vw'
-                        : '(min-width: 1001px) 29vw, (min-width: 641px) 25vw, 50vw'"
+                    :sizes="
+                        index % 4 === 1 || index % 4 === 2
+                            ? '(min-width: 1001px) 27vw, (min-width: 641px) 33vw, 65vw'
+                            : '(min-width: 1001px) 38vw, (min-width: 641px) 33vw, 65vw'
+                    "
+                    :capture-sizes="
+                        index % 4 === 1 || index % 4 === 2
+                            ? '(min-width: 1001px) 21vw, (min-width: 641px) 25vw, 50vw'
+                            : '(min-width: 1001px) 29vw, (min-width: 641px) 25vw, 50vw'
+                    "
                 />
             </li>
         </ul>
@@ -26,14 +30,7 @@
 </template>
 
 <script setup lang="ts">
-import type { WorkCard } from '@data/works';
-
 const { locale } = useLocale();
-const { resolveAppPath } = useAppPath();
 const copy = (ko: string, en: string) => (locale.value === 'ko' ? ko : en);
-const { data: selectedWorks } = await useAsyncData(
-    () => `featured-${locale.value}`,
-    () => $fetch<WorkCard[]>(resolveAppPath(`/content/${locale.value}/featured.json`)),
-    { default: () => [], deep: false },
-);
+const { data: selectedWorks } = await useFeaturedWorks();
 </script>

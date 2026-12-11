@@ -28,7 +28,11 @@ export function usePageMotion(root: Ref<HTMLElement | null>) {
                         const element = entry.target as HTMLElement;
                         observer.unobserve(element);
                         // Fast scrolling and keyboard navigation must never delay reading.
-                        if (useReducedEffects() || element.contains(document.activeElement) || entry.boundingClientRect.top < window.innerHeight * 0.5)
+                        if (
+                            useReducedEffects() ||
+                            element.contains(document.activeElement) ||
+                            entry.boundingClientRect.top < window.innerHeight * 0.5
+                        )
                             continue;
                         const distance = window.matchMedia('(max-width: 640px)').matches ? 8 : 12;
                         const original = element.style.getPropertyValue('transform');

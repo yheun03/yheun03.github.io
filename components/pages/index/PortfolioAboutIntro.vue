@@ -24,7 +24,6 @@
             <NuxtLink class="base-text-link" to="/about"
                 >{{ copy('경력 자세히 보기', 'More about my experience') }} <span aria-hidden="true">↗</span></NuxtLink
             >
-
         </div>
     </section>
 </template>

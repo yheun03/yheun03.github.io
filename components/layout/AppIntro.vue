@@ -71,21 +71,39 @@ onBeforeUnmount(() => {
 }
 
 @keyframes intro-logo-in {
-    from { opacity: 0; transform: translateY(10px); }
-    to { opacity: 1; transform: translateY(0); }
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 @keyframes intro-dot-bounce {
-    0%, 100% { transform: translateY(0); }
-    40% { transform: translateY(-90%); }
-    70% { transform: translateY(8%); }
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+    40% {
+        transform: translateY(-90%);
+    }
+    70% {
+        transform: translateY(8%);
+    }
 }
 
 @keyframes intro-release {
-    to { visibility: hidden; pointer-events: none; }
+    to {
+        visibility: hidden;
+        pointer-events: none;
+    }
 }
 
 @media (prefers-reduced-motion: reduce), (prefers-reduced-data: reduce) {
-    .app-intro { display: none !important; }
+    .app-intro {
+        display: none !important;
+    }
 }
 </style>

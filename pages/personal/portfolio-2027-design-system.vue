@@ -162,7 +162,7 @@ const copy = computed(() => locale.value === 'ko' ? {
     inverseTitle: '어두운 면에서도 같은 계층', inverseBody: '어바웃의 가치관과 이력의 주요 활동 영역은 밝은 제목, 보조 본문, 구분선의 반전 토큰을 함께 사용합니다.',
     performanceIntro: '다운로드를 기다리느라 글을 읽지 못하는 상황을 줄이는 것이 기준입니다. 실제 속도는 기기와 네트워크에 따라 달라집니다.',
     performanceRules: [['HTML부터 읽기', '정적 생성한 HTML에 제목과 본문을 포함해 JavaScript 실행 전에도 내용을 표시합니다.'], ['본문을 먼저 표시하는 폰트', '기본 문자 서브셋을 먼저 요청합니다. 늦게 도착한 웹폰트로 글자가 바뀌지 않게 하며, 저데이터 연결에서는 요청을 생략합니다. 견본은 이미지 대신 HTML과 CSS로 구성합니다.'], ['필요한 리소스만 요청', '링크의 자동 미리 가져오기를 끄고, 이미지는 반응형 크기와 지연 로딩을 사용합니다. 첫 화면의 우선 이미지만 먼저 요청합니다.'], ['저데이터 환경에서는 효과 축소', 'Save-Data, 느린 연결, 동작 줄이기 설정을 감지하면 장식 모션을 생략합니다. Network Information API가 없는 브라우저에서도 정적 HTML과 기기 폰트의 폴백은 그대로 적용됩니다.']],
-    applied: '같은 시스템이 적용된 페이지', pages: [['메인', '/'], ['어바웃', '/about/'], ['회사 프로젝트', '/projects/'], ['개인 프로젝트', '/personal/'], ['내 이력', '/journey/']],
+    applied: '같은 시스템이 적용된 페이지', pages: [['메인', '/'], ['어바웃', '/about/'], ['회사 프로젝트', '/projects/'], ['개인 프로젝트', '/personal/'], ['내 이력', '/journey/']] as const,
 } : {
     contents: 'Design system contents', sections: ['Typography with hierarchy', 'Color with purpose', 'Space and structure', 'Shared interface', 'Designed for limited data'],
     typeIntro: 'Size and line height establish a reading order. These live specimens use the same CSS variables as the portfolio pages.',
@@ -184,7 +184,7 @@ const copy = computed(() => locale.value === 'ko' ? {
     inverseTitle: 'The same hierarchy on dark surfaces', inverseBody: 'About and journey sections share inverse tokens for headings, supporting text and dividers.',
     performanceIntro: 'Content should remain readable while resources are loading. Actual speed depends on the device and connection.',
     performanceRules: [['Read HTML first', 'Prerendered HTML includes headings and body text before JavaScript executes.'], ['Show text before fonts arrive', 'The primary subset is preloaded. Late webfonts do not replace already visible text, and data-saving connections skip webfont requests. Live specimens use HTML and CSS instead of images.'], ['Request resources when needed', 'Automatic link prefetching is disabled. Responsive images load lazily, with priority reserved for initial viewport images.'], ['Reduce optional effects', 'Save-Data, slow connections and reduced-motion preferences disable decorative motion. Static HTML and device fonts also work without the Network Information API.']],
-    applied: 'Pages using this system', pages: [['Home', '/'], ['About', '/about/'], ['Company projects', '/projects/'], ['Personal projects', '/personal/'], ['Journey', '/journey/']],
+    applied: 'Pages using this system', pages: [['Home', '/'], ['About', '/about/'], ['Company projects', '/projects/'], ['Personal projects', '/personal/'], ['Journey', '/journey/']] as const,
 });
 const typeScale = computed(() => [
     { key: 'hero', label: 'Hero / H1', token: '--font-size-hero', sample: 'Aa' },

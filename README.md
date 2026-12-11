@@ -32,7 +32,7 @@ npm run dev
 
 ## 문서
 
-- [작업 지침](CLAUDE.md): 신규 Vue 프로젝트의 기준 구조와 계층별 개발 규칙
+- [작업 지침](CLAUDE.md): Nuxt 4, Node 26 이상과 TypeScript 기반의 개인 프로젝트 구조, 디자인과 빨간 점 로고 명세
 - [유지보수](docs/maintenance.md): 콘텐츠, 이미지, 검사와 운영 절차
 - [디자인 기준](docs/design-system.md): 토큰, 화면 구성과 반응형
 

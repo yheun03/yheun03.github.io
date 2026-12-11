@@ -30,6 +30,7 @@ const { locale } = useLocale();
 const { resolveAppPath } = useAppPath();
 const copy = (ko: string, en: string) => (locale.value === 'ko' ? ko : en);
 const companies = [
+    { id: 'sk-hynix', group: 'systems', name: 'SK하이닉스 SK hynix', file: 'sk-hynix.webp', project: 'sk-hynix-access' },
     { id: 'hanjinkal', group: 'web', name: '한진칼 HANJIN KAL', file: 'hanjinkal.svg', project: 'hanjinkal' },
     { id: 'spsamhwa', group: 'systems', name: 'SP SAMHWA', file: 'spsamhwa.svg', project: 'samhwa-eco-dashboard' },
     { id: 'orchem', group: 'systems', name: 'ORCHEM 오알켐', file: 'orchem.svg', project: 'orchem-mes' },
@@ -46,7 +47,7 @@ const companies = [
 const companyGroups = computed(() =>
     [
         { id: 'web', title: copy('기업 웹사이트', 'Corporate websites') },
-        { id: 'systems', title: copy('제조, 물류 시스템', 'Manufacturing & logistics') },
+        { id: 'systems', title: copy('업무 시스템', 'Business systems') },
         { id: 'collaboration', title: copy('사내 개발, 기술 협업', 'In-house development & collaboration') },
     ].map((group) => {
         const projects = new Map<string, typeof companies>();

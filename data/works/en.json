@@ -1,6 +1,58 @@
 {
   "career": [
     {
+      "id": "sk-hynix-access",
+      "category": "project",
+      "period": "2026.11",
+      "tech": [
+        "JSP",
+        "CSS"
+      ],
+      "pin": false,
+      "duration": "",
+      "captures": [
+        "/assets/images/projects/sk-hynix-access/captures/sk-hynix-login.webp"
+      ],
+      "languages": [
+        "JSP",
+        "CSS"
+      ],
+      "thumbnail": "/assets/images/projects/sk-hynix-access/captures/sk-hynix-login.webp",
+      "mockup": {
+        "desktop": "/assets/images/projects/sk-hynix-access/captures/sk-hynix-login.webp"
+      },
+      "captureDevices": {
+        "/assets/images/projects/sk-hynix-access/captures/sk-hynix-login.webp": "desktop"
+      },
+      "title": "SK hynix Access Change Management System",
+      "type": "Business system / Web publishing",
+      "role": "Login and main dashboard publishing",
+      "introduction": "Published the login and main dashboard screens for the SK hynix access change management system using JSP and CSS. Implemented the landing page design with accessibility and responsive layout support.",
+      "myWorks": [
+        "Published login and main dashboard screens using JSP and CSS",
+        "Implemented the supplied main landing page design",
+        "Applied accessibility and responsive layouts to the main landing page"
+      ],
+      "achievements": [
+        "Completed publishing for the login and main dashboard screens",
+        "Completed design implementation, accessibility and responsive support for the main landing page"
+      ],
+      "points": [
+        "Login and main dashboard publishing",
+        "JSP and CSS implementation",
+        "Accessibility and responsive layouts"
+      ],
+      "captureLabels": [
+        "Public login and self-service screen. The main dashboard requires authentication and is not included in this capture."
+      ],
+      "links": [
+        {
+          "label": "Visit website",
+          "href": "https://hidms.skhynix.com/im/profile/acc/summary/"
+        }
+      ]
+    },
+    {
       "id": "samhwa-eco-dashboard",
       "category": "project",
       "title": "Samhwa Paint Eco-factory Dashboard",

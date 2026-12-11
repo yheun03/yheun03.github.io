@@ -46,7 +46,7 @@
                     :aria-label="copy('조앤소프트 프레임워크 프로젝트 보기', 'Explore the Jonsoft framework project')"
                 >
                     <ProjectDeviceMockup
-                        src="/assets/images/projects/framework/captures/framework-dashboard.webp"
+                        src="/assets/images/projects/framework/captures/framework-dashboard_PC.webp"
                         :alt="copy('조앤소프트 프레임워크 실제 화면', 'Jonsoft framework interface')"
                         sizes="(min-width: 1001px) 38vw, (min-width: 641px) 74vw, 76vw"
                         capture-sizes="(min-width: 1001px) 29vw, (min-width: 641px) 57vw, 59vw"

@@ -198,6 +198,20 @@ for (const locale of ['ko', 'en']) {
             const record = JSON.parse(await readFile(join(directory, 'content', locale, 'works', variant, `${work.id}.json`), 'utf8'));
             assert.deepEqual(record, work, `${locale}/${work.id}: static record differs from source`);
             const images = new Set([...work.captures, ...Object.values(work.mockup ?? {}), work.thumbnail].filter(Boolean));
+            const deviceBySuffix = { PC: 'desktop', TB: 'tablet', MO: 'mobile' };
+            for (const src of work.captures) {
+                if (/placeholder/i.test(src)) continue;
+                const suffix = /_(PC|TB|MO)\.webp$/.exec(src)?.[1];
+                assert.ok(suffix, `${locale}/${work.id}: capture filename needs a PC, TB or MO suffix: ${src}`);
+                if (work.captureDevices?.[src]) {
+                    assert.equal(deviceBySuffix[suffix], work.captureDevices[src], `${locale}/${work.id}: filename and capture device differ`);
+                }
+            }
+            for (const [device, src] of Object.entries(work.mockup ?? {})) {
+                assert.ok(work.captures.includes(src), `${locale}/${work.id}: mockup references a missing capture`);
+                const suffix = /_(PC|TB|MO)\.webp$/.exec(src)?.[1];
+                assert.equal(deviceBySuffix[suffix], device, `${locale}/${work.id}: filename and mockup device differ`);
+            }
             for (const src of images) {
                 if (!src.startsWith('/assets/')) continue;
                 assert.ok((await stat(join(directory, src))).isFile(), `${locale}/${work.id}: missing project asset ${src}`);

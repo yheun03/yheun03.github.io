@@ -90,7 +90,7 @@
       "pin": true,
       "duration": "약 1개월",
       "captures": [
-        "/assets/images/projects/samhwa-eco-dashboard/image-01.webp"
+        "/assets/images/projects/samhwa-eco-dashboard/image-01_PC.webp"
       ],
       "languages": [
         "Vue",
@@ -143,12 +143,12 @@
       "pin": true,
       "duration": "진행 중 / 약 3개월~",
       "captures": [
-        "/assets/images/projects/orchem-mes/image-01.webp",
-        "/assets/images/projects/orchem-mes/image-02.webp",
-        "/assets/images/projects/orchem-mes/image-03.webp",
-        "/assets/images/projects/orchem-mes/image-04.webp",
-        "/assets/images/projects/orchem-mes/image-05.webp",
-        "/assets/images/projects/orchem-mes/image-06.webp"
+        "/assets/images/projects/orchem-mes/image-01_PC.webp",
+        "/assets/images/projects/orchem-mes/image-02_PC.webp",
+        "/assets/images/projects/orchem-mes/image-03_PC.webp",
+        "/assets/images/projects/orchem-mes/image-04_TB.webp",
+        "/assets/images/projects/orchem-mes/image-05_TB.webp",
+        "/assets/images/projects/orchem-mes/image-06_TB.webp"
       ],
       "languages": [
         "Vue 3",
@@ -158,8 +158,8 @@
         "AG Grid"
       ],
       "mockup": {
-        "desktop": "/assets/images/projects/orchem-mes/image-01.webp",
-        "tablet": "/assets/images/projects/orchem-mes/image-05.webp"
+        "desktop": "/assets/images/projects/orchem-mes/image-01_PC.webp",
+        "tablet": "/assets/images/projects/orchem-mes/image-05_TB.webp"
       }
     },
     {
@@ -201,11 +201,11 @@
       "pin": true,
       "duration": "약 6개월",
       "captures": [
-        "/assets/images/projects/hanjinkal/image-01.webp",
-        "/assets/images/projects/hanjinkal/image-02.webp",
-        "/assets/images/projects/hanjinkal/image-03.webp",
-        "/assets/images/projects/hanjinkal/image-04.webp",
-        "/assets/images/projects/hanjinkal/image-05.webp"
+        "/assets/images/projects/hanjinkal/image-01_PC.webp",
+        "/assets/images/projects/hanjinkal/image-02_PC.webp",
+        "/assets/images/projects/hanjinkal/image-03_PC.webp",
+        "/assets/images/projects/hanjinkal/image-04_PC.webp",
+        "/assets/images/projects/hanjinkal/image-05_PC.webp"
       ],
       "languages": [
         "HTML",
@@ -216,7 +216,7 @@
     {
       "id": "oms",
       "captureDevices": {
-        "/assets/images/projects/oms/image-04.webp": "mobile"
+        "/assets/images/projects/oms/image-04_MO.webp": "mobile"
       },
       "category": "project",
       "title": "깨끗한나라 OMS 리뉴얼",
@@ -248,29 +248,29 @@
       "pin": true,
       "duration": "약 8개월",
       "captures": [
-        "/assets/images/projects/oms/image-01.webp",
-        "/assets/images/projects/oms/image-02.webp",
-        "/assets/images/projects/oms/image-03.webp",
-        "/assets/images/projects/oms/image-04.webp",
-        "/assets/images/projects/oms/image-05.webp"
+        "/assets/images/projects/oms/image-01_PC.webp",
+        "/assets/images/projects/oms/image-02_PC.webp",
+        "/assets/images/projects/oms/image-03_PC.webp",
+        "/assets/images/projects/oms/image-04_MO.webp",
+        "/assets/images/projects/oms/image-05_MO.webp"
       ],
       "languages": [
         "Vue",
         "SCSS"
       ],
       "mockup": {
-        "desktop": "/assets/images/projects/oms/image-01.webp",
-        "mobile": "/assets/images/projects/oms/image-05.webp"
+        "desktop": "/assets/images/projects/oms/image-01_PC.webp",
+        "mobile": "/assets/images/projects/oms/image-05_MO.webp"
       }
     },
     {
       "id": "smart-factory-gov",
       "captureDevices": {
-        "/assets/images/projects/smart-factory-gov/image-01.webp": "desktop",
-        "/assets/images/projects/smart-factory-gov/image-02.webp": "desktop",
-        "/assets/images/projects/smart-factory-gov/image-03.webp": "desktop",
-        "/assets/images/projects/smart-factory-gov/image-04.webp": "mobile",
-        "/assets/images/projects/smart-factory-gov/image-05.webp": "mobile"
+        "/assets/images/projects/smart-factory-gov/image-01_PC.webp": "desktop",
+        "/assets/images/projects/smart-factory-gov/image-02_PC.webp": "desktop",
+        "/assets/images/projects/smart-factory-gov/image-03_PC.webp": "desktop",
+        "/assets/images/projects/smart-factory-gov/image-04_MO.webp": "mobile",
+        "/assets/images/projects/smart-factory-gov/image-05_MO.webp": "mobile"
       },
       "category": "project",
       "title": "스마트팩토리 정부 사업 프로젝트",
@@ -303,17 +303,21 @@
       "pin": false,
       "duration": "약 15개월",
       "captures": [
-        "/assets/images/projects/smart-factory-gov/image-01.webp",
-        "/assets/images/projects/smart-factory-gov/image-02.webp",
-        "/assets/images/projects/smart-factory-gov/image-03.webp",
-        "/assets/images/projects/smart-factory-gov/image-04.webp",
-        "/assets/images/projects/smart-factory-gov/image-05.webp"
+        "/assets/images/projects/smart-factory-gov/image-01_PC.webp",
+        "/assets/images/projects/smart-factory-gov/image-02_PC.webp",
+        "/assets/images/projects/smart-factory-gov/image-03_PC.webp",
+        "/assets/images/projects/smart-factory-gov/image-04_MO.webp",
+        "/assets/images/projects/smart-factory-gov/image-05_MO.webp"
       ],
       "languages": [
         "HTML",
         "CSS",
         "jQuery"
-      ]
+      ],
+      "mockup": {
+        "desktop": "/assets/images/projects/smart-factory-gov/image-01_PC.webp",
+        "mobile": "/assets/images/projects/smart-factory-gov/image-04_MO.webp"
+      }
     },
     {
       "id": "kwangjang-homepage",
@@ -427,8 +431,8 @@
       "pin": true,
       "duration": "진행 중",
       "captures": [
-        "/assets/images/projects/hanon/image-01.webp",
-        "/assets/images/projects/hanon/image-02.webp"
+        "/assets/images/projects/hanon/image-01_PC.webp",
+        "/assets/images/projects/hanon/image-02_PC.webp"
       ],
       "languages": [
         "C#",
@@ -522,11 +526,11 @@
       "pin": true,
       "duration": "진행 중",
       "captures": [
-        "/assets/images/projects/framework/captures/framework-dashboard.webp",
-        "/assets/images/projects/framework/captures/framework-work-orders.webp",
-        "/assets/images/projects/framework/captures/framework-buttons.webp",
-        "/assets/images/projects/framework/captures/framework-tablet.webp",
-        "/assets/images/projects/framework/captures/framework-mobile.webp"
+        "/assets/images/projects/framework/captures/framework-dashboard_PC.webp",
+        "/assets/images/projects/framework/captures/framework-work-orders_PC.webp",
+        "/assets/images/projects/framework/captures/framework-buttons_PC.webp",
+        "/assets/images/projects/framework/captures/framework_TB.webp",
+        "/assets/images/projects/framework/captures/framework_MO.webp"
       ],
       "languages": [
         "Nuxt 3",
@@ -544,7 +548,7 @@
           "href": "https://github.com/yheun03/framework"
         }
       ],
-      "thumbnail": "/assets/images/projects/framework/captures/framework-dashboard.webp",
+      "thumbnail": "/assets/images/projects/framework/captures/framework-dashboard_PC.webp",
       "captureLabels": [
         "경영 현황 대시보드",
         "작업지시 목록과 상태 표시",
@@ -553,9 +557,9 @@
         "모바일 경영 현황"
       ],
       "mockup": {
-        "tablet": "/assets/images/projects/framework/captures/framework-tablet.webp",
-        "mobile": "/assets/images/projects/framework/captures/framework-mobile.webp",
-        "desktop": "/assets/images/projects/framework/captures/framework-dashboard.webp"
+        "tablet": "/assets/images/projects/framework/captures/framework_TB.webp",
+        "mobile": "/assets/images/projects/framework/captures/framework_MO.webp",
+        "desktop": "/assets/images/projects/framework/captures/framework-dashboard_PC.webp"
       }
     },
     {
@@ -589,9 +593,9 @@
       "pin": false,
       "duration": "약 3개월",
       "captures": [
-        "/assets/images/projects/robo-tms/image-01.webp",
-        "/assets/images/projects/robo-tms/image-02.webp",
-        "/assets/images/projects/robo-tms/image-03.webp"
+        "/assets/images/projects/robo-tms/image-01_PC.webp",
+        "/assets/images/projects/robo-tms/image-02_PC.webp",
+        "/assets/images/projects/robo-tms/image-03_PC.webp"
       ],
       "languages": [
         "Vue",
@@ -629,8 +633,8 @@
       "pin": false,
       "duration": "약 9개월",
       "captures": [
-        "/assets/images/projects/robo-mes/image-01.webp",
-        "/assets/images/projects/robo-mes/image-02.webp"
+        "/assets/images/projects/robo-mes/image-01_PC.webp",
+        "/assets/images/projects/robo-mes/image-02_PC.webp"
       ],
       "languages": [
         "HTML",
@@ -677,10 +681,10 @@
       "pin": true,
       "duration": "약 3주",
       "captures": [
-        "/assets/images/projects/company-renewal/captures/company-renewal-desktop.webp",
-        "/assets/images/projects/company-renewal/captures/company-business.webp",
-        "/assets/images/projects/company-renewal/captures/company-renewal-tablet.webp",
-        "/assets/images/projects/company-renewal/captures/company-renewal-mobile.webp"
+        "/assets/images/projects/company-renewal/captures/company-renewal_PC.webp",
+        "/assets/images/projects/company-renewal/captures/company-business_PC.webp",
+        "/assets/images/projects/company-renewal/captures/company-renewal_TB.webp",
+        "/assets/images/projects/company-renewal/captures/company-renewal_MO.webp"
       ],
       "languages": [
         "HTML",
@@ -694,7 +698,7 @@
           "href": "https://jonsoft.co.kr/"
         }
       ],
-      "thumbnail": "/assets/images/projects/company-renewal/captures/company-renewal-desktop.webp",
+      "thumbnail": "/assets/images/projects/company-renewal/captures/company-renewal_PC.webp",
       "captureLabels": [
         "기업 홈페이지 홈",
         "사업영역과 솔루션 소개",
@@ -702,15 +706,15 @@
         "모바일 홈"
       ],
       "mockup": {
-        "desktop": "/assets/images/projects/company-renewal/captures/company-renewal-desktop.webp",
-        "tablet": "/assets/images/projects/company-renewal/captures/company-renewal-tablet.webp",
-        "mobile": "/assets/images/projects/company-renewal/captures/company-renewal-mobile.webp"
+        "desktop": "/assets/images/projects/company-renewal/captures/company-renewal_PC.webp",
+        "tablet": "/assets/images/projects/company-renewal/captures/company-renewal_TB.webp",
+        "mobile": "/assets/images/projects/company-renewal/captures/company-renewal_MO.webp"
       }
     },
     {
       "id": "kyungdongwon-cms",
       "captureDevices": {
-        "/assets/images/projects/kyungdongwon-cms/image-02.webp": "desktop"
+        "/assets/images/projects/kyungdongwon-cms/image-02_PC.webp": "desktop"
       },
       "category": "renewal",
       "title": "경동원 CMS 리뉴얼",
@@ -739,9 +743,9 @@
       "pin": false,
       "duration": "약 2주",
       "captures": [
-        "/assets/images/projects/kyungdongwon-cms/image-01.webp",
-        "/assets/images/projects/kyungdongwon-cms/image-02.webp",
-        "/assets/images/projects/kyungdongwon-cms/image-03.webp"
+        "/assets/images/projects/kyungdongwon-cms/image-01_PC.webp",
+        "/assets/images/projects/kyungdongwon-cms/image-02_PC.webp",
+        "/assets/images/projects/kyungdongwon-cms/image-03_PC.webp"
       ],
       "languages": [
         "XML",
@@ -777,8 +781,8 @@
       "pin": false,
       "duration": "약 1주",
       "captures": [
-        "/assets/images/projects/fems/image-01.webp",
-        "/assets/images/projects/fems/image-02.webp"
+        "/assets/images/projects/fems/image-01_PC.webp",
+        "/assets/images/projects/fems/image-02_PC.webp"
       ],
       "languages": [
         "HTML",
@@ -816,14 +820,18 @@
       "pin": false,
       "duration": "약 2개월",
       "captures": [
-        "/assets/images/projects/scm-daeyang-paper/image-01.webp",
-        "/assets/images/projects/scm-daeyang-paper/image-02.webp",
-        "/assets/images/projects/scm-daeyang-paper/image-03.webp"
+        "/assets/images/projects/scm-daeyang-paper/image-01_PC.webp",
+        "/assets/images/projects/scm-daeyang-paper/image-02_TB.webp",
+        "/assets/images/projects/scm-daeyang-paper/image-03_TB.webp"
       ],
       "languages": [
         "HTML",
         "SCSS"
-      ]
+      ],
+      "mockup": {
+        "desktop": "/assets/images/projects/scm-daeyang-paper/image-01_PC.webp",
+        "tablet": "/assets/images/projects/scm-daeyang-paper/image-03_TB.webp"
+      }
     },
     {
       "id": "scm-daeyang-board",
@@ -855,8 +863,8 @@
       "pin": false,
       "duration": "약 6개월",
       "captures": [
-        "/assets/images/projects/scm-daeyang-board/image-01.webp",
-        "/assets/images/projects/scm-daeyang-board/image-02.webp"
+        "/assets/images/projects/scm-daeyang-board/image-01_PC.webp",
+        "/assets/images/projects/scm-daeyang-board/image-02_PC.webp"
       ],
       "languages": [
         "HTML",
@@ -867,8 +875,8 @@
     {
       "id": "company-renewal-2022",
       "captureDevices": {
-        "/assets/images/projects/company-renewal-2022/image-01.webp": "desktop",
-        "/assets/images/projects/company-renewal-2022/image-02.webp": "mobile"
+        "/assets/images/projects/company-renewal-2022/image-01_PC.webp": "desktop",
+        "/assets/images/projects/company-renewal-2022/image-02_MO.webp": "mobile"
       },
       "category": "renewal",
       "title": "자사 홈페이지 리뉴얼 (2022)",
@@ -900,14 +908,18 @@
       "pin": false,
       "duration": "약 3개월",
       "captures": [
-        "/assets/images/projects/company-renewal-2022/image-01.webp",
-        "/assets/images/projects/company-renewal-2022/image-02.webp"
+        "/assets/images/projects/company-renewal-2022/image-01_PC.webp",
+        "/assets/images/projects/company-renewal-2022/image-02_MO.webp"
       ],
       "languages": [
         "HTML",
         "CSS",
         "jQuery"
-      ]
+      ],
+      "mockup": {
+        "desktop": "/assets/images/projects/company-renewal-2022/image-01_PC.webp",
+        "mobile": "/assets/images/projects/company-renewal-2022/image-02_MO.webp"
+      }
     },
     {
       "id": "incheon-university",
@@ -977,8 +989,8 @@
       "pin": false,
       "duration": "약 2개월",
       "captures": [
-        "/assets/images/projects/tos-renewal/image-03.webp",
-        "/assets/images/projects/tos-renewal/image-02.webp"
+        "/assets/images/projects/tos-renewal/image-03_PC.webp",
+        "/assets/images/projects/tos-renewal/image-02_PC.webp"
       ],
       "languages": [
         "HTML",
@@ -989,11 +1001,11 @@
     {
       "id": "toms",
       "captureDevices": {
-        "/assets/images/projects/toms/image-04.webp": "mobile",
-        "/assets/images/projects/toms/image-05.webp": "mobile",
-        "/assets/images/projects/toms/image-06.webp": "mobile",
-        "/assets/images/projects/toms/image-09.webp": "mobile",
-        "/assets/images/projects/toms/image-02.webp": "mobile"
+        "/assets/images/projects/toms/image-04_MO.webp": "mobile",
+        "/assets/images/projects/toms/image-05_MO.webp": "mobile",
+        "/assets/images/projects/toms/image-06_MO.webp": "mobile",
+        "/assets/images/projects/toms/image-09_MO.webp": "mobile",
+        "/assets/images/projects/toms/image-02_MO.webp": "mobile"
       },
       "category": "award",
       "title": "TOMS 서비스 구축",
@@ -1022,11 +1034,11 @@
       "pin": true,
       "duration": "약 3개월",
       "captures": [
-        "/assets/images/projects/toms/image-04.webp",
-        "/assets/images/projects/toms/image-05.webp",
-        "/assets/images/projects/toms/image-06.webp",
-        "/assets/images/projects/toms/image-09.webp",
-        "/assets/images/projects/toms/image-02.webp"
+        "/assets/images/projects/toms/image-04_MO.webp",
+        "/assets/images/projects/toms/image-05_MO.webp",
+        "/assets/images/projects/toms/image-06_MO.webp",
+        "/assets/images/projects/toms/image-09_MO.webp",
+        "/assets/images/projects/toms/image-02_MO.webp"
       ],
       "languages": [
         "HTML",
@@ -1063,7 +1075,7 @@
       "pin": true,
       "duration": "",
       "captures": [
-        "/assets/images/personal/portfolio-2027-design-system.webp"
+        "/assets/images/personal/portfolio-2027-design-system_PC.webp"
       ],
       "languages": [
         "Vue",
@@ -1113,11 +1125,11 @@
       "pin": true,
       "duration": "진행 중",
       "captures": [
-        "/assets/images/projects/packping/captures/packping-mobile.webp",
-        "/assets/images/projects/packping/captures/packping-completed-mobile.webp",
-        "/assets/images/projects/packping/captures/packping-place-mobile.webp"
+        "/assets/images/projects/packping/captures/packping_MO.webp",
+        "/assets/images/projects/packping/captures/packping-completed_MO.webp",
+        "/assets/images/projects/packping/captures/packping-place_MO.webp"
       ],
-      "thumbnail": "/assets/images/projects/packping/captures/packping-mobile.webp",
+      "thumbnail": "/assets/images/projects/packping/captures/packping_MO.webp",
       "languages": [
         "Flutter",
         "Dart",
@@ -1142,12 +1154,12 @@
         "장소 이름 등록과 위치 선택, 웹 앱 예시 화면"
       ],
       "mockup": {
-        "mobile": "/assets/images/projects/packping/captures/packping-mobile.webp"
+        "mobile": "/assets/images/projects/packping/captures/packping_MO.webp"
       },
       "captureDevices": {
-        "/assets/images/projects/packping/captures/packping-mobile.webp": "mobile",
-        "/assets/images/projects/packping/captures/packping-completed-mobile.webp": "mobile",
-        "/assets/images/projects/packping/captures/packping-place-mobile.webp": "mobile"
+        "/assets/images/projects/packping/captures/packping_MO.webp": "mobile",
+        "/assets/images/projects/packping/captures/packping-completed_MO.webp": "mobile",
+        "/assets/images/projects/packping/captures/packping-place_MO.webp": "mobile"
       }
     },
     {
@@ -1188,13 +1200,13 @@
       "pin": true,
       "duration": "약 2시간",
       "captures": [
-        "/assets/images/projects/flight-shade/captures/flight-shade-desktop.webp",
-        "/assets/images/projects/flight-shade/captures/flight-shade-tablet.webp",
-        "/assets/images/projects/flight-shade/captures/flight-shade-mobile.webp",
-        "/assets/images/projects/flight-shade/captures/flight-shade-settings-mobile.webp",
-        "/assets/images/projects/flight-shade/captures/flight-shade-share-mobile.webp"
+        "/assets/images/projects/flight-shade/captures/flight-shade_PC.webp",
+        "/assets/images/projects/flight-shade/captures/flight-shade_TB.webp",
+        "/assets/images/projects/flight-shade/captures/flight-shade_MO.webp",
+        "/assets/images/projects/flight-shade/captures/flight-shade-settings_MO.webp",
+        "/assets/images/projects/flight-shade/captures/flight-shade-share_MO.webp"
       ],
-      "thumbnail": "/assets/images/projects/flight-shade/captures/flight-shade-desktop.webp",
+      "thumbnail": "/assets/images/projects/flight-shade/captures/flight-shade_PC.webp",
       "languages": [
         "Vue 3",
         "JavaScript",
@@ -1219,9 +1231,9 @@
         "모바일 PNG 추천 카드와 결과 공유"
       ],
       "mockup": {
-        "desktop": "/assets/images/projects/flight-shade/captures/flight-shade-desktop.webp",
-        "tablet": "/assets/images/projects/flight-shade/captures/flight-shade-tablet.webp",
-        "mobile": "/assets/images/projects/flight-shade/captures/flight-shade-mobile.webp"
+        "desktop": "/assets/images/projects/flight-shade/captures/flight-shade_PC.webp",
+        "tablet": "/assets/images/projects/flight-shade/captures/flight-shade_TB.webp",
+        "mobile": "/assets/images/projects/flight-shade/captures/flight-shade_MO.webp"
       }
     },
     {
@@ -1263,11 +1275,11 @@
       "pin": true,
       "duration": "진행 중",
       "captures": [
-        "/assets/images/projects/planearby/captures/planearby-desktop.webp",
-        "/assets/images/projects/planearby/captures/planearby-tablet.webp",
-        "/assets/images/projects/planearby/captures/planearby-mobile.webp"
+        "/assets/images/projects/planearby/captures/planearby_PC.webp",
+        "/assets/images/projects/planearby/captures/planearby_TB.webp",
+        "/assets/images/projects/planearby/captures/planearby_MO.webp"
       ],
-      "thumbnail": "/assets/images/projects/planearby/captures/planearby-desktop.webp",
+      "thumbnail": "/assets/images/projects/planearby/captures/planearby_PC.webp",
       "languages": [
         "Vue 3",
         "JavaScript",
@@ -1290,9 +1302,9 @@
         "모바일 항공편 정보, 예시 데이터"
       ],
       "mockup": {
-        "desktop": "/assets/images/projects/planearby/captures/planearby-desktop.webp",
-        "tablet": "/assets/images/projects/planearby/captures/planearby-tablet.webp",
-        "mobile": "/assets/images/projects/planearby/captures/planearby-mobile.webp"
+        "desktop": "/assets/images/projects/planearby/captures/planearby_PC.webp",
+        "tablet": "/assets/images/projects/planearby/captures/planearby_TB.webp",
+        "mobile": "/assets/images/projects/planearby/captures/planearby_MO.webp"
       }
     },
     {
@@ -1336,13 +1348,13 @@
       "pin": true,
       "duration": "약 2개월",
       "captures": [
-        "/assets/images/projects/portfolio-2026/captures/portfolio-2026-desktop.webp",
-        "/assets/images/projects/portfolio-2026/captures/portfolio-2026-about.webp",
-        "/assets/images/projects/portfolio-2026/captures/portfolio-2026-projects.webp",
-        "/assets/images/projects/portfolio-2026/captures/portfolio-2026-tablet.webp",
-        "/assets/images/projects/portfolio-2026/captures/portfolio-2026-mobile.webp"
+        "/assets/images/projects/portfolio-2026/captures/portfolio-2026_PC.webp",
+        "/assets/images/projects/portfolio-2026/captures/portfolio-2026-about_PC.webp",
+        "/assets/images/projects/portfolio-2026/captures/portfolio-2026-projects_PC.webp",
+        "/assets/images/projects/portfolio-2026/captures/portfolio-2026_TB.webp",
+        "/assets/images/projects/portfolio-2026/captures/portfolio-2026_MO.webp"
       ],
-      "thumbnail": "/assets/images/projects/portfolio-2026/captures/portfolio-2026-desktop.webp",
+      "thumbnail": "/assets/images/projects/portfolio-2026/captures/portfolio-2026_PC.webp",
       "languages": [
         "HTML5",
         "SCSS",
@@ -1364,9 +1376,9 @@
         "모바일 홈"
       ],
       "mockup": {
-        "desktop": "/assets/images/projects/portfolio-2026/captures/portfolio-2026-desktop.webp",
-        "tablet": "/assets/images/projects/portfolio-2026/captures/portfolio-2026-tablet.webp",
-        "mobile": "/assets/images/projects/portfolio-2026/captures/portfolio-2026-mobile.webp"
+        "desktop": "/assets/images/projects/portfolio-2026/captures/portfolio-2026_PC.webp",
+        "tablet": "/assets/images/projects/portfolio-2026/captures/portfolio-2026_TB.webp",
+        "mobile": "/assets/images/projects/portfolio-2026/captures/portfolio-2026_MO.webp"
       }
     },
     {
@@ -1408,12 +1420,12 @@
       "pin": true,
       "duration": "2026.05~진행 중",
       "captures": [
-        "/assets/images/projects/singil-bmc/captures/singil-bmc-desktop.webp",
-        "/assets/images/projects/singil-bmc/captures/singil-bmc-records.webp",
-        "/assets/images/projects/singil-bmc/captures/singil-bmc-tablet.webp",
-        "/assets/images/projects/singil-bmc/captures/singil-bmc-mobile.webp"
+        "/assets/images/projects/singil-bmc/captures/singil-bmc_PC.webp",
+        "/assets/images/projects/singil-bmc/captures/singil-bmc-records_PC.webp",
+        "/assets/images/projects/singil-bmc/captures/singil-bmc_TB.webp",
+        "/assets/images/projects/singil-bmc/captures/singil-bmc_MO.webp"
       ],
-      "thumbnail": "/assets/images/projects/singil-bmc/captures/singil-bmc-desktop.webp",
+      "thumbnail": "/assets/images/projects/singil-bmc/captures/singil-bmc_PC.webp",
       "languages": [
         "Nuxt 3",
         "Vue 3",
@@ -1439,9 +1451,9 @@
         "모바일 홈"
       ],
       "mockup": {
-        "desktop": "/assets/images/projects/singil-bmc/captures/singil-bmc-desktop.webp",
-        "tablet": "/assets/images/projects/singil-bmc/captures/singil-bmc-tablet.webp",
-        "mobile": "/assets/images/projects/singil-bmc/captures/singil-bmc-mobile.webp"
+        "desktop": "/assets/images/projects/singil-bmc/captures/singil-bmc_PC.webp",
+        "tablet": "/assets/images/projects/singil-bmc/captures/singil-bmc_TB.webp",
+        "mobile": "/assets/images/projects/singil-bmc/captures/singil-bmc_MO.webp"
       }
     },
     {
@@ -1480,12 +1492,12 @@
       "pin": true,
       "duration": "",
       "captures": [
-        "/assets/images/projects/clone-flighty/captures/clone-flighty-desktop.webp",
-        "/assets/images/projects/clone-flighty/captures/clone-flighty-passport.webp",
-        "/assets/images/projects/clone-flighty/captures/clone-flighty-tablet.webp",
-        "/assets/images/projects/clone-flighty/captures/clone-flighty-mobile.webp"
+        "/assets/images/projects/clone-flighty/captures/clone-flighty_PC.webp",
+        "/assets/images/projects/clone-flighty/captures/clone-flighty-passport_PC.webp",
+        "/assets/images/projects/clone-flighty/captures/clone-flighty_TB.webp",
+        "/assets/images/projects/clone-flighty/captures/clone-flighty_MO.webp"
       ],
-      "thumbnail": "/assets/images/projects/clone-flighty/captures/clone-flighty-desktop.webp",
+      "thumbnail": "/assets/images/projects/clone-flighty/captures/clone-flighty_PC.webp",
       "languages": [
         "Vue 3",
         "JavaScript",
@@ -1511,16 +1523,16 @@
         "모바일 패스포트"
       ],
       "mockup": {
-        "desktop": "/assets/images/projects/clone-flighty/captures/clone-flighty-desktop.webp",
-        "tablet": "/assets/images/projects/clone-flighty/captures/clone-flighty-tablet.webp",
-        "mobile": "/assets/images/projects/clone-flighty/captures/clone-flighty-mobile.webp"
+        "desktop": "/assets/images/projects/clone-flighty/captures/clone-flighty_PC.webp",
+        "tablet": "/assets/images/projects/clone-flighty/captures/clone-flighty_TB.webp",
+        "mobile": "/assets/images/projects/clone-flighty/captures/clone-flighty_MO.webp"
       }
     },
     {
       "id": "clone-kakaotalk",
       "captureDevices": {
-        "/assets/images/projects/clone-kakaotalk/captures/clone-kakaotalk-chats.webp": "mobile",
-        "/assets/images/projects/clone-kakaotalk/captures/clone-kakaotalk-chat.webp": "mobile"
+        "/assets/images/projects/clone-kakaotalk/captures/clone-kakaotalk-chats_MO.webp": "mobile",
+        "/assets/images/projects/clone-kakaotalk/captures/clone-kakaotalk-chat_MO.webp": "mobile"
       },
       "category": "personal",
       "title": "카카오톡 클론",
@@ -1555,11 +1567,11 @@
       "pin": true,
       "duration": "약 8개월",
       "captures": [
-        "/assets/images/projects/clone-kakaotalk/captures/clone-kakaotalk-mobile.webp",
-        "/assets/images/projects/clone-kakaotalk/captures/clone-kakaotalk-chats.webp",
-        "/assets/images/projects/clone-kakaotalk/captures/clone-kakaotalk-chat.webp"
+        "/assets/images/projects/clone-kakaotalk/captures/clone-kakaotalk_MO.webp",
+        "/assets/images/projects/clone-kakaotalk/captures/clone-kakaotalk-chats_MO.webp",
+        "/assets/images/projects/clone-kakaotalk/captures/clone-kakaotalk-chat_MO.webp"
       ],
-      "thumbnail": "/assets/images/projects/clone-kakaotalk/captures/clone-kakaotalk-mobile.webp",
+      "thumbnail": "/assets/images/projects/clone-kakaotalk/captures/clone-kakaotalk_MO.webp",
       "languages": [
         "Vue 3",
         "Vue Router 4",
@@ -1583,7 +1595,7 @@
         "대화 화면과 입력 영역"
       ],
       "mockup": {
-        "mobile": "/assets/images/projects/clone-kakaotalk/captures/clone-kakaotalk-mobile.webp"
+        "mobile": "/assets/images/projects/clone-kakaotalk/captures/clone-kakaotalk_MO.webp"
       }
     },
     {
@@ -1617,11 +1629,11 @@
       "pin": true,
       "duration": "약 1개월",
       "captures": [
-        "/assets/images/projects/portfolio-2025/captures/portfolio-2025-desktop.webp",
-        "/assets/images/projects/portfolio-2025/captures/portfolio-2025-tablet.webp",
-        "/assets/images/projects/portfolio-2025/captures/portfolio-2025-mobile.webp"
+        "/assets/images/projects/portfolio-2025/captures/portfolio-2025_PC.webp",
+        "/assets/images/projects/portfolio-2025/captures/portfolio-2025_TB.webp",
+        "/assets/images/projects/portfolio-2025/captures/portfolio-2025_MO.webp"
       ],
-      "thumbnail": "/assets/images/projects/portfolio-2025/captures/portfolio-2025-desktop.webp",
+      "thumbnail": "/assets/images/projects/portfolio-2025/captures/portfolio-2025_PC.webp",
       "languages": [
         "HTML",
         "SCSS",
@@ -1640,15 +1652,15 @@
         "모바일 홈"
       ],
       "mockup": {
-        "desktop": "/assets/images/projects/portfolio-2025/captures/portfolio-2025-desktop.webp",
-        "tablet": "/assets/images/projects/portfolio-2025/captures/portfolio-2025-tablet.webp",
-        "mobile": "/assets/images/projects/portfolio-2025/captures/portfolio-2025-mobile.webp"
+        "desktop": "/assets/images/projects/portfolio-2025/captures/portfolio-2025_PC.webp",
+        "tablet": "/assets/images/projects/portfolio-2025/captures/portfolio-2025_TB.webp",
+        "mobile": "/assets/images/projects/portfolio-2025/captures/portfolio-2025_MO.webp"
       }
     },
     {
       "id": "matemate-capstone",
       "captureDevices": {
-        "/assets/images/projects/matemate-capstone/captures/matemate-form.webp": "mobile"
+        "/assets/images/projects/matemate-capstone/captures/matemate-form_MO.webp": "mobile"
       },
       "category": "personal",
       "title": "메이트메이트(MATEMATE) 룸메이트 매칭",
@@ -1682,10 +1694,10 @@
       "pin": false,
       "duration": "약 4주",
       "captures": [
-        "/assets/images/projects/matemate-capstone/captures/matemate-match.webp",
-        "/assets/images/projects/matemate-capstone/captures/matemate-form.webp"
+        "/assets/images/projects/matemate-capstone/captures/matemate-match_MO.webp",
+        "/assets/images/projects/matemate-capstone/captures/matemate-form_MO.webp"
       ],
-      "thumbnail": "/assets/images/projects/matemate-capstone/captures/matemate-match.webp",
+      "thumbnail": "/assets/images/projects/matemate-capstone/captures/matemate-match_MO.webp",
       "languages": [
         "HTML",
         "SCSS",
@@ -1708,14 +1720,14 @@
         "매칭 정보 입력 폼"
       ],
       "mockup": {
-        "mobile": "/assets/images/projects/matemate-capstone/captures/matemate-match.webp"
+        "mobile": "/assets/images/projects/matemate-capstone/captures/matemate-match_MO.webp"
       }
     },
     {
       "id": "gongting-blind-matching",
       "captureDevices": {
-        "/assets/images/projects/gongting-blind-matching/captures/gongting-profile.webp": "mobile",
-        "/assets/images/projects/gongting-blind-matching/captures/gongting-match.webp": "mobile"
+        "/assets/images/projects/gongting-blind-matching/captures/gongting-profile_MO.webp": "mobile",
+        "/assets/images/projects/gongting-blind-matching/captures/gongting-match_MO.webp": "mobile"
       },
       "category": "personal",
       "title": "공팅 블라인드 매칭 서비스",
@@ -1749,11 +1761,11 @@
       "pin": false,
       "duration": "구축 약 1주 / 운영 및 고도화 약 2개월",
       "captures": [
-        "/assets/images/projects/gongting-blind-matching/captures/gongting-result.webp",
-        "/assets/images/projects/gongting-blind-matching/captures/gongting-profile.webp",
-        "/assets/images/projects/gongting-blind-matching/captures/gongting-match.webp"
+        "/assets/images/projects/gongting-blind-matching/captures/gongting-result_MO.webp",
+        "/assets/images/projects/gongting-blind-matching/captures/gongting-profile_MO.webp",
+        "/assets/images/projects/gongting-blind-matching/captures/gongting-match_MO.webp"
       ],
-      "thumbnail": "/assets/images/projects/gongting-blind-matching/captures/gongting-result.webp",
+      "thumbnail": "/assets/images/projects/gongting-blind-matching/captures/gongting-result_MO.webp",
       "languages": [
         "HTML",
         "SCSS",
@@ -1771,7 +1783,7 @@
         }
       ],
       "mockup": {
-        "mobile": "/assets/images/projects/gongting-blind-matching/captures/gongting-result.webp"
+        "mobile": "/assets/images/projects/gongting-blind-matching/captures/gongting-result_MO.webp"
       },
       "captureLabels": [
         "매칭 결과와 프로필 카드",
@@ -1782,8 +1794,8 @@
     {
       "id": "jonsoft-homepage-2022-archive",
       "captureDevices": {
-        "/assets/images/projects/jonsoft-homepage-2022-archive/image-01.webp": "desktop",
-        "/assets/images/projects/jonsoft-homepage-2022-archive/image-02.webp": "mobile"
+        "/assets/images/projects/jonsoft-homepage-2022-archive/image-01_PC.webp": "desktop",
+        "/assets/images/projects/jonsoft-homepage-2022-archive/image-02_MO.webp": "mobile"
       },
       "category": "personal",
       "title": "조앤소프트 홈페이지 리뉴얼 아카이브",
@@ -1813,8 +1825,8 @@
       "pin": false,
       "duration": "약 2개월",
       "captures": [
-        "/assets/images/projects/jonsoft-homepage-2022-archive/image-01.webp",
-        "/assets/images/projects/jonsoft-homepage-2022-archive/image-02.webp"
+        "/assets/images/projects/jonsoft-homepage-2022-archive/image-01_PC.webp",
+        "/assets/images/projects/jonsoft-homepage-2022-archive/image-02_MO.webp"
       ],
       "thumbnail": "/assets/images/projects/archive-thumbnails/jonsoft-homepage-2022-archive-light-devices-4k.webp",
       "languages": [
@@ -1828,7 +1840,11 @@
           "label": "사이트 보기",
           "href": "http://jonsoft.co.kr/"
         }
-      ]
+      ],
+      "mockup": {
+        "desktop": "/assets/images/projects/jonsoft-homepage-2022-archive/image-01_PC.webp",
+        "mobile": "/assets/images/projects/jonsoft-homepage-2022-archive/image-02_MO.webp"
+      }
     }
   ]
 }

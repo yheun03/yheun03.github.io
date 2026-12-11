@@ -104,7 +104,7 @@ const isLandscape = (src: string) => {
 };
 const devices = computed(() => {
     // Image height cannot identify a device: desktop full-page captures can be tall.
-    const fallbackType: CaptureDevice = captureDeviceFromFilename(props.src) ?? (props.src.includes('tablet') ? 'tablet' : props.src.includes('mobile') ? 'mobile' : 'desktop');
+    const fallbackType: CaptureDevice = captureDeviceFromFilename(props.src) ?? 'desktop';
     // A per-image device overrides both the composition and aspect-ratio inference.
     const captures: { type: CaptureDevice; src: string }[] = props.device
         ? [{ type: props.device, src: props.src }]

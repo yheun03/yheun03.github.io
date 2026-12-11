@@ -61,11 +61,8 @@ async function card({ name, title, label, subtitle, source, illustration = false
         <text x="67" y="${section ? 500 : 550}" font-size="${section ? 20 : 16}" letter-spacing=".7" class="muted">YOUNGHWAN EUN / WEB PUBLISHER</text>
         <text x="67" y="583" font-size="21">yheun03.github.io</text>
     `), left: 0, top: 0 });
-    const composition = await sharp({ create: { width: 1200, height: 630, channels: 3, background: '#f5f5f5' } }).composite(layers).png().toBuffer();
-    // 메인과 같은 안전 여백을 적용하고, 글자와 캡처의 비율은 유지한다.
-    await sharp(composition)
-        .resize({ width: 1008 })
-        .extend({ left: 96, right: 96, top: 50, bottom: 51, background: '#f5f5f5' })
+    await sharp({ create: { width: 1200, height: 630, channels: 3, background: '#f5f5f5' } })
+        .composite(layers)
         .jpeg({ quality: 94, mozjpeg: true })
         .toFile(`${directory}/${name}.jpg`);
 }

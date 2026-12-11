@@ -23,13 +23,8 @@ const overlay = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="1200
     </g>
 </svg>`);
 
-const composition = await sharp({ create: { width: 1200, height: 630, channels: 3, background: '#f5f5f5' } })
+await sharp({ create: { width: 1200, height: 630, channels: 3, background: '#f5f5f5' } })
     .composite([{ input: illustration, left: 465, top: 94 }, { input: overlay, left: 0, top: 0 }])
-    .png().toBuffer();
-// 공유 카드에서 가장자리가 잘려도 핵심 내용이 남도록 바깥 여백을 둔다.
-await sharp(composition)
-    .resize({ width: 1008 })
-    .extend({ left: 96, right: 96, top: 50, bottom: 51, background: '#f5f5f5' })
     .jpeg({ quality: 94, mozjpeg: true })
     .toFile(`${directory}/home.jpg`);
 console.log('Generated home social preview at 1200 x 630 with Apple SD Gothic Neo.');

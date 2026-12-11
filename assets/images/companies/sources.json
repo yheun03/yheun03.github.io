@@ -46,5 +46,10 @@
     {
         "file": "i-on.webp",
         "source": "https://jonsoft.co.kr/assets/logos/partners/i-on-communications.webp"
+    },
+    {
+        "file": "sk-hynix.webp",
+        "source": "https://hidms.skhynix.com/im/assets/skhy/images/icons/ic-logo.png",
+        "note": "공개 로그인 화면의 공식 이미지에서 SK hynix 로고 영역만 추출"
     }
 ]

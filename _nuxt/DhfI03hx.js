@@ -1,0 +1,2 @@
+//# allFunctionsCalledOnLoad
+import{N as e,q as t}from"#entry";import{t as n}from"./B8Anb9VC.js";import{n as r}from"./BZ81A_uS.js";var i={};function a(r,i){return t(),e(n,{variant:`personal`})}var o=r(i,[[`render`,a]]);export{o as default};

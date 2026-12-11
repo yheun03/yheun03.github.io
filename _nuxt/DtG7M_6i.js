@@ -1,0 +1,2 @@
+//# allFunctionsCalledOnLoad
+var e={career:{titleKey:`gallery.careerTitle`,metaTitleKey:`gallery.careerMetaTitle`,metaDescriptionKey:`gallery.careerMetaDescription`,basePath:`/projects`,listLabelKey:`gallery.backToCareerList`},personal:{titleKey:`gallery.personalTitle`,metaTitleKey:`gallery.personalMetaTitle`,metaDescriptionKey:`gallery.personalMetaDescription`,basePath:`/personal`,listLabelKey:`gallery.backToPersonalList`}};export{e as t};

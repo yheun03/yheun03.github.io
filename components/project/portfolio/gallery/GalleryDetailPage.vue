@@ -44,7 +44,7 @@
                         v-else
                         :src="coverCapture"
                         :mockup="work.mockup"
-                        :device="work.captureDevices?.[coverCapture]"
+                        :device="work.mockup ? undefined : work.captureDevices?.[coverCapture]"
                         :alt="captureAlt(0)"
                         sizes="(min-width: 641px) 68vw, 80vw"
                         priority
@@ -253,7 +253,7 @@
 <script setup lang="ts">
 import type { CaptureDevice, WorkItem } from '@data/works';
 import { galleryVariantConfig, type GalleryArchiveVariant } from '~/constants/gallery';
-import { isPlaceholderCapture } from '~/utils/workCapture';
+import { captureDeviceFromFilename, isPlaceholderCapture } from '~/utils/workCapture';
 
 const props = defineProps<{
     variant: GalleryArchiveVariant;
@@ -347,6 +347,8 @@ const captureControls = [
 ];
 
 function deviceForCapture(src: string): CaptureDevice | undefined {
+    const filenameDevice = captureDeviceFromFilename(src);
+    if (filenameDevice) return filenameDevice;
     const device = props.work.captureDevices?.[src];
     if (device) return device;
     for (const type of ['desktop', 'tablet', 'mobile'] as const) {

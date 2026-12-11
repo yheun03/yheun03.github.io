@@ -16,7 +16,7 @@
                     :priority="priority"
                     :src="coverCapture"
                     :mockup="work.mockup"
-                    :device="work.captureDevices?.[coverCapture]"
+                    :device="work.mockup ? undefined : work.captureDevices?.[coverCapture]"
                     :alt="`${work.title} ${t('gallery.captures')}`"
                     :sizes="sizes"
                     :capture-sizes="captureSizes"

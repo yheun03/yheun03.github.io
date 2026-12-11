@@ -74,6 +74,7 @@
 
 <script setup lang="ts">
 import type { CaptureDevice, WorkMockup } from '@data/works';
+import { captureDeviceFromFilename } from '~/utils/workCapture';
 
 const props = withDefaults(
     defineProps<{
@@ -103,7 +104,7 @@ const isLandscape = (src: string) => {
 };
 const devices = computed(() => {
     // Image height cannot identify a device: desktop full-page captures can be tall.
-    const fallbackType: CaptureDevice = props.src.includes('tablet') ? 'tablet' : props.src.includes('mobile') ? 'mobile' : 'desktop';
+    const fallbackType: CaptureDevice = captureDeviceFromFilename(props.src) ?? (props.src.includes('tablet') ? 'tablet' : props.src.includes('mobile') ? 'mobile' : 'desktop');
     // A per-image device overrides both the composition and aspect-ratio inference.
     const captures: { type: CaptureDevice; src: string }[] = props.device
         ? [{ type: props.device, src: props.src }]
@@ -115,10 +116,11 @@ const devices = computed(() => {
           : [{ type: fallbackType, src: props.src }];
 
     return captures.map((device) => {
+        const type = captureDeviceFromFilename(device.src) ?? device.type;
         let frameFile = 'macbook.webp';
-        if (device.type === 'mobile') frameFile = 'iphone.webp';
-        if (device.type === 'tablet') frameFile = isLandscape(device.src) ? 'ipad-landscape.webp' : 'ipad-portrait.webp';
-        return { ...device, frame: `/assets/images/devices/${frameFile}` };
+        if (type === 'mobile') frameFile = 'iphone.webp';
+        if (type === 'tablet') frameFile = isLandscape(device.src) ? 'ipad-landscape.webp' : 'ipad-portrait.webp';
+        return { ...device, type, frame: `/assets/images/devices/${frameFile}` };
     });
 });
 </script>

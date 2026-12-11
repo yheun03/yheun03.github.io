@@ -6,15 +6,15 @@
         </p>
         <a class="portfolio-footer__email base-text-link" :href="`mailto:${contacts.email}`">{{ contacts.email }}</a>
         <div class="portfolio-footer__links" data-reveal>
-            <BaseLink class="base-text-link" :href="contacts.github" external>GitHub <span aria-hidden="true">↗</span></BaseLink>
-            <BaseLink class="base-text-link" :href="contacts.resume" external
-                >{{ locale === 'ko' ? '이력서' : 'Résumé' }} <span aria-hidden="true">↗</span></BaseLink
+            <AppLink class="base-text-link" :href="contacts.github" external>GitHub <span aria-hidden="true">↗</span></AppLink>
+            <AppLink class="base-text-link" :href="contacts.resume" external
+                >{{ locale === 'ko' ? '이력서' : 'Résumé' }} <span aria-hidden="true">↗</span></AppLink
             >
         </div>
         <div class="portfolio-footer__bottom">
-            <BaseLink class="portfolio-footer__brand" href="/" :aria-label="t('a11y.portfolioHome')">
+            <AppLink class="portfolio-footer__brand" href="/" :aria-label="t('a11y.portfolioHome')">
                 <img draggable="false" :src="resolveAppPath('/assets/icons/logo-eun.svg')" width="120" height="49" alt="" />
-            </BaseLink>
+            </AppLink>
             <p>{{ t('footer.copyright') }}</p>
             <nav :aria-label="t('footer.navLabel')">
                 <NuxtLink class="base-text-link" to="/projects">{{ t('footer.careerLink') }}</NuxtLink>

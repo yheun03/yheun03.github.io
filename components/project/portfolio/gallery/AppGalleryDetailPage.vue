@@ -28,7 +28,7 @@
                     <p class="gallery-detail__intro">{{ work.introduction }}</p>
                     <!-- links는 주요 행동을 첫 항목에 두고 나머지는 보조 행동으로 표시한다. -->
                     <p v-if="work.links?.length" class="gallery-detail__links">
-                        <BaseButton
+                        <AppButton
                             v-for="(link, linkIndex) in work.links"
                             :key="link.href"
                             :label="projectLinkLabel(link)"
@@ -39,8 +39,8 @@
                     </p>
                 </div>
                 <figure class="gallery-detail__cover" data-reveal :class="{ 'gallery-detail__cover--empty': isPlaceholderCapture(coverCapture) }">
-                    <GalleryEmptyCapture v-if="isPlaceholderCapture(coverCapture)" :description="work.captureNotice" />
-                    <ProjectDeviceMockup
+                    <AppGalleryEmptyCapture v-if="isPlaceholderCapture(coverCapture)" :description="work.captureNotice" />
+                    <AppProjectDeviceMockup
                         v-else
                         :src="coverCapture"
                         :mockup="work.mockup"
@@ -78,7 +78,7 @@
                 <header class="gallery-detail__section-intro">
                     <h2 :id="techTitleId">{{ t('gallery.technologies') }}</h2>
                 </header>
-                <BaseChipList :items="work.tech" :aria-label="t('gallery.technologies')" />
+                <AppChipList :items="work.tech" :aria-label="t('gallery.technologies')" />
             </section>
 
             <section class="gallery-detail__story" :aria-labelledby="capturesTitleId">
@@ -86,7 +86,7 @@
                     <h2 :id="capturesTitleId">{{ t('gallery.captures') }}</h2>
                     <div v-if="galleryCaptures.length > 1" class="gallery-detail__capture-controls">
                         <span aria-hidden="true">{{ activeCaptureIndex + 1 }} / {{ galleryCaptures.length }}</span>
-                        <BaseButton
+                        <AppButton
                             v-for="control in captureControls"
                             :key="control.step"
                             variant="ghost"
@@ -108,20 +108,20 @@
                             >
                                 <path :d="control.path" />
                             </svg>
-                        </BaseButton>
+                        </AppButton>
                     </div>
                 </header>
 
                 <div v-if="!isPlaceholderCapture(activeCapture)" class="gallery-detail__viewer-toolbar">
                     <div class="gallery-detail__viewer-modes" role="group" :aria-label="t('gallery.captureViewMode')">
-                        <BaseButton
+                        <AppButton
                             variant="ghost"
                             :label="t('gallery.mockupView')"
                             :aria-pressed="captureView === 'mockup'"
                             :aria-controls="capturePreviewId"
                             @click="selectCaptureView('mockup')"
                         />
-                        <BaseButton
+                        <AppButton
                             variant="ghost"
                             :label="t('gallery.largeView')"
                             :aria-pressed="captureView === 'image'"
@@ -129,9 +129,9 @@
                             @click="selectCaptureView('image')"
                         />
                     </div>
-                    <BaseLink class="base-text-link" :href="activeCapture" :aria-label="t('gallery.openOriginalLabel')" external>
+                    <AppLink class="base-text-link" :href="activeCapture" :aria-label="t('gallery.openOriginalLabel')" external>
                         {{ t('gallery.openOriginal') }} <span aria-hidden="true">↗</span>
-                    </BaseLink>
+                    </AppLink>
                     <p class="gallery-detail__viewer-hint">
                         {{ t(captureView === 'mockup' ? 'gallery.mockupScrollHint' : 'gallery.largeScrollHint') }}
                     </p>
@@ -153,8 +153,8 @@
                         :role="canScrollImage ? 'region' : undefined"
                         :aria-label="canScrollImage ? t('gallery.captureScrollRegion') : undefined"
                     >
-                        <GalleryEmptyCapture v-if="isPlaceholderCapture(activeCapture)" :description="work.captureNotice" />
-                        <BaseMediaImage
+                        <AppGalleryEmptyCapture v-if="isPlaceholderCapture(activeCapture)" :description="work.captureNotice" />
+                        <AppMediaImage
                             v-else-if="captureView === 'image'"
                             class="gallery-detail__capture-image"
                             :responsive="false"
@@ -164,7 +164,7 @@
                             :eager="captureRequested"
                             sizes="90vw"
                         />
-                        <ProjectDeviceMockup
+                        <AppProjectDeviceMockup
                             v-else
                             :key="activeCapture"
                             :src="activeCapture"
@@ -198,7 +198,7 @@
                             :aria-controls="capturePreviewId"
                             @click="selectCapture(index)"
                         >
-                            <BaseMediaImage v-if="!isPlaceholderCapture(capture)" :src="resolveAppPath(capture)" alt="" thumbnail />
+                            <AppMediaImage v-if="!isPlaceholderCapture(capture)" :src="resolveAppPath(capture)" alt="" thumbnail />
                             <span class="gallery-detail__thumbnail-index" aria-hidden="true">{{ String(index + 1).padStart(2, '0') }}</span>
                         </button>
                     </li>
@@ -227,7 +227,7 @@
                         </svg>
                     </NuxtLink>
                 </nav>
-                <BaseLink :href="config.basePath" class="gallery-detail__return-link base-text-link">
+                <AppLink :href="config.basePath" class="gallery-detail__return-link base-text-link">
                     <svg
                         width="16"
                         height="16"
@@ -244,7 +244,7 @@
                         <path d="M19 12H5" />
                     </svg>
                     {{ t(detailEndCtaKey) }}
-                </BaseLink>
+                </AppLink>
             </footer>
         </article>
     </AppLayout>

@@ -1,7 +1,7 @@
 <template>
     <AppLayout>
         <article class="design-system" aria-labelledby="design-system-title">
-            <BaseLink class="base-text-link" href="/personal/">← {{ t('gallery.backToPersonalList') }}</BaseLink>
+            <AppLink class="base-text-link" href="/personal/">← {{ t('gallery.backToPersonalList') }}</AppLink>
             <header class="page-heading">
                 <div>
                     <h1 id="design-system-title">{{ work!.title }}</h1>
@@ -76,18 +76,18 @@
                         <div>
                             <h3>{{ copy.ctaExample }}</h3>
                             <div class="design-system__actions">
-                                <BaseButton href="/projects/" :label="copy.primary" />
-                                <BaseButton href="/about/" :label="copy.secondary" variant="ghost" />
+                                <AppButton href="/projects/" :label="copy.primary" />
+                                <AppButton href="/about/" :label="copy.secondary" variant="ghost" />
                             </div>
                         </div>
                         <div>
                             <h3>{{ copy.linkExample }}</h3>
-                            <BaseLink class="base-text-link" href="/journey/">{{ copy.textLink }} <span aria-hidden="true">↗</span></BaseLink>
+                            <AppLink class="base-text-link" href="/journey/">{{ copy.textLink }} <span aria-hidden="true">↗</span></AppLink>
                         </div>
                         <div>
                             <h3>{{ copy.controlExample }}</h3>
                             <div class="design-system__actions" role="group" :aria-label="copy.controlExample">
-                                <BaseButton
+                                <AppButton
                                     v-for="(label, index) in copy.controlOptions"
                                     :key="index"
                                     :label="label"
@@ -100,7 +100,7 @@
                         </div>
                         <div>
                             <h3>{{ copy.chipExample }}</h3>
-                            <BaseChipList :items="['Vue 3', 'SCSS', 'HTML']" />
+                            <AppChipList :items="['Vue 3', 'SCSS', 'HTML']" />
                         </div>
                     </div>
                     <p class="design-system__note">{{ copy.uiNote }}</p>
@@ -126,7 +126,7 @@
             <footer class="design-system__footer">
                 <p>{{ copy.applied }}</p>
                 <div class="design-system__actions">
-                    <BaseLink v-for="link in copy.pages" :key="link[0]" class="base-text-link" :href="link[1]">{{ link[0] }} ↗</BaseLink>
+                    <AppLink v-for="link in copy.pages" :key="link[0]" class="base-text-link" :href="link[1]">{{ link[0] }} ↗</AppLink>
                 </div>
             </footer>
         </article>

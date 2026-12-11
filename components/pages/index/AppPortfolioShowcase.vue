@@ -5,7 +5,7 @@
         </div>
         <ul class="home-works__grid" role="list">
             <li v-for="(work, index) in selectedWorks" :key="work.id" class="home-works__item">
-                <ProjectGalleryCard
+                <AppProjectGalleryCard
                     :work="work"
                     :to="`/projects/${work.id}`"
                     heading-tag="h3"

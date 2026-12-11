@@ -2,7 +2,7 @@
     <button v-if="!linkTarget" v-bind="$attrs" type="button" class="base-button" :class="`base-button--${variant}`" :aria-label="ariaLabel || label">
         <slot>{{ label }}</slot>
     </button>
-    <BaseLink
+    <AppLink
         v-else
         v-bind="$attrs"
         class="base-button"
@@ -14,7 +14,7 @@
         :aria-label="ariaLabel || label"
     >
         <slot>{{ label }}</slot>
-    </BaseLink>
+    </AppLink>
 </template>
 
 <script setup lang="ts">

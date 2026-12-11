@@ -10,9 +10,9 @@
         @pointercancel="resetTilt"
     >
         <div class="gallery-card__stage" :class="{ 'gallery-card__stage--empty': isPlaceholderCover }">
-            <GalleryEmptyCapture v-if="isPlaceholderCover" :description="work.captureNotice" />
+            <AppGalleryEmptyCapture v-if="isPlaceholderCover" :description="work.captureNotice" />
             <div v-else class="gallery-card__motion">
-                <ProjectDeviceMockup
+                <AppProjectDeviceMockup
                     :priority="priority"
                     :src="coverCapture"
                     :mockup="work.mockup"

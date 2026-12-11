@@ -3,7 +3,7 @@
         <div class="home-about__heading" data-reveal>
             <h2 id="about-title" class="home-title">About</h2>
             <figure class="home-about__image">
-                <BaseMediaImage :src="resolveAppPath('/assets/images/capabilities/publishing.webp')" alt="" sizes="(min-width: 641px) 32vw, 90vw" />
+                <AppMediaImage :src="resolveAppPath('/assets/images/capabilities/publishing.webp')" alt="" sizes="(min-width: 641px) 32vw, 90vw" />
             </figure>
         </div>
         <div class="home-about__content" data-reveal>

@@ -8,7 +8,7 @@
                 <h2>{{ t('aboutMe.titleLine1') }}<br />{{ t('aboutMe.titleLine2') }}</h2>
                 <div>
                     <p>{{ t('aboutMe.roleAnswer') }}</p>
-                    <BaseLink class="base-text-link" href="/projects">{{ t('aboutMe.viewWorks') }} <span aria-hidden="true">↗</span></BaseLink>
+                    <AppLink class="base-text-link" href="/projects">{{ t('aboutMe.viewWorks') }} <span aria-hidden="true">↗</span></AppLink>
                 </div>
             </section>
             <section class="about-page__mindset" data-reveal>

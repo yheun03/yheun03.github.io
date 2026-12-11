@@ -1,5 +1,5 @@
 <template>
-    <GalleryDetailPage variant="career" :work="work!" />
+    <AppGalleryDetailPage variant="career" :work="work!" />
 </template>
 
 <script setup lang="ts">

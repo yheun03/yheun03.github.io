@@ -1,20 +1,20 @@
 <template>
     <header ref="headerRoot" class="app-header">
-        <BaseLink class="app-header__brand" href="/" :aria-label="t('a11y.portfolioHome')"
+        <AppLink class="app-header__brand" href="/" :aria-label="t('a11y.portfolioHome')"
             ><img draggable="false" :src="resolveAppPath('/assets/icons/logo-eun.svg')" width="120" height="49" alt=""
-        /></BaseLink>
+        /></AppLink>
         <nav class="app-header__links" :aria-label="t('a11y.primaryNavigation')">
-            <BaseLink
+            <AppLink
                 v-for="link in links"
                 :key="link.href"
                 class="base-text-link"
                 :href="link.href"
                 :aria-current="currentPath === link.href ? 'page' : currentPath.startsWith(`${link.href}/`) ? 'location' : undefined"
-                >{{ link.label }}</BaseLink
+                >{{ link.label }}</AppLink
             >
         </nav>
         <div class="app-header__utilities">
-            <BaseLink class="app-header__contact base-text-link" href="#contact">Contact <span aria-hidden="true">↗</span></BaseLink>
+            <AppLink class="app-header__contact base-text-link" href="#contact">Contact <span aria-hidden="true">↗</span></AppLink>
             <div class="app-header__language" role="group" aria-label="Language">
                 <button
                     type="button"

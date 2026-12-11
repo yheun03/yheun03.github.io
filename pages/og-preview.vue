@@ -9,17 +9,17 @@
             </header>
 
             <nav class="og-preview__nav" aria-label="OG 이미지 분류">
-                <BaseLink v-for="section in sections" :key="section.id" class="base-text-link" :href="`#${section.id}`">
+                <AppLink v-for="section in sections" :key="section.id" class="base-text-link" :href="`#${section.id}`">
                     {{ section.title }} ({{ section.items.length }})
-                </BaseLink>
+                </AppLink>
             </nav>
 
             <section v-for="section in sections" :id="section.id" :key="section.id" class="og-preview__section" :aria-labelledby="`${section.id}-title`">
                 <h2 :id="`${section.id}-title`">{{ section.title }} <span>{{ section.items.length }}</span></h2>
                 <ul class="og-preview__grid" role="list">
                     <li v-for="item in section.items" :key="item.name" class="og-preview__card">
-                        <BaseLink class="og-preview__image-link" :href="`/assets/images/common/og/${item.name}.jpg`" target="_blank">
-                            <BaseMediaImage
+                        <AppLink class="og-preview__image-link" :href="`/assets/images/common/og/${item.name}.jpg`" target="_blank">
+                            <AppMediaImage
                                 :src="resolveAppPath(`/assets/images/common/og/${item.name}.jpg`)"
                                 :alt="`${item.title} OG 이미지, 원본 새 창으로 보기`"
                                 :width="1200"
@@ -27,13 +27,13 @@
                                 :responsive="false"
                                 :eager="section.id === 'og-main'"
                             />
-                        </BaseLink>
+                        </AppLink>
                         <div class="og-preview__caption">
                             <h3>{{ item.title }}</h3>
                             <p>{{ item.name }}.jpg</p>
                             <div class="og-preview__links">
-                                <BaseLink class="base-text-link" :href="item.path">페이지 보기 ↗</BaseLink>
-                                <BaseLink class="base-text-link" :href="`/assets/images/common/og/${item.name}.jpg`" target="_blank">원본 보기 ↗</BaseLink>
+                                <AppLink class="base-text-link" :href="item.path">페이지 보기 ↗</AppLink>
+                                <AppLink class="base-text-link" :href="`/assets/images/common/og/${item.name}.jpg`" target="_blank">원본 보기 ↗</AppLink>
                             </div>
                         </div>
                     </li>

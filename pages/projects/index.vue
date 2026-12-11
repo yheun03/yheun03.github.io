@@ -1,3 +1,3 @@
 <template>
-    <GalleryArchivePage variant="career" />
+    <AppGalleryArchivePage variant="career" />
 </template>

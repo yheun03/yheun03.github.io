@@ -1,11 +1,11 @@
 <template>
     <AppLayout home>
-        <PortfolioHero />
-        <PortfolioAboutIntro />
-        <PortfolioProof />
-        <PortfolioShowcase />
-        <PortfolioToolbox />
-        <PortfolioHow />
+        <AppPortfolioHero />
+        <AppPortfolioAboutIntro />
+        <AppPortfolioProof />
+        <AppPortfolioShowcase />
+        <AppPortfolioToolbox />
+        <AppPortfolioHow />
     </AppLayout>
 </template>
 

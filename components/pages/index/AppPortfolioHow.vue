@@ -3,7 +3,7 @@
         <h2 id="process-title" class="home-title" data-reveal>How I work</h2>
         <ol class="home-process__grid" data-reveal role="list">
             <li v-for="(item, index) in principles" :key="item.title" class="home-process__step">
-                <BaseIndexLabel class="home-process__index" aria-hidden="true">[0{{ index + 1 }}]</BaseIndexLabel>
+                <AppIndexLabel class="home-process__index" aria-hidden="true">[0{{ index + 1 }}]</AppIndexLabel>
                 <h3>{{ item.title }}</h3>
                 <p>{{ item.description }}</p>
             </li>

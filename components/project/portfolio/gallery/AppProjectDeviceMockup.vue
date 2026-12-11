@@ -47,7 +47,7 @@
                     :role="scrollable ? 'region' : undefined"
                     :aria-label="scrollable ? t('gallery.captureScrollRegion') : undefined"
                 >
-                    <BaseMediaImage
+                    <AppMediaImage
                         :draggable="false"
                         :src="resolveAppPath(device.src)"
                         :alt="devices.length > 1 ? `${alt} (${deviceLabels[device.type]})` : alt"
@@ -59,7 +59,7 @@
                     />
                 </div>
             </div>
-            <BaseMediaImage
+            <AppMediaImage
                 class="project-mockup__frame"
                 :src="resolveAppPath(device.frame)"
                 alt=""

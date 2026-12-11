@@ -7,7 +7,7 @@
                 </h1>
             </header>
             <div class="gallery-page__toolbar" data-reveal role="group" :aria-label="toolbarAriaLabel">
-                <GalleryMultiFilter
+                <AppGalleryMultiFilter
                     v-if="filterOptions.length"
                     :selected="filterModes"
                     :options="filterOptions"
@@ -46,7 +46,7 @@
             </div>
             <ul v-if="filteredWorks.length" :id="resultsId" class="gallery-page__grid" role="list">
                 <li v-for="(work, index) in filteredWorks" :key="work.id" class="gallery-page__item">
-                    <ProjectGalleryCard :priority="index === 0" :work="work" :to="`${basePath}/${work.id}`" />
+                    <AppProjectGalleryCard :priority="index === 0" :work="work" :to="`${basePath}/${work.id}`" />
                 </li>
             </ul>
             <p v-else :id="resultsId" class="gallery-page__empty">{{ t('gallery.noResults') }}</p>

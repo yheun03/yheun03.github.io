@@ -5,7 +5,7 @@
         </div>
         <div ref="showcase" class="home-approach__showcase" :class="{ 'home-approach__showcase--interactive': interactive }" data-reveal>
             <div ref="preview" class="home-approach__preview" :class="[`home-approach__preview--${activeImage.shape}`, { 'is-ready': previewReady }]">
-                <BaseMediaImage
+                <AppMediaImage
                     v-for="image in previewImages"
                     :key="image.src"
                     :src="resolveAppPath(image.src)"
@@ -33,7 +33,7 @@
                     :class="{ 'home-approach__item--active': interactive && activeApproach === index }"
                     @pointerenter="previewApproach($event, index)"
                 >
-                    <BaseMediaImage
+                    <AppMediaImage
                         class="home-approach__image"
                         :src="resolveAppPath(item.src)"
                         :alt="copy(item.altKo, item.altEn)"

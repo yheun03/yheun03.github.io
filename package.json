@@ -13,7 +13,7 @@
     ],
     "scripts": {
         "clean": "rm -rf .nuxt .nuxt-build .output .nitro node_modules/.vite node_modules/.cache",
-        "dev": "nuxt dev --host 0.0.0.0",
+        "dev": "nuxt dev --host localhost",
         "generate": "npm run prepare:assets && nuxt prepare --envName development && nuxt generate",
         "postgenerate": "node scripts/generate-legacy-redirects.mjs",
         "deploy": "ANALYTICS_ENABLED=true npm run generate && npm run check:site -- --analytics && gh-pages -d .output/public -b gh-pages --nojekyll",

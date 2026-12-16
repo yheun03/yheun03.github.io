@@ -248,6 +248,12 @@ const devices = computed(() => {
             top: 6.1715%;
             border-top-left-radius: 0;
             border-top-right-radius: 0;
+            /* 스크롤바가 화면 너비를 차지해 오른쪽에 검은 여백이 생기지 않도록 한다. */
+            scrollbar-width: none;
+
+            &::-webkit-scrollbar {
+                display: none;
+            }
         }
     }
 

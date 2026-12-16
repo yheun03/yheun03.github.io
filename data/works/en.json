@@ -1049,6 +1049,73 @@
   ],
   "personal": [
     {
+      "id": "flight-scheduler",
+      "category": "personal",
+      "period": "2026.12",
+      "tech": [
+        "Nuxt 4",
+        "Vue 3",
+        "TypeScript",
+        "SCSS",
+        "html-to-image"
+      ],
+      "pin": true,
+      "duration": "",
+      "captures": [
+        "/assets/images/projects/flight-scheduler/captures/flight-scheduler_PC.webp",
+        "/assets/images/projects/flight-scheduler/captures/flight-scheduler_TB.webp",
+        "/assets/images/projects/flight-scheduler/captures/flight-scheduler_MO.webp"
+      ],
+      "thumbnail": "/assets/images/projects/flight-scheduler/captures/flight-scheduler_PC.webp",
+      "languages": [
+        "Vue 3",
+        "TypeScript",
+        "SCSS",
+        "HTML"
+      ],
+      "mockup": {
+        "desktop": "/assets/images/projects/flight-scheduler/captures/flight-scheduler_PC.webp",
+        "tablet": "/assets/images/projects/flight-scheduler/captures/flight-scheduler_TB.webp",
+        "mobile": "/assets/images/projects/flight-scheduler/captures/flight-scheduler_MO.webp"
+      },
+      "title": "Flight Scheduler / Airline Scheduling Puzzle",
+      "type": "Personal / Nuxt airline operations puzzle",
+      "role": "Planning / UI publishing / Frontend development",
+      "introduction": "An airline operations puzzle for assigning Air Premia and Parata Air weekly flights to aircraft and checking airport connections, turnaround times and operating scores. Built with Nuxt 4, Vue 3, TypeScript and SCSS, it combines a weekly timeline with flight cards and runs assignments and validation in the browser without a server or API key.",
+      "myWorks": [
+        "Built a weekly timeline, flight cards, aircraft assignments and flight number and airport search",
+        "Validated overlapping flights, airport connections and turnaround times with automatic and manual ferry planning",
+        "Visualized assignment progress, conflicts, aircraft workload and game costs through scores and result cards",
+        "Implemented local save and load, CSV import and export, undo and redo",
+        "Generated result PNGs with html-to-image and enabled image sharing on supported devices",
+        "Adapted desktop search panels and mobile bottom sheets with light and dark themes, keyboard controls and accessibility support"
+      ],
+      "achievements": [
+        "Connected flight assignment, conflict checking, ferry planning and result export in one workflow",
+        "Handled assignment validation, progress storage, CSV and PNG generation entirely in the browser"
+      ],
+      "points": [
+        "Aircraft assignment puzzle using weekly schedules from Air Premia and Parata Air",
+        "Uses a public timetable snapshot; assignments, costs and scores are game data rather than actual operating records",
+        "Screenshots show the initial example assignments provided by the service"
+      ],
+      "captureLabels": [
+        "Desktop operations dashboard and flight cards with initial example assignments",
+        "Tablet assignment summary and weekly schedule with initial example assignments",
+        "Mobile assignment summary and aircraft selection with initial example assignments"
+      ],
+      "links": [
+        {
+          "label": "Visit site",
+          "href": "https://yheun03.github.io/flight-scheduler/"
+        },
+        {
+          "label": "GitHub",
+          "href": "https://github.com/yheun03/flight-scheduler"
+        }
+      ]
+    },
+    {
       "id": "portfolio-2027-design-system",
       "category": "personal",
       "title": "2027 Portfolio Design System",

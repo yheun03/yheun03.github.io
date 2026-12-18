@@ -242,16 +242,18 @@
 
     &__preview-stage {
         display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: minmax(0, 1fr);
         place-items: center;
-        height: min(80dvh, max(240px, calc(100dvh - var(--layout-header-height) - 250px)));
+        height: min(80dvh, max(160px, calc(100dvh - var(--layout-header-height) - 250px)));
         padding: clamp(12px, 3vw, 48px);
         overflow: hidden;
         background: #e1e6ed;
+        container-type: size;
 
-        > .project-mockup {
-            max-width: 1080px;
-            max-height: 100%;
-            width: min(100%, calc((100dvh - var(--layout-header-height) - 346px) * 16 / 9));
+        > .project-mockup.project-mockup--scrollable {
+            // 기기 프레임까지 여백 안에 들어오도록 실제 가로와 세로 중 작은 크기를 사용한다.
+            width: min(100cqw, calc(100cqh * 16 / 9), 1080px);
         }
 
         > img {

@@ -1083,7 +1083,7 @@
         "/assets/images/projects/clone-asiana/captures/logo_PC.webp",
         "/assets/images/projects/clone-asiana/captures/archive_PC.webp",
         "/assets/images/projects/clone-asiana/captures/archive_TB.webp",
-        "/assets/images/projects/clone-asiana/captures/sitemap_MO.webp",
+        "/assets/images/projects/clone-asiana/captures/archive_MO.webp",
         "/assets/images/projects/clone-asiana/captures/home_PC.webp"
       ],
       "thumbnail": "/assets/images/projects/clone-asiana/captures/logo_PC.webp",
@@ -1106,16 +1106,17 @@
       ],
       "captureLabels": [
         "Asiana Airlines logo",
-        "Desktop homepage and flight search",
-        "Flight search and event banner on a landscape tablet",
-        "Archive introduction and sitemap content on mobile",
+        "Full desktop homepage (1920px)",
+        "Full tablet homepage",
+        "Full mobile homepage (fixed-width layout)",
         "Full original Asiana Airlines homepage archived on December 16, 2026"
       ],
       "mockup": {
         "desktop": "/assets/images/projects/clone-asiana/captures/archive_PC.webp",
         "tablet": "/assets/images/projects/clone-asiana/captures/archive_TB.webp",
-        "mobile": "/assets/images/projects/clone-asiana/captures/sitemap_MO.webp"
-      }
+        "mobile": "/assets/images/projects/clone-asiana/captures/archive_MO.webp"
+      },
+      "scrollableCover": true
     },
     {
       "id": "flight-scheduler",

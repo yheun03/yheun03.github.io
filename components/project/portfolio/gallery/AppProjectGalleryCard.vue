@@ -20,6 +20,7 @@
                     :alt="`${work.title} ${t('gallery.captures')}`"
                     :sizes="sizes"
                     :capture-sizes="captureSizes"
+                    :scrollable="work.scrollableCover"
                     spread-on-hover
                 />
             </div>

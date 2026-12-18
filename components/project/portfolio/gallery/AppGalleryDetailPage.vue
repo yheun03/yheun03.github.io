@@ -38,14 +38,15 @@
                         />
                     </p>
                 </div>
-                <figure class="gallery-detail__cover" data-reveal :class="{ 'gallery-detail__cover--empty': isPlaceholderCapture(coverCapture) }">
+                <figure ref="coverRef" class="gallery-detail__cover" data-reveal :class="{ 'gallery-detail__cover--empty': isPlaceholderCapture(coverCapture) }">
                     <AppGalleryEmptyCapture v-if="isPlaceholderCapture(coverCapture)" :description="work.captureNotice" />
                     <AppProjectDeviceMockup
                         v-else
                         :src="coverCapture"
                         :mockup="work.mockup"
                         :device="work.mockup ? undefined : work.captureDevices?.[coverCapture]"
-                        :alt="captureAlt(0)"
+                        :scrollable="work.scrollableCover"
+                        :alt="work.scrollableCover ? work.title : captureAlt(0)"
                         sizes="(min-width: 641px) 68vw, 80vw"
                         priority
                     />
@@ -284,6 +285,8 @@ const galleryCaptures = computed(() => (props.work.captures.length ? props.work.
 const activeCaptureIndex = ref(0);
 const captureView = ref<'mockup' | 'image'>('mockup');
 const captureRequested = ref(false);
+const coverRef = ref<HTMLElement | null>(null);
+if (props.work.scrollableCover) useDragScroll(coverRef);
 const captureFigureRef = ref<HTMLElement | null>(null);
 useDragScroll(captureFigureRef);
 const captureThumbnailsRef = ref<HTMLOListElement | null>(null);

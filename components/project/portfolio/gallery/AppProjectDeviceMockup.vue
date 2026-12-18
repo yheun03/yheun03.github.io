@@ -42,8 +42,9 @@
                 </svg>
                 <div
                     class="project-mockup__viewport"
-                    :data-drag-scroll="scrollable ? '' : undefined"
-                    :tabindex="scrollable ? 0 : undefined"
+                    :data-lenis-prevent="scrollable && spreadOnHover ? '' : undefined"
+                    :data-drag-scroll="scrollable && !spreadOnHover ? '' : undefined"
+                    :tabindex="scrollable && !spreadOnHover ? 0 : undefined"
                     :role="scrollable ? 'region' : undefined"
                     :aria-label="scrollable ? t('gallery.captureScrollRegion') : undefined"
                 >
@@ -191,6 +192,12 @@ const devices = computed(() => {
             outline: 2px solid var(--color-primary);
             outline-offset: -3px;
         }
+    }
+
+    &--spreadable.project-mockup--scrollable &__viewport {
+        pointer-events: auto;
+        overscroll-behavior-y: auto;
+        scrollbar-width: none;
     }
 
     &__frame {

@@ -1083,7 +1083,7 @@
         "/assets/images/projects/clone-asiana/captures/logo_PC.webp",
         "/assets/images/projects/clone-asiana/captures/archive_PC.webp",
         "/assets/images/projects/clone-asiana/captures/archive_TB.webp",
-        "/assets/images/projects/clone-asiana/captures/sitemap_MO.webp",
+        "/assets/images/projects/clone-asiana/captures/archive_MO.webp",
         "/assets/images/projects/clone-asiana/captures/home_PC.webp"
       ],
       "thumbnail": "/assets/images/projects/clone-asiana/captures/logo_PC.webp",
@@ -1106,16 +1106,17 @@
       ],
       "captureLabels": [
         "아시아나항공 로고",
-        "PC 메인 화면과 항공권 검색",
-        "태블릿 가로 화면의 항공권 검색과 이벤트 배너",
-        "모바일에서 본 아카이브 소개와 사이트맵 본문",
+        "PC 메인 전체 화면 (1920px)",
+        "태블릿 메인 전체 화면",
+        "모바일 메인 전체 화면 (고정폭 페이지)",
         "2026년 12월 16일 보존한 아시아나항공 공식 홈페이지 원본 전체 화면"
       ],
       "mockup": {
         "desktop": "/assets/images/projects/clone-asiana/captures/archive_PC.webp",
         "tablet": "/assets/images/projects/clone-asiana/captures/archive_TB.webp",
-        "mobile": "/assets/images/projects/clone-asiana/captures/sitemap_MO.webp"
-      }
+        "mobile": "/assets/images/projects/clone-asiana/captures/archive_MO.webp"
+      },
+      "scrollableCover": true
     },
     {
       "id": "flight-scheduler",

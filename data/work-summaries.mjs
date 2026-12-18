@@ -26,7 +26,7 @@ export function workNavigation(works) {
 
 export function summarizeWorks(works) {
     return works.map(
-        ({ id, category, title, period, type, role, tech, pin, languages, captures, thumbnail, mockup, captureDevices, captureNotice }) => ({
+        ({ id, category, title, period, type, role, tech, pin, languages, captures, thumbnail, mockup, scrollableCover, captureDevices, captureNotice }) => ({
             id,
             category,
             title,
@@ -39,6 +39,7 @@ export function summarizeWorks(works) {
             captures: captures.slice(0, 1),
             ...(thumbnail ? { thumbnail } : {}),
             ...(mockup ? { mockup } : {}),
+            ...(scrollableCover ? { scrollableCover } : {}),
             ...(captureDevices?.[captures[0]] ? { captureDevices: { [captures[0]]: captureDevices[captures[0]] } } : {}),
             ...(captureNotice ? { captureNotice } : {}),
         }),

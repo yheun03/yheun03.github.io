@@ -2,6 +2,7 @@
 export const pageModifiedDates = {
     '/personal/': '2026-12-18',
     '/personal/clone-asiana/': '2026-12-18',
+    '/personal/packping/': '2026-12-18',
     '/': '2026-12-08',
     '/about/': '2026-12-08',
     '/personal/portfolio-2027-design-system/': '2026-12-08',

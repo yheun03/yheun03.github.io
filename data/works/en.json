@@ -1062,7 +1062,7 @@
         "SCSS",
         "Pinia"
       ],
-      "introduction": "Asiana Airlines took me on my first trips to Europe, the United States, China and Taiwan. On December 16, 2026, it flew its last flight after carrying around 440 million passengers over 38 years. Before my favorite airline’s website went offline, I wanted to preserve the excitement of opening its homepage to plan a trip.",
+      "introduction": "Asiana Airlines took me on my first trips to Europe, the United States, China and Taiwan. On December 16, 2026, it flew its last flight after carrying around 440 million passengers over 38 years. Before my favorite airline’s website went offline, I wanted to preserve the excitement of opening its homepage to plan a trip. This archive supports tablets and desktop computers with a viewport width of 1024px or more.",
       "myWorks": [
         "Archived the Korean homepage, styles, images and fonts as they appeared on December 16.",
         "Recreated the homepage, flight search, fare comparison, passenger forms and booking confirmation in Vue.",
@@ -1082,9 +1082,7 @@
       "captures": [
         "/assets/images/projects/clone-asiana/captures/logo_PC.webp",
         "/assets/images/projects/clone-asiana/captures/archive_PC.webp",
-        "/assets/images/projects/clone-asiana/captures/archive_TB.webp",
-        "/assets/images/projects/clone-asiana/captures/archive_MO.webp",
-        "/assets/images/projects/clone-asiana/captures/home_PC.webp"
+        "/assets/images/projects/clone-asiana/captures/archive_TB.webp"
       ],
       "thumbnail": "/assets/images/projects/clone-asiana/captures/logo_PC.webp",
       "languages": [
@@ -1107,14 +1105,11 @@
       "captureLabels": [
         "Asiana Airlines logo",
         "Full desktop homepage (1920px)",
-        "Full tablet homepage",
-        "Full mobile homepage (fixed-width layout)",
-        "Full original Asiana Airlines homepage archived on December 16, 2026"
+        "Full tablet homepage (1024px)"
       ],
       "mockup": {
         "desktop": "/assets/images/projects/clone-asiana/captures/archive_PC.webp",
-        "tablet": "/assets/images/projects/clone-asiana/captures/archive_TB.webp",
-        "mobile": "/assets/images/projects/clone-asiana/captures/archive_MO.webp"
+        "tablet": "/assets/images/projects/clone-asiana/captures/archive_TB.webp"
       },
       "scrollableCover": true
     },
@@ -1263,7 +1258,6 @@
       "duration": "In progress",
       "captures": [
         "/assets/images/projects/packping/captures/packping_MO.webp",
-        "/assets/images/projects/packping/captures/packping-completed_MO.webp",
         "/assets/images/projects/packping/captures/packping-place_MO.webp"
       ],
       "thumbnail": "/assets/images/projects/packping/captures/packping_MO.webp",
@@ -1287,7 +1281,6 @@
       ],
       "captureLabels": [
         "Items and tasks grouped by place, web app sample data",
-        "Completed items and checklist progress, web app sample data",
         "Place name registration and location selection, web app sample screen"
       ],
       "mockup": {
@@ -1295,7 +1288,6 @@
       },
       "captureDevices": {
         "/assets/images/projects/packping/captures/packping_MO.webp": "mobile",
-        "/assets/images/projects/packping/captures/packping-completed_MO.webp": "mobile",
         "/assets/images/projects/packping/captures/packping-place_MO.webp": "mobile"
       }
     },

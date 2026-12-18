@@ -1062,7 +1062,7 @@
         "SCSS",
         "Pinia"
       ],
-      "introduction": "처음 유럽으로 떠날 때도, 처음 미국과 중국, 대만으로 향할 때도 아시아나항공과 함께했습니다. 38년간 약 4억 4천만 명을 태운 아시아나항공은 2026년 12월 16일 마지막 운항을 마쳤습니다. 가장 좋아했던 항공사의 웹 서비스가 종료되기 전에, 여행을 준비하며 설레는 마음으로 열어 보던 홈페이지를 오래 기억하고 싶어 이 아카이브를 만들었습니다.",
+      "introduction": "처음 유럽으로 떠날 때도, 처음 미국과 중국, 대만으로 향할 때도 아시아나항공과 함께했습니다. 38년간 약 4억 4천만 명을 태운 아시아나항공은 2026년 12월 16일 마지막 운항을 마쳤습니다. 가장 좋아했던 항공사의 웹 서비스가 종료되기 전에, 여행을 준비하며 설레는 마음으로 열어 보던 홈페이지를 오래 기억하고 싶어 이 아카이브를 만들었습니다. 이 아카이브는 화면 너비 1024px 이상의 태블릿과 PC에서만 이용할 수 있습니다.",
       "myWorks": [
         "한국어 홈페이지의 화면과 스타일, 이미지, 글꼴을 수집하고 12월 16일 당시의 모습을 기록",
         "메인 배너와 항공권 검색부터 운임 비교, 탑승객 입력, 예약 완료까지의 화면을 Vue 컴포넌트로 재현",
@@ -1082,9 +1082,7 @@
       "captures": [
         "/assets/images/projects/clone-asiana/captures/logo_PC.webp",
         "/assets/images/projects/clone-asiana/captures/archive_PC.webp",
-        "/assets/images/projects/clone-asiana/captures/archive_TB.webp",
-        "/assets/images/projects/clone-asiana/captures/archive_MO.webp",
-        "/assets/images/projects/clone-asiana/captures/home_PC.webp"
+        "/assets/images/projects/clone-asiana/captures/archive_TB.webp"
       ],
       "thumbnail": "/assets/images/projects/clone-asiana/captures/logo_PC.webp",
       "languages": [
@@ -1107,14 +1105,11 @@
       "captureLabels": [
         "아시아나항공 로고",
         "PC 메인 전체 화면 (1920px)",
-        "태블릿 메인 전체 화면",
-        "모바일 메인 전체 화면 (고정폭 페이지)",
-        "2026년 12월 16일 보존한 아시아나항공 공식 홈페이지 원본 전체 화면"
+        "태블릿 메인 전체 화면 (1024px)"
       ],
       "mockup": {
         "desktop": "/assets/images/projects/clone-asiana/captures/archive_PC.webp",
-        "tablet": "/assets/images/projects/clone-asiana/captures/archive_TB.webp",
-        "mobile": "/assets/images/projects/clone-asiana/captures/archive_MO.webp"
+        "tablet": "/assets/images/projects/clone-asiana/captures/archive_TB.webp"
       },
       "scrollableCover": true
     },
@@ -1263,7 +1258,6 @@
       "duration": "진행 중",
       "captures": [
         "/assets/images/projects/packping/captures/packping_MO.webp",
-        "/assets/images/projects/packping/captures/packping-completed_MO.webp",
         "/assets/images/projects/packping/captures/packping-place_MO.webp"
       ],
       "thumbnail": "/assets/images/projects/packping/captures/packping_MO.webp",
@@ -1287,7 +1281,6 @@
       ],
       "captureLabels": [
         "장소별 물건과 할 일 체크리스트, 웹 앱 예시 데이터",
-        "완료한 항목 확인과 완료 상태, 웹 앱 예시 데이터",
         "장소 이름 등록과 위치 선택, 웹 앱 예시 화면"
       ],
       "mockup": {
@@ -1295,7 +1288,6 @@
       },
       "captureDevices": {
         "/assets/images/projects/packping/captures/packping_MO.webp": "mobile",
-        "/assets/images/projects/packping/captures/packping-completed_MO.webp": "mobile",
         "/assets/images/projects/packping/captures/packping-place_MO.webp": "mobile"
       }
     },

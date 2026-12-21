@@ -1095,11 +1095,11 @@
       "links": [
         {
           "label": "Visit website",
-          "href": "https://yheun03.github.io/cloneAsiana/"
+          "href": "https://yheun03.github.io/asiana/"
         },
         {
           "label": "GitHub",
-          "href": "https://github.com/yheun03/cloneAsiana"
+          "href": "https://github.com/yheun03/asiana"
         }
       ],
       "captureLabels": [
@@ -1172,11 +1172,11 @@
       "links": [
         {
           "label": "Visit site",
-          "href": "https://yheun03.github.io/flight-scheduler/"
+          "href": "https://yheun03.github.io/airplan/"
         },
         {
           "label": "GitHub",
-          "href": "https://github.com/yheun03/flight-scheduler"
+          "href": "https://github.com/yheun03/airplan"
         }
       ]
     },
@@ -1345,11 +1345,11 @@
       "links": [
         {
           "label": "Visit site",
-          "href": "https://yheun03.github.io/flight-shade/"
+          "href": "https://yheun03.github.io/sunseat/"
         },
         {
           "label": "GitHub",
-          "href": "https://github.com/yheun03/flight-shade"
+          "href": "https://github.com/yheun03/sunseat"
         }
       ],
       "captureLabels": [
@@ -1638,11 +1638,11 @@
       "links": [
         {
           "label": "View demo",
-          "href": "https://yheun03.github.io/cloneFlighty/"
+          "href": "https://yheun03.github.io/flighty/"
         },
         {
           "label": "GitHub",
-          "href": "https://github.com/yheun03/cloneFlighty"
+          "href": "https://github.com/yheun03/flighty"
         }
       ],
       "captureLabels": [
@@ -1711,11 +1711,11 @@
       "links": [
         {
           "label": "View demo",
-          "href": "https://yheun03.github.io/cloneKakaoTalk/"
+          "href": "https://yheun03.github.io/kakaotalk/"
         },
         {
           "label": "GitHub",
-          "href": "https://github.com/yheun03/cloneKakaoTalk"
+          "href": "https://github.com/yheun03/kakaotalk"
         }
       ],
       "captureLabels": [

@@ -12,7 +12,7 @@
 - GitHub: https://github.com/yheun03
 - 이력서: https://github.com/yheun03/yheun03.github.io/blob/main/RESUME.md
 - 기본 언어: 한국어. 사이트에서 영어 표시도 지원합니다.
-- 이 문서 갱신일: 2026-12-18
+- 이 문서 갱신일: 2026-12-21
 
 Younghwan Eun is a web publisher who builds corporate websites and business interfaces with HTML, SCSS, JavaScript, Vue 3, and Nuxt. This portfolio uses Nuxt 4 and Node.js 26 LTS; historical project pages retain the versions used at the time.
 
@@ -46,10 +46,10 @@ Younghwan Eun is a web publisher who builds corporate websites and business inte
 - [태림포장 TOS 리뉴얼](https://yheun03.github.io/projects/tos-renewal/): 태림포장 사내 주문 시스템(TOS) 리뉴얼 작업입니다. 전자정부 프레임워크 환경에서 업무 시스템 화면을 다뤘고, 이후 태림포장과의 장기 협업(TOMS / TMS)으로 이어졌습니다. 담당 역할: 전체 화면 퍼블리싱 단독 담당. 사용 기술: HTML, CSS, jQuery.
 - [TOMS 서비스 구축](https://yheun03.github.io/projects/toms/): 태림포장 사내 원지 및 박스 주문 서비스를 구축하며 디자인 협업, UX 기획, 전체 화면 퍼블리싱을 맡았습니다. Figma로 고객 요구사항과 업무 흐름을 화면에 반영했고, 결과물은 스마트앱어워드 2022 업무향상 부문 대상을 수상했습니다. 담당 역할: 전체 화면 퍼블리싱 단독 담당, 디자인과 UX 기획 참여. 사용 기술: HTML, CSS, jQuery.
 - [아시아나항공 웹 아카이브](https://yheun03.github.io/personal/clone-asiana/): 처음 유럽으로 떠날 때도, 처음 미국과 중국, 대만으로 향할 때도 아시아나항공과 함께했습니다. 38년간 약 4억 4천만 명을 태운 아시아나항공은 2026년 12월 16일 마지막 운항을 마쳤습니다. 가장 좋아했던 항공사의 웹 서비스가 종료되기 전에, 여행을 준비하며 설레는 마음으로 열어 보던 홈페이지를 오래 기억하고 싶어 이 아카이브를 만들었습니다. 이 아카이브는 화면 너비 1024px 이상의 태블릿과 PC에서만 이용할 수 있습니다. 담당 역할: 홈페이지 기록과 항공권 예약 화면 재현. 사용 기술: Nuxt 4, Vue 3, TypeScript, SCSS, Pinia.
-- [Flight Scheduler / 항공사 운항 배정 퍼즐](https://yheun03.github.io/personal/flight-scheduler/): 에어프레미아와 파라타항공의 주간 시간표를 기체에 배정하고 공항 연결, 준비 시간과 운영 점수를 확인하는 항공사 운영 퍼즐입니다. Nuxt 4, Vue 3, TypeScript와 SCSS로 타임라인과 운항 카드를 구성하고, 별도 서버나 API 키 없이 브라우저에서 배정과 검증을 처리합니다. 담당 역할: 기획 / 퍼블리싱 / 프론트엔드 개발. 사용 기술: Vue 3, TypeScript, SCSS, HTML.
+- [Airplan / 항공사 운항 배정 퍼즐](https://yheun03.github.io/personal/flight-scheduler/): 에어프레미아와 파라타항공의 주간 시간표를 기체에 배정하고 공항 연결, 준비 시간과 운영 점수를 확인하는 항공사 운영 퍼즐입니다. Nuxt 4, Vue 3, TypeScript와 SCSS로 타임라인과 운항 카드를 구성하고, 별도 서버나 API 키 없이 브라우저에서 배정과 검증을 처리합니다. 담당 역할: 기획 / 퍼블리싱 / 프론트엔드 개발. 사용 기술: Vue 3, TypeScript, SCSS, HTML.
 - [2027 포트폴리오 디자인 시스템](https://yheun03.github.io/personal/portfolio-2027-design-system/): Nuxt 4로 갱신한 포트폴리오의 폰트 계층, 색상, 간격과 공통 UI를 실제 화면과 같은 토큰으로 정리했습니다. 정적 HTML을 먼저 표시하고 공통 서체를 자체 호스팅하며, 저데이터 연결에서는 기기 폰트를 사용합니다. 담당 역할: 디자인 시스템 설계, Vue 퍼블리싱. 사용 기술: Vue, SCSS, HTML.
 - [PackPing / 팩핑 준비물 체크리스트](https://yheun03.github.io/personal/packping/): 나가기 전에 챙길 물건과 할 일을 장소별로 등록하고 확인하는 체크리스트 앱입니다. Flutter로 iOS, Android와 웹 화면을 공유하며, 모바일에서는 위젯과 장소 이탈 알림으로 남은 항목을 확인합니다. 로그인 없이 기기나 브라우저에 저장하고, Nuxt 3 소개 사이트에서 웹 앱으로 이어집니다. 담당 역할: 기획 / UI 구성 / 앱과 소개 사이트 개발. 사용 기술: Flutter, Dart, Swift, Kotlin, Vue 3, SCSS.
-- [Flight Shade / 비행 창가 좌석 추천](https://yheun03.github.io/personal/flight-shade/): 출도착 공항과 출발 일시, 비행시간을 입력하면 태양의 위치를 계산해 창가 좌석을 추천하는 Vue 3 웹 앱입니다. 그늘, 햇빛, 일출, 일몰 중 선호를 선택하고 지도와 타임라인으로 결과를 확인하며, 항공편 링크나 PNG 추천 카드로 공유할 수 있습니다. 담당 역할: 기획 / 퍼블리싱 / 프론트엔드 개발. 사용 기술: Vue 3, JavaScript, SCSS, Vite.
+- [Sunseat / 비행 창가 좌석 추천](https://yheun03.github.io/personal/flight-shade/): 출도착 공항과 출발 일시, 비행시간을 입력하면 태양의 위치를 계산해 창가 좌석을 추천하는 Vue 3 웹 앱입니다. 그늘, 햇빛, 일출, 일몰 중 선호를 선택하고 지도와 타임라인으로 결과를 확인하며, 항공편 링크나 PNG 추천 카드로 공유할 수 있습니다. 담당 역할: 기획 / 퍼블리싱 / 프론트엔드 개발. 사용 기술: Vue 3, JavaScript, SCSS, Vite.
 - [Planearby / 주변 항공기 레이더](https://yheun03.github.io/personal/planearby/): 운전하거나 운동할 때 보이는 비행기가 궁금해 만들었습니다. 주변 30km의 항공기를 레이더와 공항 전광판 형태로 보여 줍니다. Flightradar24에서 자주 쓰던 기능 중 주변 항공기 조회에 집중했고, Codex Sol 6.1만으로 제작했습니다. 담당 역할: 기획 / 기능 범위 정의 / Codex Sol 6.1을 활용한 제작. 사용 기술: Vue 3, JavaScript, SCSS, Vite.
 - [포트폴리오 웹사이트 2026](https://yheun03.github.io/personal/portfolio-2026/): 웹 퍼블리싱 실무와 Vue 경험을 한곳에 보여 주려고 만든 Nuxt 3 포트폴리오입니다. 시맨틱 HTML과 SCSS를 바탕으로 Vue 컴포넌트, 상태 관리, 다국어 콘텐츠를 나눠 관리했습니다. 담당 역할: 디자인 / 퍼블리싱 / 구조 설계 / 프론트엔드 개발 전체 담당. 사용 기술: HTML5, SCSS, Nuxt 3, Vue 3, TypeScript.
 - [신길교회 야구 선교단 홈페이지](https://yheun03.github.io/personal/singil-bmc/): 신길교회 야구 선교단의 경기 기록과 소식을 모아 관리하는 Nuxt 3 홈페이지입니다. 소개, 기록, 경기, 선수, MVP, 영상, 소식, 문의 화면을 만들고 게임원 HTML을 JSON으로 바꾸는 자동화 작업도 붙였습니다. 별도 서버 없이 경기 기록을 갱신할 수 있습니다. 담당 역할: 기획 / 디자인 / 퍼블리싱 / 프론트엔드 / 기록 파이프라인 개발 전체 담당. 사용 기술: Nuxt 3, Vue 3, TypeScript, SCSS, Pinia, Node.js.

@@ -8,6 +8,8 @@
 
 `npm run prepare:assets`는 공통 문구 `data/messages/`, 정적 콘텐츠 `public/content/`, 반응형 이미지 `public/assets/media/`, 이미지 크기 목록과 검색 리소스를 생성합니다. 이 파일들은 직접 수정하지 않습니다. 새 고정 페이지는 `scripts/generate-search-assets.mjs`에도 등록합니다.
 
+외부 서비스 저장소명을 변경할 때는 한영 데이터의 `links`를 함께 갱신합니다. 포트폴리오 상세의 `id`와 정규 URL은 기존 주소를 유지하며, 표시 이름을 변경하면 OG 이미지와 검색 리소스도 다시 생성합니다.
+
 ## 캡처와 기기 목업
 
 - 원본은 `assets/images/projects/{프로젝트}/captures/`에 WebP로 저장하고 한영 데이터의 `captures`, `captureLabels`, `captureDevices`, `mockup`을 함께 갱신합니다.

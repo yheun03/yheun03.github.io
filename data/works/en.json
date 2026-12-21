@@ -1143,7 +1143,7 @@
         "tablet": "/assets/images/projects/flight-scheduler/captures/flight-scheduler_TB.webp",
         "mobile": "/assets/images/projects/flight-scheduler/captures/flight-scheduler_MO.webp"
       },
-      "title": "Flight Scheduler / Airline Scheduling Puzzle",
+      "title": "Airplan / Airline Scheduling Puzzle",
       "type": "Personal / Nuxt airline operations puzzle",
       "role": "Planning / UI publishing / Frontend development",
       "introduction": "An airline operations puzzle for assigning Air Premia and Parata Air weekly flights to aircraft and checking airport connections, turnaround times and operating scores. Built with Nuxt 4, Vue 3, TypeScript and SCSS, it combines a weekly timeline with flight cards and runs assignments and validation in the browser without a server or API key.",
@@ -1294,7 +1294,7 @@
     {
       "id": "flight-shade",
       "category": "personal",
-      "title": "Flight Shade / Window seat recommendations",
+      "title": "Sunseat / Window seat recommendations",
       "period": "2026.11.06",
       "type": "Personal / Vue seat recommendation service",
       "role": "Planning / web publishing / frontend development",

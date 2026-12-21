@@ -1143,7 +1143,7 @@
         "tablet": "/assets/images/projects/flight-scheduler/captures/flight-scheduler_TB.webp",
         "mobile": "/assets/images/projects/flight-scheduler/captures/flight-scheduler_MO.webp"
       },
-      "title": "Flight Scheduler / 항공사 운항 배정 퍼즐",
+      "title": "Airplan / 항공사 운항 배정 퍼즐",
       "type": "개인 / Nuxt 항공사 운영 퍼즐",
       "role": "기획 / 퍼블리싱 / 프론트엔드 개발",
       "introduction": "에어프레미아와 파라타항공의 주간 시간표를 기체에 배정하고 공항 연결, 준비 시간과 운영 점수를 확인하는 항공사 운영 퍼즐입니다. Nuxt 4, Vue 3, TypeScript와 SCSS로 타임라인과 운항 카드를 구성하고, 별도 서버나 API 키 없이 브라우저에서 배정과 검증을 처리합니다.",
@@ -1294,7 +1294,7 @@
     {
       "id": "flight-shade",
       "category": "personal",
-      "title": "Flight Shade / 비행 창가 좌석 추천",
+      "title": "Sunseat / 비행 창가 좌석 추천",
       "period": "2026.11.06",
       "type": "개인 / Vue 좌석 추천 서비스",
       "role": "기획 / 퍼블리싱 / 프론트엔드 개발",

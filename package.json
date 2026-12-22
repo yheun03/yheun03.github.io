@@ -4,7 +4,7 @@
     "private": true,
     "type": "module",
     "engines": {
-        "node": "^26.15.0"
+        "node": ">=24.19.0 <25.0.0"
     },
     "browserslist": [
         "defaults and supports es6-module",
@@ -32,7 +32,7 @@
         "vue": "^3.5.47"
     },
     "devDependencies": {
-        "@types/node": "^26.6.11",
+        "@types/node": "^24.19.5",
         "gh-pages": "^6.3.0",
         "sass": "^1.109.0",
         "sharp": "^0.35.6",

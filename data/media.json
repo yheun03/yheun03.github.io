@@ -119,5 +119,13 @@
   "projects/toms/image-06_MO.webp": [390,844],
   "projects/toms/image-09_MO.webp": [390,1457],
   "projects/tos-renewal/image-02_PC.webp": [1440,900],
-  "projects/tos-renewal/image-03_PC.webp": [1440,1465]
+  "projects/tos-renewal/image-03_PC.webp": [1440,1465],
+  "projects/triplog/captures/triplog-atlas_PC.webp": [2560,1600],
+  "projects/triplog/captures/triplog-flights_PC.webp": [2560,1600],
+  "projects/triplog/captures/triplog-gallery_PC.webp": [2560,1600],
+  "projects/triplog/captures/triplog-journey_PC.webp": [2560,1600],
+  "projects/triplog/captures/triplog-passport_TB.webp": [2048,2732],
+  "projects/triplog/captures/triplog_MO.webp": [880,1912],
+  "projects/triplog/captures/triplog_PC.webp": [2560,1600],
+  "projects/triplog/captures/triplog_TB.webp": [2048,2732]
 }
